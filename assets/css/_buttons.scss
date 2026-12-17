@@ -1,0 +1,103 @@
+@use 'variables' as *;
+
+// Base button styles
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-lg;
+  font-family: $font-family-base;
+  font-weight: $font-weight-semibold;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border-radius: $radius-md;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all $transition-base;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Primary button - solid accent background
+.btn-primary {
+  @extend .btn;
+  background-color: var(--color-btn-primary-bg);
+  border-color: var(--color-btn-primary-border);
+  color: var(--color-btn-primary-text);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-btn-primary-hover-bg);
+    border-color: var(--color-btn-primary-hover-border);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+// Outline button - transparent with accent border
+.btn-outline {
+  @extend .btn;
+  background-color: transparent;
+  border-color: var(--color-btn-outline-border);
+  color: var(--color-btn-outline-text);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-btn-outline-hover-bg);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+// Ghost button - minimal style
+.btn-ghost {
+  @extend .btn;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-btn-ghost-text);
+  padding: $spacing-xs $spacing-sm;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-btn-ghost-hover-bg);
+    color: var(--color-btn-ghost-hover-text);
+  }
+}
+
+// Small button variant
+.btn-sm {
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.8125rem;
+}
+
+// Large button variant
+.btn-lg {
+  padding: $spacing-md $spacing-xl;
+  font-size: 1.0625rem;
+}
+
+// Full width button
+.btn-block {
+  width: 100%;
+}
+
+// Button group
+.btn-group {
+  display: inline-flex;
+  gap: $spacing-sm;
+}

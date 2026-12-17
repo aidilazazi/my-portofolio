@@ -1,0 +1,44 @@
+{{ define "main" }}
+<article class="section">
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-header__title animate-fade-in-up">{{ .Title }}</h1>
+      {{ with .Params.description }}
+        <p class="page-header__description animate-fade-in-up delay-1">{{ . }}</p>
+      {{ end }}
+      <div class="flex flex-center gap-md mt-md animate-fade-in-up delay-2">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ with .Params.categories }}
+          <span aria-hidden="true">·</span>
+          <span>{{ index . 0 }}</span>
+        {{ end }}
+        {{ with .ReadingTime }}
+          <span aria-hidden="true">·</span>
+          <span>{{ . }} min read</span>
+        {{ end }}
+      </div>
+    </div>
+  </header>
+
+  <div class="container section">
+    <div class="grid grid--2" style="grid-template-columns: 1fr 320px; gap: 3rem;">
+      <div class="prose animate-fade-in-up">
+        {{ .Content }}
+      </div>
+      <aside class="animate-fade-in-up delay-1" style="position: sticky; top: 100px;">
+        {{ partial "toc.html" . }}
+        {{ if .Params.tags }}
+        <div class="card mt-lg">
+          <h4 style="margin-bottom: 1rem; font-size: 0.9375rem;">Tags</h4>
+          <div class="flex flex-wrap gap-xs">
+            {{ range .Params.tags }}
+              <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}" class="btn btn-ghost btn-sm">{{ . }}</a>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </aside>
+    </div>
+  </div>
+</article>
+{{ end }}

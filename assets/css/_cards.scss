@@ -1,0 +1,218 @@
+@use 'variables' as *;
+
+// Base card
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: var(--color-card-hover-border);
+    box-shadow: 0 8px 24px var(--color-card-hover-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+// Project card
+.project-card {
+  @extend .card;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.project-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+  transition: transform $transition-slow;
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.02);
+}
+
+.project-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__title {
+  font-size: 1.25rem;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  color: var(--color-text);
+}
+
+.project-card__description {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: $spacing-md;
+  flex: 1;
+  line-height: 1.6;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+}
+
+.project-card__tag {
+  font-size: 0.75rem;
+  font-weight: $font-weight-medium;
+  padding: 0.25rem 0.625rem;
+  background-color: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: var(--color-tag-hover-bg);
+  }
+}
+
+.project-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-md;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-sm;
+  font-family: $font-family-base;
+  font-weight: $font-weight-semibold;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: $radius-md;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all $transition-base;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link-focus);
+    outline-offset: 2px;
+  }
+}
+
+// Blog card
+.blog-card {
+  @extend .card;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.blog-card__meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: $spacing-xs;
+}
+
+.blog-card__date {
+  white-space: nowrap;
+}
+
+.blog-card__title {
+  font-size: 1.125rem;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  color: var(--color-text);
+  transition: color $transition-base;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.blog-card__excerpt {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: $spacing-md;
+  flex: 1;
+  line-height: 1.6;
+}
+
+.blog-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-sm;
+  font-family: $font-family-base;
+  font-weight: $font-weight-semibold;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: $radius-md;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all $transition-base;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+  align-self: flex-start;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link-focus);
+    outline-offset: 2px;
+  }
+}
+
+// Feature card (for skills, services, etc.)
+.feature-card {
+  @extend .card;
+  text-align: center;
+  padding: $spacing-xl;
+}
+
+.feature-card__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto $spacing-md;
+  color: var(--color-accent);
+}
+
+.feature-card__title {
+  font-size: 1.125rem;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+}
+
+.feature-card__description {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}

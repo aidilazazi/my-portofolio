@@ -1,0 +1,15 @@
+{
+  "name": "my-portfolio",
+  "version": "1.0.0",
+  "description": "Cybersecurity Portfolio - Hugo + SCSS",
+  "scripts": {
+    "build:css": "sass assets/css/main.scss static/css/main.css --style=compressed --no-source-map",
+    "dev:css": "sass assets/css/main.scss static/css/main.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["hugo", "portfolio", "cybersecurity"],
+  "type": "commonjs",
+  "devDependencies": {
+    "sass": "^2.1.0"
+  }
+}

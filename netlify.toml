@@ -1,0 +1,48 @@
+# Netlify Configuration for Hugo
+[build]
+  command = "npm ci && npm run build:css && hugo --minify --gc"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  HUGO_VERSION = "0.170.1"
+  HUGO_ENV = "production"
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/posts/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/work/*"
+  to = "/projects/:splat"
+  status = 301
