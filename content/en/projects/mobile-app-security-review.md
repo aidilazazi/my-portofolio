@@ -169,4 +169,4 @@ async def process_video(url: str = Form(...), file: UploadFile = File(None)):
 
 ---
 
-*Related: [DILZTOOLS — Python SQL Injection Utility](/projects/dilztools/)*
+*Related: [DILZTOOLS — Python SQL Injection Utility](/projects/sample-project/)*

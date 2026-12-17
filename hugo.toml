@@ -1,10 +1,32 @@
 baseURL = 'https://aidilazazi.github.io/my-portofolio/'
-locale = 'id-ID'
-title = 'Aidil — Cybersecurity Portfolio'
+defaultContentLanguage = 'id'
 paginate = 10
 enableRobotsTXT = true
 enableGitInfo = false
 relativeURLs = true
+
+[languages]
+  [languages.id]
+    languageName = 'Indonesia'
+    weight = 1
+    title = 'Aidil — Cybersecurity Portfolio'
+    languageCode = 'id-ID'
+    [languages.id.params]
+      brandName = 'Aidil'
+      description = 'Cybersecurity Researcher & Penetration Tester. Sharing knowledge about security research, vulnerability analysis, and defensive strategies.'
+      author = 'Aidil'
+      keywords = ['cybersecurity', 'penetration testing', 'security research', 'vulnerability analysis', 'bug bounty', 'infosec']
+  
+  [languages.en]
+    languageName = 'English'
+    weight = 2
+    title = 'Aidil — Cybersecurity Portfolio'
+    languageCode = 'en-US'
+    [languages.en.params]
+      brandName = 'Aidil'
+      description = 'Cybersecurity Researcher & Penetration Tester. Sharing knowledge about security research, vulnerability analysis, and defensive strategies.'
+      author = 'Aidil'
+      keywords = ['cybersecurity', 'penetration testing', 'security research', 'vulnerability analysis', 'bug bounty', 'infosec']
 
 [params]
   brandName = 'Aidil'
