@@ -5,7 +5,7 @@ title = 'About Me'
 description = 'IT Support & Network Student | Cybersecurity Enthusiast | SMK TKJ Class XII. Learning offensive security, web app testing, and network infrastructure.'
 type = 'page'
 layout = 'single'
-image = ''
+image = '/images/about-anime.png'
 +++
 
 ## Background
