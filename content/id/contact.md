@@ -1,69 +1,65 @@
 +++
 date = '2026-12-17T12:26:43+07:00'
 draft = false
-title = 'Contact'
-description = 'Open for internship, entry-level, part-time, and freelance opportunities in IT Support, Networking, and Cybersecurity.'
+title = 'Kontak'
+description = 'Terbuka untuk kesempatan magang, posisi pemula, paruh waktu, dan freelance di bidang IT Support, Jaringan, dan Keamanan Siber.'
 type = 'page'
 layout = 'single'
 +++
 
-## Let's Connect
+## Mari Terhubung
 
-I'm a **TKJ Class XII student** at SMK Sunan Drajat Lamongan, actively seeking **internship, entry-level, part-time, or freelance** opportunities in IT Support, Networking, and Cybersecurity.
+Saya adalah **siswa kelas XII TKJ** di SMK Sunan Drajat Lamongan dan sedang mencari kesempatan **magang, posisi pemula, paruh waktu, atau freelance** di bidang IT Support, Jaringan, dan Keamanan Siber.
 
-Currently available ~2–3 hours/day (school schedule), open to remote work (local/international) with agreed schedule.
+Saat ini saya tersedia sekitar 2–3 jam per hari di luar jadwal sekolah dan terbuka untuk kerja jarak jauh, lokal maupun internasional, dengan jadwal yang disepakati.
 
-## What I'm Looking For
+## Kesempatan yang Saya Cari
 
-- **Internship / Magang** — IT Support, Network Administration, Cybersecurity
-- **Part-time / Freelance** — Hardware troubleshooting, Windows/Linux setup, network configuration, basic security testing
-- **Entry-level positions** — Junior IT Support, Network Technician, SOC Analyst trainee
-- **Learning opportunities** — Mentorship, real-world projects, CTF teams
+- **Magang** — IT Support, administrasi jaringan, keamanan siber
+- **Paruh waktu / Freelance** — Penanganan masalah perangkat keras, instalasi Windows/Linux, konfigurasi jaringan, pengujian keamanan dasar
+- **Posisi pemula** — Junior IT Support, teknisi jaringan, peserta pelatihan SOC Analyst
+- **Kesempatan belajar** — Mentoring, proyek dunia nyata, tim CTF
 
-## Skills I Bring
+## Keahlian Saya
 
-| Area | Skills |
+| Bidang | Keahlian |
 |------|--------|
-| **IT Support** | Windows install/reinstall, dual boot, hardware diagnostics, RAM/SSD upgrade, BIOS/UEFI |
-| **Networking** | MikroTik (DHCP, NAT, firewall, VLAN), Cisco Packet Tracer, RJ45 crimping, fiber optic (splicing, OTDR, OPM) |
-| **Linux** | Ubuntu/Fedora/Kali, user management, systemd, SSH, Apache, MySQL/MariaDB |
-| **Cybersecurity** | Nmap, Wireshark, Burp Suite, SQLi/XSS/IDOR (PortSwigger), TryHackMe |
-| **Programming** | Python (DILZTOOLS), basic JS, PHP/MySQL, Git/GitHub |
+| **IT Support** | Instalasi/instalasi ulang Windows, dual boot, diagnosis perangkat keras, peningkatan RAM/SSD, BIOS/UEFI |
+| **Jaringan** | MikroTik (DHCP, NAT, firewall, VLAN), Cisco Packet Tracer, crimping RJ45, fiber optik (penyambungan, OTDR, OPM) |
+| **Linux** | Ubuntu/Fedora/Kali, pengelolaan pengguna, systemd, SSH, Apache, MySQL/MariaDB |
+| **Keamanan Siber** | Nmap, Wireshark, Burp Suite, SQLi/XSS/IDOR (PortSwigger), TryHackMe |
+| **Pemrograman** | Python (DILZTOOLS), dasar JS, PHP/MySQL, Git/GitHub |
 | **Tools** | VS Code + Copilot, VirtualBox, Canva, XAMPP, phpMyAdmin |
 
-## Certifications
+## Sertifikasi
 
 - **Certiport/Pearson — Information Technology Specialist: Networking** (22 May 2026)
 - **Axioo Class Program — Technology Specialist**
 - **TelView Security Academy** — CCTV Installation, Security Product Knowledge
 
-## Contact Methods
+## Cara Menghubungi
 
-### Email (Preferred)
-**aidilazazi@gmail.com** — Fastest response time
+### Email (Diutamakan)
+**aidilazazi@gmail.com** — Cara tercepat untuk mendapatkan respons
 
 ### LinkedIn
-[**linkedin.com/in/aidil-azazi-95bb5435a**](https://linkedin.com/in/aidil-azazi-95bb5435a) — Professional profile & portfolio
+[**linkedin.com/in/aidil-azazi-95bb5435a**](https://linkedin.com/in/aidil-azazi-95bb5435a) — Profil profesional dan portofolio
 
 ### GitHub
-[**github.com/aidilazazi**](https://github.com/aidilazazi) — Projects & code (DILZTOOLS, YouTube Clipper)
+[**github.com/aidilazazi**](https://github.com/aidilazazi) — Proyek dan kode (DILZTOOLS, YouTube Clipper)
 
 ### Phone/WhatsApp
-**+62 851-2680-0832** — For urgent inquiries
+**+62 851-2680-0832** — Untuk keperluan mendesak
 
 ### Location
-**Gresik, Jawa Timur, Indonesia** — Open to remote work worldwide
+**Gresik, Jawa Timur, Indonesia** — Terbuka untuk kerja jarak jauh dari mana saja
 
-## Response Time
+## Waktu Respons
 
-- **Email/LinkedIn**: Within 24 hours
-- **Phone/WhatsApp**: Within a few hours (daytime WIB)
-- **GitHub**: Check notifications daily
-
-## Download CV
-
-[**Download CV (Indonesian, DOCX)**](/files/Ahmad_Aidil_Azazi_CV_Indonesia.docx)
+- **Email/LinkedIn**: Dalam 24 jam
+- **Telepon/WhatsApp**: Dalam beberapa jam (siang hari WIB)
+- **GitHub**: Notifikasi diperiksa setiap hari
 
 ---
 
-*Currently a student — eager to learn, contribute, and grow. Let's talk about how I can help your team!*
+*Saya masih bersekolah dan antusias untuk belajar, berkontribusi, serta berkembang. Mari diskusikan cara saya dapat membantu tim Anda!*

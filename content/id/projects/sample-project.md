@@ -1,13 +1,13 @@
 +++
 date = '2026-11-15T10:00:00+07:00'
 draft = false
-title = 'DILZTOOLS — Python SQL Injection Utility'
-description = 'Python utility for practicing UNION-based SQL Injection: column count detection, data type compatibility testing. Built for PortSwigger Web Security Academy labs.'
+title = 'DILZTOOLS — Utilitas SQL Injection dengan Python'
+description = 'Utilitas Python untuk latihan SQL injection di lab edukasi yang diotorisasi. Proyek ini mendokumentasikan pengembangan dan pengujian di PortSwigger Web Security Academy.'
 type = 'project'
 layout = 'single'
 image = '/images/project-cve-cms.webp'
-tags = ['Python', 'SQL Injection', 'Security Tools', 'PortSwigger', 'Learning']
-categories = ['Security Tools', 'Programming']
+tags = ['Python', 'SQL Injection', 'Perangkat Keamanan', 'PortSwigger', 'Pembelajaran']
+categories = ['Perangkat Keamanan', 'Pemrograman']
 +++
 
 ## Overview

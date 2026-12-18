@@ -1,29 +1,29 @@
 +++
 date = '2026-09-15T10:00:00+07:00'
 draft = false
-title = 'AWS Cloud Practitioner Lab — Free Tier Security Practice'
-description = 'Learning AWS security fundamentals using Free Tier: IAM, S3, CloudTrail, Config, Security Hub. Hands-on labs for cloud security basics.'
+title = 'Lab AWS Cloud Practitioner — Praktik Keamanan Free Tier'
+description = 'Mempelajari dasar keamanan AWS menggunakan Free Tier: IAM, S3, CloudTrail, Config, dan Security Hub. Lab praktik untuk memahami dasar keamanan cloud.'
 type = 'project'
 layout = 'single'
 image = '/images/project-cloud-audit.webp'
-tags = ['AWS', 'Cloud Security', 'Free Tier', 'IAM', 'S3', 'Security Hub', 'Learning']
-categories = ['Cloud Security', 'Learning', 'Home Lab']
+tags = ['AWS', 'Keamanan Cloud', 'Free Tier', 'IAM', 'S3', 'Security Hub', 'Pembelajaran']
+categories = ['Keamanan Cloud', 'Pembelajaran', 'Home Lab']
 +++
 
-## Overview
+## Ringkasan
 
-Self-paced learning project using **AWS Free Tier** to practice cloud security fundamentals. Covers IAM best practices, S3 security, logging/monitoring setup, and basic compliance checks — all within Free Tier limits.
+Proyek belajar mandiri menggunakan **AWS Free Tier** untuk mempraktikkan dasar-dasar keamanan cloud. Materinya mencakup praktik terbaik IAM, keamanan S3, pengaturan pencatatan/pemantauan, dan pemeriksaan kepatuhan dasar — semuanya dalam batas Free Tier.
 
-## Lab Environment
+## Lingkungan Lab
 
-- **Account**: Personal AWS Free Tier (12 months free)
-- **Regions**: ap-southeast-1 (Singapore), us-east-1 (N. Virginia)
-- **Budget**: $0/month (Free Tier only)
-- **Tools**: AWS Console, AWS CLI, CloudShell
+- **Akun**: AWS Free Tier pribadi (gratis selama 12 bulan)
+- **Wilayah**: ap-southeast-1 (Singapura), us-east-1 (Virginia Utara)
+- **Anggaran**: $0/bulan (hanya Free Tier)
+- **Perangkat**: AWS Console, AWS CLI, CloudShell
 
-## Learning Modules Completed
+## Modul Pembelajaran yang Diselesaikan
 
-### Module 1: IAM Foundations
+### Modul 1: Dasar-Dasar IAM
 ```bash
 # Create admin user (not root)
 aws iam create-user --user-name admin-aidil
@@ -36,9 +36,9 @@ aws iam create-role --role-name EC2-SSM-Role --assume-role-policy-document file:
 aws iam attach-role-policy --role-name EC2-SSM-Role --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
 ```
 
-**Key concepts**: Root account protection, least privilege, MFA, roles vs users, permission boundaries
+**Konsep utama**: Perlindungan akun root, hak akses minimum, MFA, perbedaan role dan user, batas izin
 
-### Module 2: S3 Security Hardening
+### Modul 2: Penguatan Keamanan S3
 ```bash
 # Create bucket with secure defaults
 aws s3api create-bucket --bucket aidil-secure-lab --region ap-southeast-1 --create-bucket-configuration LocationConstraint=ap-southeast-1
@@ -56,9 +56,9 @@ aws s3api put-bucket-versioning --bucket aidil-secure-lab --versioning-configura
 aws s3api put-bucket-policy --bucket aidil-secure-lab --policy file://deny-unencrypted.json
 ```
 
-**Key concepts**: Block Public Access, default encryption, versioning, bucket policies, access points
+**Konsep utama**: Block Public Access, enkripsi default, versioning, kebijakan bucket, access point
 
-### Module 3: Logging & Monitoring Setup
+### Modul 3: Pengaturan Pencatatan & Pemantauan
 ```bash
 # CloudTrail (multi-region)
 aws cloudtrail create-trail --name aidil-security-trail --s3-bucket-name aidil-secure-lab --is-multi-region-trail --enable-log-file-validation
@@ -74,9 +74,9 @@ aws configservice put-delivery-channel --delivery-channel name=default,s3BucketN
 aws configservice start-configuration-recorder --configuration-recorder-name default
 ```
 
-**Key concepts**: CloudTrail multi-region, log validation, Config rules, S3 delivery
+**Konsep utama**: CloudTrail multi-region, validasi log, aturan Config, pengiriman ke S3
 
-### Module 4: Security Hub & Foundational Standards
+### Modul 4: Security Hub & Standar Dasar
 ```bash
 # Enable Security Hub
 aws securityhub enable-security-hub --enable-default-standards
@@ -91,9 +91,9 @@ pip install -r requirements.txt
 python prowler.py -f ap-southeast-1 --cis
 ```
 
-**Key concepts**: Security Hub standards (CIS, PCI, NIST), finding aggregation, Prowler automation
+**Konsep utama**: Standar Security Hub (CIS, PCI, NIST), agregasi temuan, otomatisasi Prowler
 
-### Module 5: Network Security Basics
+### Modul 5: Dasar Keamanan Jaringan
 ```bash
 # VPC Flow Logs
 aws ec2 create-flow-logs --resource-type VPC --resource-ids vpc-12345678 --traffic-type ALL --log-destination-type cloud-watch-logs --log-group-name /aws/vpc/flowlogs --deliver-logs-permission-arn arn:aws:iam::123456789012:role/flowlogs-role
@@ -106,11 +106,11 @@ aws ec2 authorize-security-group-ingress --group-id sg-12345678 --protocol tcp -
 aws ec2 revoke-security-group-ingress --group-id sg-12345678 --protocol tcp --port 22 --cidr 0.0.0.0/0
 ```
 
-**Key concepts**: Flow logs, security groups, NACLs, VPC endpoints
+**Konsep utama**: Flow log, security group, NACL, endpoint VPC
 
-## Free Tier Resources Used
+## Sumber Daya Free Tier yang Digunakan
 
-| Service | Free Tier Limit | Usage |
+| Layanan | Batas Free Tier | Penggunaan |
 |---------|-----------------|-------|
 | EC2 | 750 hrs/mo (t2.micro) | 1 instance for SSM testing |
 | S3 | 5 GB storage | 2 buckets (<100 MB) |
@@ -120,33 +120,33 @@ aws ec2 revoke-security-group-ingress --group-id sg-12345678 --protocol tcp --po
 | CloudWatch Logs | 5 GB ingestion | ~500 MB |
 | Lambda | 1M requests | Prowler automation |
 
-## Key Learnings
+## Pelajaran Utama
 
-1. **Root account = danger** — Never use root; create admin user + MFA immediately
-2. **S3 Block Public Access** — Single setting prevents entire class of breaches
-3. **CloudTrail multi-region** — Essential for global services (IAM, CloudFront, Route53)
-4. **Config rules = continuous compliance** — Automated drift detection
-5. **Security Hub = central view** — Aggregates GuardDuty, Inspector, Config, IAM Access Analyzer
-6. **Free Tier is sufficient for learning** — All core security services available
+1. **Akun root berisiko** — Jangan gunakan akun root; segera buat user admin dan aktifkan MFA
+2. **S3 Block Public Access** — Satu pengaturan dapat mencegah berbagai jenis kebocoran
+3. **CloudTrail multi-region** — Penting untuk layanan global (IAM, CloudFront, Route53)
+4. **Aturan Config = kepatuhan berkelanjutan** — Mendeteksi perubahan konfigurasi secara otomatis
+5. **Security Hub = tampilan terpusat** — Menggabungkan temuan GuardDuty, Inspector, Config, dan IAM Access Analyzer
+6. **Free Tier cukup untuk belajar** — Semua layanan keamanan inti tersedia
 
-## Challenges & Solutions
+## Tantangan & Solusi
 
-| Challenge | Solution |
+| Tantangan | Solusi |
 |-----------|----------|
-| Free Tier limits (e.g., Config 10K items) | Filter resource types; use `resourceTypes` in recorder |
-| CloudTrail log volume | Use event selectors for data events only on critical buckets |
-| Security Hub noise | Suppress rules for known-acceptable findings; use insight filters |
-| CLI vs Console parity | Practice both; CLI for automation, Console for exploration |
+| Batas Free Tier (misalnya Config 10 ribu item) | Saring jenis resource; gunakan `resourceTypes` pada recorder |
+| Volume log CloudTrail | Gunakan event selector untuk data event hanya pada bucket penting |
+| Banyaknya temuan Security Hub | Sembunyikan temuan yang sudah diketahui dapat diterima; gunakan filter insight |
+| Perbedaan CLI dan Console | Latih keduanya; CLI untuk otomatisasi, Console untuk eksplorasi |
 
-## Next Steps
+## Langkah Berikutnya
 
-- [ ] Enable GuardDuty (30-day free trial)
-- [ ] Set up IAM Access Analyzer for external access detection
-- [ ] Practice incident response: simulate compromised key → rotate → investigate
-- [ ] Learn Terraform for IaC security (checkov, tfsec)
-- [ ] Explore AWS Well-Architected Tool for workload reviews
+- [ ] Aktifkan GuardDuty (uji coba gratis 30 hari)
+- [ ] Siapkan IAM Access Analyzer untuk mendeteksi akses eksternal
+- [ ] Latih respons insiden: simulasikan kunci yang bocor → rotasi → investigasi
+- [ ] Pelajari Terraform untuk keamanan IaC (checkov, tfsec)
+- [ ] Pelajari AWS Well-Architected Tool untuk meninjau workload
 
-## Resources
+## Sumber Belajar
 
 - [AWS Free Tier](https://aws.amazon.com/free/)
 - [AWS Security Best Practices](https://aws.amazon.com/security/security-learning/)
@@ -156,4 +156,4 @@ aws ec2 revoke-security-group-ingress --group-id sg-12345678 --protocol tcp --po
 
 ---
 
-*Related: [AWS Security Hub Automation](/posts/aws-security-hub-automation/)*
+*Terkait: [Otomatisasi AWS Security Hub](../../posts/aws-security-hub-automation/)*

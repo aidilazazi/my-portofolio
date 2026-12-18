@@ -14,7 +14,7 @@
         {{ end }}
         {{ with .ReadingTime }}
           <span aria-hidden="true">·</span>
-          <span>{{ . }} min read</span>
+          <span>{{ . }} {{ i18n "singleMinutes" }}</span>
         {{ end }}
       </div>
     </div>
@@ -29,10 +29,11 @@
         {{ partial "toc.html" . }}
         {{ if .Params.tags }}
         <div class="card mt-lg">
-          <h4 style="margin-bottom: 1rem; font-size: 0.9375rem;">Tags</h4>
+          <h4 style="margin-bottom: 1rem; font-size: 0.9375rem;">{{ i18n "singleTags" }}</h4>
           <div class="flex flex-wrap gap-xs">
+            {{ $page := . }}
             {{ range .Params.tags }}
-              <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}" class="btn btn-ghost btn-sm">{{ . }}</a>
+              <a href="{{ partial "relpath.html" (dict "target" (printf "/tags/%s/" (. | urlize)) "context" $page) }}" class="btn btn-ghost btn-sm">{{ . }}</a>
             {{ end }}
           </div>
         </div>

@@ -147,4 +147,4 @@ A single well-documented critical finding is worth more than ten low-quality rep
 
 *Happy hunting! Remember: every expert was once a beginner. Start small, stay consistent, and focus on learning over earning.*
 
-**Next up:** [AWS Security Hub Automation](/posts/aws-security-hub-automation/)
+**Next up:** [AWS Security Hub Automation](../aws-security-hub-automation/)

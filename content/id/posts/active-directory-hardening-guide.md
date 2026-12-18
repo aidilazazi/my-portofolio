@@ -1,22 +1,22 @@
 +++
 date = '2026-10-25T10:00:00+07:00'
 draft = false
-title = 'Active Directory Hardening Guide — Home Lab Practice Notes'
-description = 'Learning notes from building an Active Directory home lab and practicing hardening techniques. Covers tiered administration, delegation, monitoring, and automation with PowerShell - written from a student perspective.'
+title = 'Panduan Penguatan Active Directory — Catatan Praktik Home Lab'
+description = 'Catatan belajar dari membangun home lab Active Directory dan mempraktikkan teknik penguatan keamanan. Membahas administrasi bertingkat, delegasi, pemantauan, dan otomatisasi dengan PowerShell dari sudut pandang siswa.'
 type = 'post'
 layout = 'single'
 image = '/images/project-ad-assessment.webp'
-tags = ['Active Directory', 'Hardening', 'Blue Team', 'PowerShell', 'Home Lab', 'Learning']
-categories = ['Guides', 'Blue Team', 'Learning']
+tags = ['Active Directory', 'Penguatan', 'Blue Team', 'PowerShell', 'Home Lab', 'Pembelajaran']
+categories = ['Panduan', 'Blue Team', 'Pembelajaran']
 +++
 
-## Introduction
+## Pendahuluan
 
-As a cybersecurity student building my home lab, I documented the AD hardening techniques I practiced. This guide reflects my learning journey — prioritized by what I found most impactful for disrupting attack paths in a lab environment.
+Sebagai siswa keamanan siber yang membangun home lab, saya mendokumentasikan teknik penguatan AD yang saya praktikkan. Panduan ini mencerminkan proses belajar saya — dengan prioritas pada langkah yang paling berdampak untuk memutus jalur serangan di lingkungan lab.
 
-## The Hardening Hierarchy
+## Hierarki Penguatan
 
-Not all controls are equal. Prioritize by **impact on attack path disruption**:
+Tidak semua kontrol memiliki dampak yang sama. Tentukan prioritas berdasarkan **dampaknya dalam memutus jalur serangan**:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -28,13 +28,13 @@ Not all controls are equal. Prioritize by **impact on attack path disruption**:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Rule**: Compromise of a higher tier = compromise of all lower tiers. Protect Tier 0 first.
+**Aturan**: Jika tingkat yang lebih tinggi berhasil dikompromikan, seluruh tingkat di bawahnya juga berisiko. Lindungi Tier 0 terlebih dahulu.
 
 ---
 
-## Phase 1: Immediate Wins (Week 1-2)
+## Fase 1: Langkah Cepat (Minggu 1–2)
 
-### 1.1 Eliminate Unconstrained Delegation
+### 1.1 Hapus Delegasi Tanpa Batas
 
 ```powershell
 # Find computers with unconstrained delegation
@@ -45,9 +45,9 @@ Get-ADComputer -Filter {TrustedForDelegation -eq $true} -Properties TrustedForDe
 Set-ADComputer -Identity "SERVER01" -TrustedForDelegation $false
 ```
 
-**Exception**: Only domain controllers and specifically approved servers (with constrained delegation alternatives).
+**Pengecualian**: Hanya domain controller dan server yang telah mendapat persetujuan khusus (dengan alternatif constrained delegation).
 
-### 1.2 Enable Pre-Authentication for All Accounts
+### 1.2 Aktifkan Pre-Authentication untuk Semua Akun
 
 ```powershell
 # Find accounts with pre-auth disabled (AS-REP roasting targets)
@@ -58,7 +58,7 @@ Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} -Properties DoesNotRequireP
 Set-ADUser -Identity "svc_account" -DoesNotRequirePreAuth $false
 ```
 
-### 1.3 Reduce Domain Admins to Minimum
+### 1.3 Batasi Domain Admin ke Jumlah Minimum
 
 ```powershell
 # Current Domain Admins
@@ -69,7 +69,7 @@ Get-ADGroupMember -Identity "Domain Admins" -Recursive |
 # Move daily admins to Tier 0 admin group with time-bound access
 ```
 
-### 1.4 Deploy LAPS Everywhere
+### 1.4 Terapkan LAPS di Semua Sistem
 
 ```powershell
 # Verify LAPS deployment coverage
@@ -82,9 +82,9 @@ Get-ADComputer -Filter {ms-Mcs-AdmPwd -ne "$null"} -Properties ms-Mcs-AdmPwd |
 
 ---
 
-## Phase 2: Structural Hardening (Month 1-2)
+## Fase 2: Penguatan Struktural (Bulan 1–2)
 
-### 2.1 Implement Tiered Administration
+### 2.1 Terapkan Administrasi Bertingkat
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -103,10 +103,10 @@ Get-ADComputer -Filter {ms-Mcs-AdmPwd -ne "$null"} -Properties ms-Mcs-AdmPwd |
 └──────────────────────────────────────────────────────────────┘
 ```
 
-**Implementation**:
+**Penerapan**:
 1. Create OU structure: `OU=Admin Accounts,OU=Tier 0`, `OU=Tier 1`, `OU=Tier 2`
 2. Create groups: `G_Tier0_Admins`, `G_Tier1_ServerAdmins`, `G_Tier2_Helpdesk`
-3. Configure GPOs: Logon restrictions, PAW enforcement, credential guard
+3. Konfigurasikan GPO: pembatasan logon, penerapan PAW, dan Credential Guard
 
 ### 2.2 Constrained Delegation with Resource-Based Kerberos Constrained Delegation (RBCD)
 
@@ -122,7 +122,7 @@ $sqlServer = Get-ADComputer -Identity "SQL01"
 Set-ADComputer -Identity $sqlServer -PrincipalsAllowedToDelegateToAccount $webServer
 ```
 
-### 2.3 Protected Users Group & Authentication Policies
+### 2.3 Grup Protected Users & Kebijakan Autentikasi
 
 ```powershell
 # Add high-value accounts to Protected Users group
@@ -136,9 +136,9 @@ Add-ADGroupMember -Identity "Tier0_Silo" -Members "G_Tier0_Admins"
 
 ---
 
-## Phase 3: Monitoring & Detection (Month 2-3)
+## Fase 3: Pemantauan & Deteksi (Bulan 2–3)
 
-### 3.1 Enable Advanced Security Audit Policy
+### 3.1 Aktifkan Kebijakan Audit Keamanan Lanjutan
 
 ```powershell
 # Critical audit settings via GPO
@@ -162,7 +162,7 @@ Audit Directory Service Access = Success, Failure
 Audit Directory Service Changes = Success, Failure
 ```
 
-### 3.2 Deploy Microsoft Defender for Identity (MDI)
+### 3.2 Terapkan Microsoft Defender for Identity (MDI)
 
 ```powershell
 # MDI sensor deployment via GPO or SCCM
@@ -174,7 +174,7 @@ Audit Directory Service Changes = Success, Failure
 # - Domain Dominance (DCSync, Trust manipulation)
 ```
 
-### 3.3 BloodHound Baseline & Drift Detection
+### 3.3 Baseline BloodHound & Deteksi Perubahan Konfigurasi
 
 ```powershell
 # Run SharpHound weekly, compare to baseline
@@ -194,7 +194,7 @@ if ($diff) { Send-Alert -Message "AD drift detected: $($diff.Count) changes" }
 
 ---
 
-## Phase 4: Automation & Sustainability (Quarter 1-2)
+## Fase 4: Otomatisasi & Keberlanjutan (Kuartal 1–2)
 
 ### 4.1 Privileged Access Management (PAM)
 
@@ -207,7 +207,7 @@ if ($diff) { Send-Alert -Message "AD drift detected: $($diff.Count) changes" }
 # - Session recording for Tier 0 activities
 ```
 
-### 4.2 Automated Remediation Playbooks
+### 4.2 Playbook Remediasi Otomatis
 
 ```powershell
 # Example: Auto-remediate Domain Admin additions
@@ -229,7 +229,7 @@ if ($GroupName -eq "Domain Admins") {
 }
 ```
 
-### 4.3 Continuous Assessment Pipeline
+### 4.3 Pipeline Penilaian Berkelanjutan
 
 ```yaml
 # .github/workflows/ad-assessment.yml
@@ -256,9 +256,9 @@ jobs:
 
 ---
 
-## Quick Reference: Top 20 Hardening Checks
+## Referensi Cepat: 20 Pemeriksaan Penguatan Utama
 
-| # | Check | Priority | Verification |
+| # | Pemeriksaan | Prioritas | Verifikasi |
 |---|-------|----------|--------------|
 | 1 | No unconstrained delegation (except DCs) | P0 | `Get-ADComputer -Filter {TrustedForDelegation}` |
 | 2 | Pre-auth enabled for all accounts | P0 | `Get-ADUser -Filter {DoesNotRequirePreAuth}` |
@@ -283,24 +283,24 @@ jobs:
 
 ---
 
-## Resources & Tools
+## Sumber & Perangkat
 
-- **BloodHound** + **SharpHound** — Attack path analysis
-- **PingCastle** — AD health assessment (run monthly)
-- **AD ACL Scanner** — Permission auditing
-- **GPOADmin** — GPO change tracking
-- **DSInternals** — Password quality, KRBTGT, DPAPI
-- **ForestDruid** — Trust mapping
-- **ADRecon** — Comprehensive AD data collection
-
----
-
-## Summary
-
-AD hardening is not a one-time project — it's a continuous discipline. Start with Phase 1 (immediate attack path disruption), build structural controls in Phase 2, establish visibility in Phase 3, and automate sustainability in Phase 4.
-
-**The single most effective control**: Eliminate standing Domain Admin privileges. Implement tiered administration with JIT access. Everything else is defense-in-depth.
+- **BloodHound** + **SharpHound** — Analisis jalur serangan
+- **PingCastle** — Penilaian kesehatan AD (jalankan setiap bulan)
+- **AD ACL Scanner** — Audit izin
+- **GPOADmin** — Pelacakan perubahan GPO
+- **DSInternals** — Kualitas kata sandi, KRBTGT, DPAPI
+- **ForestDruid** — Pemetaan trust
+- **ADRecon** — Pengumpulan data AD secara menyeluruh
 
 ---
 
-*Questions or additions? [Contact me](/contact/) or open a discussion on [GitHub](https://github.com/aidilazazi).*
+## Ringkasan
+
+Penguatan AD bukan proyek sekali jalan — ini merupakan upaya berkelanjutan. Mulai dari Fase 1 (memutus jalur serangan dengan cepat), bangun kontrol struktural pada Fase 2, tingkatkan visibilitas pada Fase 3, lalu otomatisasikan keberlanjutan pada Fase 4.
+
+**Kontrol yang paling efektif**: Hilangkan hak Domain Admin yang selalu aktif. Terapkan administrasi bertingkat dengan akses JIT. Langkah lainnya menjadi lapisan pertahanan tambahan.
+
+---
+
+*Ada pertanyaan atau masukan? [Hubungi saya](../../contact/) atau mulai diskusi di [GitHub](https://github.com/aidilazazi).*

@@ -1,0 +1,56 @@
+# Certificate metadata: filename (without extension) -> details
+# Keys must match the base filename in assets/sertifikat/
+"ACP 1 2026-1":
+  issuer: "Axioo Class Program"
+  date: "2026-11-01"
+  label: "Axioo Class Program #1"
+
+"ACP 2 2026-1":
+  issuer: "Axioo Class Program"
+  date: "2026-11-01"
+  label: "Axioo Class Program #2"
+
+"AI4Y-NC-1":
+  issuer: "AI4Youth"
+  date: "2026-10-01"
+  label: "AI4Youth National Competition"
+
+"CTF JOINTSXINSPIRE UGM":
+  issuer: "JOINTS x INSPIRE UGM"
+  date: "2026-10-01"
+  label: "CTF Competition"
+
+"DigMar X-1":
+  issuer: "DigMar"
+  date: "2026-09-01"
+  label: "Digital Marketing Certification"
+
+"IT Specialist Network":
+  issuer: "Certiport / Pearson VUE"
+  date: "2026-05-01"
+  label: "Information Technology Specialist: Networking"
+
+"Makeblock Logic Fundamental-1":
+  issuer: "Makeblock"
+  date: "2026-08-01"
+  label: "Logic Fundamental Certification"
+
+"OJM2025":
+  issuer: "Olimpiade Jaringan Multimedia"
+  date: "2025-11-01"
+  label: "OJM 2025 Participant"
+
+"OJM2026":
+  issuer: "Olimpiade Jaringan Multimedia"
+  date: "2026-11-01"
+  label: "OJM 2026 Participant"
+
+"TSA CCTV Surveillance System Instalation-1":
+  issuer: "TelView Security Academy"
+  date: "2026-07-01"
+  label: "CCTV Surveillance System Installation"
+
+"TSA Security Product Knowledge-1":
+  issuer: "TelView Security Academy"
+  date: "2026-07-01"
+  label: "Security Product Knowledge"

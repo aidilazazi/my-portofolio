@@ -303,4 +303,4 @@ AD hardening is not a one-time project — it's a continuous discipline. Start w
 
 ---
 
-*Questions or additions? [Contact me](/contact/) or open a discussion on [GitHub](https://github.com/aidilazazi).*
+*Questions or additions? [Contact me](../../contact/) or open a discussion on [GitHub](https://github.com/aidilazazi).*

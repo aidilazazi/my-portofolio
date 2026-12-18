@@ -1,0 +1,85 @@
+{{- /*
+  Compute a page-relative URL for a local target.
+  Usage: {{ partial "relpath.html" (dict "target" "/about/" "context" .) }}
+*/ -}}
+{{- $context := .context -}}
+{{- $basePath := "/my-portfolio" -}}
+{{- $currentPath := strings.TrimPrefix $basePath $context.RelPermalink -}}
+{{- if or (eq $context.Kind "home") (or (eq $context.Kind "section") (or (eq $context.Kind "taxonomy") (eq $context.Kind "term"))) -}}
+  {{- with $context.Paginator -}}
+    {{- if gt .PageNumber 1 -}}
+      {{- $currentPath = strings.TrimPrefix $basePath .URL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $targetPath := strings.TrimPrefix $basePath .target -}}
+{{- if not (hasPrefix $targetPath "/") -}}
+  {{- $targetPath = printf "/%s" $targetPath -}}
+{{- end -}}
+
+{{- $language := $context.Site.Language.Lang -}}
+{{- if strings.Contains $context.RelPermalink "/en/" -}}
+  {{- $language = "en" -}}
+{{- else if strings.Contains $context.RelPermalink "/id/" -}}
+  {{- $language = "id" -}}
+{{- end -}}
+
+{{- $localizedTarget := eq $targetPath "/" -}}
+{{- if or (hasPrefix $targetPath "/about/") (hasPrefix $targetPath "/projects/") -}}
+  {{- $localizedTarget = true -}}
+{{- else if or (hasPrefix $targetPath "/posts/") (hasPrefix $targetPath "/contact/") -}}
+  {{- $localizedTarget = true -}}
+{{- else if or (hasPrefix $targetPath "/privacy/") (hasPrefix $targetPath "/terms/") -}}
+  {{- $localizedTarget = true -}}
+{{- else if eq $targetPath "/index.xml" -}}
+  {{- $localizedTarget = true -}}
+{{- end -}}
+{{- $hasLanguagePrefix := or (hasPrefix $targetPath "/id/") (hasPrefix $targetPath "/en/") -}}
+{{- if and $localizedTarget (not $hasLanguagePrefix) -}}
+  {{- $targetPath = printf "/%s%s" $language $targetPath -}}
+{{- end -}}
+
+{{- $currentSegments := split (strings.Trim $currentPath "/") "/" -}}
+{{- if eq (strings.Trim $currentPath "/") "" -}}
+  {{- $currentSegments = slice -}}
+{{- else if strings.HasSuffix $context.RelPermalink ".html" -}}
+  {{- $currentSegments = first (sub (len $currentSegments) 1) $currentSegments -}}
+{{- end -}}
+{{- $targetSegments := split (strings.Trim $targetPath "/") "/" -}}
+{{- if eq (strings.Trim $targetPath "/") "" -}}
+  {{- $targetSegments = slice -}}
+{{- end -}}
+
+{{- $commonSegments := 0 -}}
+{{- $matching := true -}}
+{{- range $index, $segment := $currentSegments -}}
+  {{- if and $matching (lt $index (len $targetSegments)) (eq $segment (index $targetSegments $index)) -}}
+    {{- $commonSegments = add $commonSegments 1 -}}
+  {{- else -}}
+    {{- $matching = false -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $upCount := sub (len $currentSegments) $commonSegments -}}
+{{- $up := "" -}}
+{{- if gt $upCount 0 -}}
+  {{- range seq 1 $upCount -}}
+    {{- $up = printf "%s../" $up -}}
+  {{- end -}}
+{{- end -}}
+{{- $targetTail := "" -}}
+{{- range $index, $segment := $targetSegments -}}
+  {{- if ge $index $commonSegments -}}
+    {{- if ne $targetTail "" -}}
+      {{- $targetTail = printf "%s/" $targetTail -}}
+    {{- end -}}
+    {{- $targetTail = printf "%s%s" $targetTail $segment -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (ne $targetTail "") (strings.HasSuffix $targetPath "/") -}}
+  {{- $targetTail = printf "%s/" $targetTail -}}
+{{- end -}}
+{{- if and (eq $targetTail "") (eq $up "") -}}
+  {{- $targetTail = "./" -}}
+{{- end -}}
+{{- printf "%s%s" $up $targetTail | safeHTML -}}

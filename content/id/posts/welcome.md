@@ -1,11 +1,11 @@
 +++
 date = '2026-12-17T12:25:08+07:00'
 draft = false
-title = 'Getting Started with Bug Bounty Hunting: A Practical Guide'
-description = 'A comprehensive guide for beginners looking to start their bug bounty journey, covering platforms, methodologies, and essential tools.'
+title = 'Memulai Bug Bounty: Panduan Praktis'
+description = 'Panduan bagi pemula untuk memahami bug bounty, program publik dan privat, etika, pelaporan, serta sumber belajar.'
 type = 'post'
 layout = 'single'
-tags = ['Bug Bounty', 'Security Testing', 'Web Security', 'Beginner Guide']
+tags = ['Bug Bounty', 'Pengujian Keamanan', 'Keamanan Web', 'Panduan Pemula']
 categories = ['Tutorial']
 +++
 
@@ -147,4 +147,4 @@ A single well-documented critical finding is worth more than ten low-quality rep
 
 *Happy hunting! Remember: every expert was once a beginner. Start small, stay consistent, and focus on learning over earning.*
 
-**Next up:** [AWS Security Hub Automation](/posts/aws-security-hub-automation/)
+**Next up:** [AWS Security Hub Automation](../aws-security-hub-automation/)

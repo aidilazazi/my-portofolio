@@ -1,69 +1,69 @@
 ---
-title: "Terms of Service"
-description: "Terms of service for Aidil's cybersecurity portfolio website."
+title: "Ketentuan Layanan"
+description: "Ketentuan layanan untuk situs portofolio keamanan siber Aidil."
 date: 2026-12-17
 type: "page"
 layout: "single"
 ---
 
-# Terms of Service
+# Ketentuan Layanan
 
-**Last updated:** December 17, 2026
+**Terakhir diperbarui:** 17 Desember 2026
 
-By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement.
+Dengan mengakses dan menggunakan situs web ini, Anda menerima dan setuju untuk terikat oleh ketentuan dalam perjanjian ini.
 
-## Use of This Website
+## Penggunaan Situs Web Ini
 
-This website is a personal portfolio showcasing cybersecurity research, projects, and professional services. You may:
-- Browse and read content for personal, non-commercial purposes
-- Share links to content with proper attribution
-- Contact the author for professional inquiries
+Situs ini adalah portofolio pribadi yang menampilkan riset keamanan siber, proyek, dan layanan profesional. Anda boleh:
+- Menelusuri dan membaca konten untuk keperluan pribadi dan nonkomersial
+- Membagikan tautan ke konten dengan atribusi yang sesuai
+- Menghubungi pemilik situs untuk keperluan profesional
 
-You may not:
-- Copy, reproduce, or distribute content without permission
-- Use content for commercial purposes without explicit authorization
-- Attempt to compromise the security of this website
-- Use automated tools to scrape or crawl content excessively
+Anda tidak boleh:
+- Menyalin, memperbanyak, atau mendistribusikan konten tanpa izin
+- Menggunakan konten untuk tujuan komersial tanpa persetujuan tegas
+- Mencoba mengganggu atau membahayakan keamanan situs ini
+- Menggunakan alat otomatis untuk mengambil atau merayapi konten secara berlebihan
 
-## Professional Services
+## Layanan Profesional
 
-Information about security consulting, penetration testing, and other services is provided for informational purposes only. Engagement terms, scope, and pricing are negotiated separately through formal agreements.
+Informasi tentang konsultasi keamanan, penetration testing, dan layanan lainnya disediakan hanya untuk tujuan informasi. Ketentuan kerja, ruang lingkup, dan harga dibahas secara terpisah melalui perjanjian resmi.
 
-## Intellectual Property
+## Kekayaan Intelektual
 
-All content on this website (text, graphics, code, designs) is the intellectual property of the author unless otherwise stated. Code snippets and technical examples may be used for educational purposes with attribution.
+Seluruh konten di situs ini (teks, grafis, kode, dan desain) merupakan kekayaan intelektual pemilik situs, kecuali dinyatakan lain. Cuplikan kode dan contoh teknis dapat digunakan untuk tujuan pendidikan dengan mencantumkan atribusi.
 
-## Disclaimer
+## Penafian
 
-The information on this website is provided "as is" without warranties of any kind. The author makes no representations about the accuracy, completeness, or suitability of the content.
+Informasi di situs ini disediakan "sebagaimana adanya" tanpa jaminan dalam bentuk apa pun. Pemilik situs tidak memberikan pernyataan mengenai keakuratan, kelengkapan, atau kesesuaian konten.
 
-The author is not liable for any damages arising from the use or inability to use this website, including but not limited to direct, indirect, incidental, or consequential damages.
+Pemilik situs tidak bertanggung jawab atas kerugian yang timbul akibat penggunaan atau ketidakmampuan menggunakan situs ini, termasuk tetapi tidak terbatas pada kerugian langsung, tidak langsung, insidental, atau konsekuensial.
 
-## Security Research
+## Riset Keamanan
 
-Vulnerability disclosures and security research published on this website follow responsible disclosure practices. Proof-of-concept code is shared for educational purposes only. Users are responsible for complying with applicable laws.
+Pengungkapan kerentanan dan riset keamanan yang diterbitkan di situs ini mengikuti praktik responsible disclosure. Kode proof-of-concept dibagikan hanya untuk tujuan pendidikan. Pengguna bertanggung jawab untuk mematuhi hukum yang berlaku.
 
-## External Links
+## Tautan Eksternal
 
-This website may contain links to third-party websites. These links are provided for convenience only. The author is not responsible for the content, privacy practices, or security of external sites.
+Situs ini mungkin memuat tautan ke situs pihak ketiga. Tautan tersebut disediakan untuk kemudahan Anda. Pemilik situs tidak bertanggung jawab atas konten, praktik privasi, atau keamanan situs eksternal.
 
-## Limitation of Liability
+## Batasan Tanggung Jawab
 
-In no event shall the author be liable for any special, direct, indirect, consequential, or incidental damages or any damages whatsoever, whether in an action of contract, negligence, or other tort, arising out of or in connection with the use of this website.
+Pemilik situs tidak bertanggung jawab atas kerugian khusus, langsung, tidak langsung, konsekuensial, insidental, atau kerugian apa pun, baik berdasarkan kontrak, kelalaian, maupun perbuatan melawan hukum lainnya, yang timbul dari atau berkaitan dengan penggunaan situs ini.
 
-## Governing Law
+## Hukum yang Berlaku
 
-These terms shall be governed by and construed in accordance with applicable laws. Any disputes shall be resolved in the appropriate jurisdiction.
+Ketentuan ini diatur dan ditafsirkan sesuai dengan hukum yang berlaku. Setiap sengketa akan diselesaikan di yurisdiksi yang berwenang.
 
-## Changes to Terms
+## Perubahan Ketentuan
 
-The author reserves the right to modify these terms at any time. Changes are effective immediately upon posting. Continued use of the website constitutes acceptance of modified terms.
+Pemilik situs berhak mengubah ketentuan ini kapan saja. Perubahan berlaku segera setelah dipublikasikan. Dengan terus menggunakan situs ini, Anda dianggap menerima ketentuan yang telah diperbarui.
 
-## Contact
+## Kontak
 
-For questions about these Terms of Service, contact:
+Jika memiliki pertanyaan tentang Ketentuan Layanan ini, hubungi:
 **security@aidil.dev**
 
 ---
 
-*These terms are based on a template and adapted for a personal portfolio website. They do not constitute legal advice.*
+*Ketentuan ini didasarkan pada templat dan disesuaikan untuk situs portofolio pribadi. Dokumen ini bukan merupakan nasihat hukum.*

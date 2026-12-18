@@ -1,81 +1,81 @@
 ---
-title: "Privacy Policy"
-description: "Privacy policy for Aidil's cybersecurity portfolio website."
+title: "Kebijakan Privasi"
+description: "Kebijakan privasi untuk situs portofolio keamanan siber Aidil."
 date: 2026-12-17
 type: "page"
 layout: "single"
 ---
 
-# Privacy Policy
+# Kebijakan Privasi
 
-**Last updated:** December 17, 2026
+**Terakhir diperbarui:** 17 Desember 2026
 
-This Privacy Policy describes how your personal information is collected, used, and shared when you visit or interact with this website.
+Kebijakan Privasi ini menjelaskan cara informasi pribadi Anda dikumpulkan, digunakan, dan dibagikan saat mengunjungi atau berinteraksi dengan situs web ini.
 
-## Information We Collect
+## Informasi yang Kami Kumpulkan
 
-### Automatically Collected Information
-When you visit this website, certain information is automatically collected:
-- IP address
-- Browser type and version
-- Operating system
-- Referring URLs
-- Pages visited
-- Time and date of visits
-- Time spent on pages
+### Informasi yang Dikumpulkan Otomatis
+Saat Anda mengunjungi situs web ini, beberapa informasi akan dikumpulkan secara otomatis:
+- Alamat IP
+- Jenis dan versi browser
+- Sistem operasi
+- URL perujuk
+- Halaman yang dikunjungi
+- Waktu dan tanggal kunjungan
+- Durasi kunjungan halaman
 
-### Cookies and Tracking Technologies
-This website uses minimal cookies:
-- **Essential cookies**: Required for the website to function properly (session management, security)
-- **Analytics cookies**: Help us understand how visitors interact with the website (if enabled)
+### Cookie dan Teknologi Pelacakan
+Situs web ini menggunakan cookie secara terbatas:
+- **Cookie esensial**: Diperlukan agar situs berfungsi dengan baik (pengelolaan sesi dan keamanan)
+- **Cookie analitik**: Membantu kami memahami interaksi pengunjung dengan situs (jika diaktifkan)
 
-We do not use third-party tracking cookies, advertising cookies, or social media tracking pixels.
+Kami tidak menggunakan cookie pelacakan pihak ketiga, cookie iklan, atau piksel pelacakan media sosial.
 
-## How We Use Your Information
+## Cara Kami Menggunakan Informasi Anda
 
-We use the collected information to:
-- Provide and maintain the website
-- Improve website performance and user experience
-- Analyze website traffic and usage patterns
-- Ensure website security and prevent fraud
+Informasi yang dikumpulkan kami gunakan untuk:
+- Menyediakan dan memelihara situs web
+- Meningkatkan kinerja situs dan pengalaman pengguna
+- Menganalisis lalu lintas serta pola penggunaan situs
+- Menjaga keamanan situs dan mencegah penipuan
 
-## Data Sharing
+## Pembagian Data
 
-We do not sell, trade, or rent your personal information to third parties. Your data may be shared only:
-- With service providers who assist in operating this website (hosting, analytics)
-- When required by law or to protect our rights
-- With your explicit consent
+Kami tidak menjual, memperdagangkan, atau menyewakan informasi pribadi Anda kepada pihak ketiga. Data Anda hanya dapat dibagikan:
+- Kepada penyedia layanan yang membantu mengoperasikan situs ini (hosting, analitik)
+- Jika diwajibkan oleh hukum atau diperlukan untuk melindungi hak kami
+- Dengan persetujuan tegas dari Anda
 
-## Data Retention
+## Penyimpanan Data
 
-Automatically collected data is retained for a maximum of 12 months. You can request deletion of your data at any time by contacting us.
+Data yang dikumpulkan otomatis disimpan paling lama selama 12 bulan. Anda dapat meminta penghapusan data kapan saja dengan menghubungi kami.
 
-## Your Rights
+## Hak Anda
 
-Depending on your jurisdiction, you may have the right to:
-- Access your personal data
-- Request correction of inaccurate data
-- Request deletion of your data
-- Restrict or object to processing
-- Data portability
+Sesuai yurisdiksi yang berlaku, Anda mungkin memiliki hak untuk:
+- Mengakses data pribadi Anda
+- Meminta koreksi atas data yang tidak akurat
+- Meminta penghapusan data Anda
+- Membatasi atau menolak pemrosesan data
+- Meminta pemindahan data
 
-## Security
+## Keamanan
 
-We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.
+Kami menerapkan langkah teknis dan organisasional yang sesuai untuk melindungi informasi pribadi Anda dari akses, perubahan, pengungkapan, atau penghapusan tanpa izin.
 
-## Third-Party Links
+## Tautan Pihak Ketiga
 
-This website may contain links to third-party websites. We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies.
+Situs ini mungkin memuat tautan ke situs pihak ketiga. Kami tidak bertanggung jawab atas praktik privasi situs tersebut. Kami menyarankan Anda untuk membaca kebijakan privasi masing-masing situs.
 
-## Changes to This Policy
+## Perubahan Kebijakan
 
-We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated "Last updated" date.
+Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan dicantumkan di halaman ini beserta tanggal "Terakhir diperbarui" yang baru.
 
-## Contact Us
+## Hubungi Kami
 
-If you have questions about this Privacy Policy, please contact us at:
+Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi:
 **security@aidil.dev**
 
 ---
 
-*This privacy policy is based on a template and adapted for a personal portfolio website. It does not constitute legal advice.*
+*Kebijakan privasi ini didasarkan pada templat dan disesuaikan untuk situs portofolio pribadi. Dokumen ini bukan merupakan nasihat hukum.*

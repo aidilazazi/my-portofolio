@@ -8,47 +8,46 @@
           <circle cx="12" cy="12" r="10"/>
           <path d="M12 6v6l4 2"/>
         </svg>
-        <span>TKJ Class XII • SMK Sunan Drajat Lamongan</span>
+        <span>{{ i18n "homeStatus" }}</span>
       </div>
     </div>
     <h1 id="hero-title" class="hero__title animate-fade-in-up delay-1">
-      Learning Cybersecurity Through<br><span class="text-accent">Hands-On Practice</span>
+      {{ i18n "homeTitle" }}<br><span class="text-accent">{{ i18n "homeTitleAccent" }}</span>
     </h1>
     <p class="hero__subtitle animate-fade-in-up delay-2">
-      IT Support & Network student exploring offensive security, web application testing, and network infrastructure. 
-      Building tools, breaking labs, and documenting the journey.
+      {{ i18n "homeSubtitle" }}
     </p>
     <div class="hero__actions animate-fade-in-up delay-3">
-      <a href="/projects/" class="btn btn-primary btn-lg">
+      <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="btn btn-primary btn-lg">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
         </svg>
-        View Projects
+        {{ i18n "homeProjects" }}
       </a>
-      <a href="/contact/" class="btn btn-outline btn-lg">
+      <a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="btn btn-outline btn-lg">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
           <polyline points="22,6 12,13 2,6"/>
         </svg>
-        Get In Touch
+        {{ i18n "homeContact" }}
       </a>
     </div>
     <div class="hero__stats animate-fade-in-up delay-4">
       <div class="hero__stat">
         <span class="hero__stat-value">97/100</span>
-        <span class="hero__stat-label">PKL Score</span>
+        <span class="hero__stat-label">{{ i18n "homePKL" }}</span>
       </div>
       <div class="hero__stat">
         <span class="hero__stat-value">88.7</span>
-        <span class="hero__stat-label">Avg Grade</span>
+        <span class="hero__stat-label">{{ i18n "homeGrade" }}</span>
       </div>
       <div class="hero__stat">
         <span class="hero__stat-value">4</span>
-        <span class="hero__stat-label">Projects</span>
+        <span class="hero__stat-label">{{ i18n "homeProjectCount" }}</span>
       </div>
       <div class="hero__stat">
         <span class="hero__stat-value">3+</span>
-        <span class="hero__stat-label">Certifications</span>
+        <span class="hero__stat-label">{{ i18n "homeCertifications" }}</span>
       </div>
     </div>
   </div>
@@ -62,27 +61,25 @@
         <img src="/images/about-anime.png" alt="Ahmad Aidil Azazi - TKJ Student & Cybersecurity Learner" loading="lazy">
       </div>
       <div class="about__content animate-fade-in-up delay-1">
-        <h2 id="about-title" class="about__title">About Me</h2>
+        <h2 id="about-title" class="about__title">{{ i18n "homeAboutTitle" }}</h2>
         <p class="about__text">
-          I'm a <strong>Class XII TKJ student</strong> at <strong>SMK Sunan Drajat Lamongan</strong> with a focus on IT Support, networking, and cybersecurity. 
-          My journey started with hands-on hardware troubleshooting and network configuration, leading me to explore offensive security.
+          {{ i18n "homeAboutFirst" | safeHTML }}
         </p>
         <p class="about__text">
-          Currently learning through <strong>PortSwigger Web Security Academy</strong>, <strong>TryHackMe</strong>, and practical labs. 
-          I enjoy breaking things to understand how they work — from SQL injection and XSS to network reconnaissance and AD concepts.
+          {{ i18n "homeAboutSecond" | safeHTML }}
         </p>
         <div class="about__highlights">
           <div class="about__highlight">
             <svg class="about__highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
-            <span>IT Specialist: Networking</span>
+            <span>{{ i18n "homeCertificationHighlight" }}</span>
           </div>
           <div class="about__highlight">
             <svg class="about__highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
             </svg>
-            <span>CTF Player (JOINTS, OJM)</span>
+            <span>{{ i18n "homeCTFHighlight" }}</span>
           </div>
           <div class="about__highlight">
             <svg class="about__highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -91,11 +88,11 @@
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            <span>Python • MikroTik • Linux</span>
+            <span>{{ i18n "homeSkillsHighlight" }}</span>
           </div>
         </div>
-        <a href="/about/" class="btn btn-primary mt-md">
-          Read More
+        <a href="{{ partial "relpath.html" (dict "target" "/about/" "context" .) }}" class="btn btn-primary mt-md">
+          {{ i18n "homeReadMore" }}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
@@ -106,14 +103,15 @@
 </section>
 
 {{/* Featured Projects Section */}}
+{{ $currentPage := . }}
 <section class="projects section" aria-labelledby="projects-title">
   <div class="container">
     <header class="projects__header animate-fade-in-up">
-      <h2 id="projects-title" class="projects__title">Projects & Learning</h2>
-      <p class="projects__subtitle">Hands-on projects, security labs, and tools built while learning cybersecurity.</p>
+      <h2 id="projects-title" class="projects__title">{{ i18n "homeProjectsTitle" }}</h2>
+      <p class="projects__subtitle">{{ i18n "homeProjectsSubtitle" }}</p>
     </header>
     <div class="projects__grid" role="list">
-      {{ range first 6 (where .Site.RegularPages "Section" "projects") }}
+      {{ range first 6 (where .Site.RegularPages "Type" "project") }}
         <article class="project-card" role="listitem">
           {{ with .Params.image }}
             <img src="{{ . | absURL }}" alt="" class="project-card__image" loading="lazy">
@@ -128,7 +126,7 @@
           <div class="project-card__content">
             <h3 class="project-card__title">{{ .Title }}</h3>
             <p class="project-card__description">{{ .Params.description | default .Summary | truncate 160 }}</p>
-            <div class="project-card__tags" aria-label="Technologies used">
+            <div class="project-card__tags" aria-label="{{ i18n "technologiesUsed" }}">
               {{ with .Params.tags }}
                 {{ range first 4 . }}
                   <span class="project-card__tag">{{ . }}</span>
@@ -136,8 +134,8 @@
               {{ end }}
             </div>
             <div class="project-card__footer">
-              <a href="{{ .RelPermalink }}" class="project-card__link">
-                View Details
+              <a href="{{ partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}" class="project-card__link">
+                {{ i18n "homeDetails" }}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
@@ -148,19 +146,104 @@
       {{ end }}
     </div>
     <div class="projects__cta animate-fade-in-up">
-      <a href="/projects/" class="btn btn-outline btn-lg">View All Projects</a>
+      <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" $currentPage) }}" class="btn btn-outline btn-lg">{{ i18n "homeAllProjects" }}</a>
     </div>
   </div>
 </section>
 
+{{/* Certificates Section */}}
+{{ $allCerts := resources.Match "sertifikat/*" }}
+{{ $certificates := slice }}
+{{ range $allCerts }}
+  {{ $name := replaceRE "^/sertifikat/|\\.[^.]+$" "" .Name }}
+  {{ if not (strings.HasSuffix $name "-2") }}
+    {{ $certificates = $certificates | append . }}
+  {{ end }}
+{{ end }}
+{{ $certificates = sort $certificates "Name" }}
+{{ if $certificates }}
+<section class="certificates section" aria-labelledby="certificates-title">
+  <div class="container">
+    <header class="projects__header animate-fade-in-up">
+      <h2 id="certificates-title" class="projects__title">{{ i18n "homeCertificatesTitle" }}</h2>
+      <p class="projects__subtitle">{{ i18n "homeCertificatesSubtitle" }}</p>
+    </header>
+  </div>
+  <div class="certificates__marquee">
+    <div class="certificates__track">
+      <div class="certificates__group" role="list">
+        {{ range $certificates }}
+          {{ $certificateName := replaceRE "^/sertifikat/|\\.[^.]+$" "" .Name }}
+          {{ $displayName := replaceRE "-1$" "" $certificateName }}
+          {{ $pdfBaseName := replaceRE "-1$" "" $certificateName }}
+          {{ $pdfName := printf "%s.pdf" $pdfBaseName }}
+          {{ $pdfResource := resources.Get (printf "sertifikat/%s" $pdfName) }}
+          {{ $previewSrc := .RelPermalink }}
+          {{ $linkHref := .RelPermalink }}
+          {{ if $pdfResource }}
+            {{ $previewSrc = printf "/cert-thumbs/%s.jpg" $pdfBaseName }}
+            {{ $linkHref = $pdfResource.RelPermalink }}
+          {{ end }}
+          <article class="certificate-card" role="listitem">
+            <img class="certificate-card__preview" src="{{ $previewSrc }}" alt="{{ i18n "homeCertificatePreview" }}: {{ $displayName }}" loading="lazy">
+            {{ $certData := index $.Site.Data.certificates $certificateName }}
+            <div class="certificate-card__meta">
+              <h3 class="certificate-card__title">
+                <a href="{{ $linkHref }}" target="_blank" rel="noopener noreferrer">{{ $displayName }}</a>
+              </h3>
+              {{ with $certData }}
+                <div class="certificate-card__details">
+                  <span class="certificate-card__issuer">{{ .issuer }}</span>
+                  <time class="certificate-card__date" datetime="{{ .date }}">{{ .date | time.Format "Jan 2006" }}</time>
+                </div>
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+      <div class="certificates__group" role="list" aria-hidden="true">
+        {{ range $certificates }}
+          {{ $certificateName := replaceRE "^/sertifikat/|\\.[^.]+$" "" .Name }}
+          {{ $displayName := replaceRE "-1$" "" $certificateName }}
+          {{ $pdfBaseName := replaceRE "-1$" "" $certificateName }}
+          {{ $pdfName := printf "%s.pdf" $pdfBaseName }}
+          {{ $pdfResource := resources.Get (printf "sertifikat/%s" $pdfName) }}
+          {{ $previewSrc := .RelPermalink }}
+          {{ $linkHref := .RelPermalink }}
+          {{ if $pdfResource }}
+            {{ $previewSrc = printf "/cert-thumbs/%s.jpg" $pdfBaseName }}
+            {{ $linkHref = $pdfResource.RelPermalink }}
+          {{ end }}
+          <article class="certificate-card" role="listitem">
+            <img class="certificate-card__preview" src="{{ $previewSrc }}" alt="" loading="lazy">
+            {{ $certData := index $.Site.Data.certificates $certificateName }}
+            <div class="certificate-card__meta">
+              <h3 class="certificate-card__title">
+                <a href="{{ $linkHref }}" target="_blank" rel="noopener noreferrer" tabindex="-1">{{ $displayName }}</a>
+              </h3>
+              {{ with $certData }}
+                <div class="certificate-card__details">
+                  <span class="certificate-card__issuer">{{ .issuer }}</span>
+                  <time class="certificate-card__date" datetime="{{ .date }}">{{ .date | time.Format "Jan 2006" }}</time>
+                </div>
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
 {{/* Latest Blog Posts Section */}}
-{{ $posts := first 3 (where .Site.RegularPages "Section" "posts") }}
+{{ $posts := first 3 (where .Site.RegularPages "Type" "post") }}
 {{ if $posts }}
 <section class="section" aria-labelledby="blog-title">
   <div class="container">
     <header class="projects__header animate-fade-in-up">
-      <h2 id="blog-title" class="projects__title">Learning Notes & Writeups</h2>
-      <p class="projects__subtitle">Documenting the learning journey — lab writeups, tool guides, and security concepts.</p>
+      <h2 id="blog-title" class="projects__title">{{ i18n "homePostsTitle" }}</h2>
+      <p class="projects__subtitle">{{ i18n "homePostsSubtitle" }}</p>
     </header>
     <div class="projects__grid" role="list">
       {{ range $posts }}
@@ -172,10 +255,10 @@
               <span class="blog-card__category">{{ index . 0 }}</span>
             {{ end }}
           </div>
-          <h3 class="blog-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="blog-card__title"><a href="{{ partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}">{{ .Title }}</a></h3>
           <p class="blog-card__excerpt">{{ .Summary | truncate 180 }}</p>
-          <a href="{{ .RelPermalink }}" class="blog-card__link">
-            Read More
+          <a href="{{ partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}" class="blog-card__link">
+            {{ i18n "homeReadPost" }}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -184,7 +267,7 @@
       {{ end }}
     </div>
     <div class="projects__cta animate-fade-in-up">
-      <a href="/posts/" class="btn btn-outline btn-lg">View All Notes</a>
+      <a href="{{ partial "relpath.html" (dict "target" "/posts/" "context" $currentPage) }}" class="btn btn-outline btn-lg">{{ i18n "homeAllPosts" }}</a>
     </div>
   </div>
 </section>
@@ -195,10 +278,9 @@
   <div class="container">
     <div class="contact__grid">
       <div class="contact__info animate-fade-in-up">
-        <h2 id="contact-title" class="contact__title">Let's Connect</h2>
+        <h2 id="contact-title" class="contact__title">{{ i18n "homeConnect" }}</h2>
         <p class="contact__description">
-          Open for <strong>internship, entry-level, part-time, and freelance</strong> opportunities in IT Support, Networking, and Cybersecurity. 
-          Currently a student (~2–3 hrs/day), available for remote work worldwide.
+          {{ i18n "homeConnectText" | safeHTML }}
         </p>
         <div class="contact__methods">
           <a href="mailto:aidilazazi@gmail.com" class="contact__method">
@@ -225,14 +307,14 @@
               <span class="contact__method-value">aidilazazi</span>
             </div>
           </a>
-          <a href="/contact/" class="contact__method">
+          <a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="contact__method">
             <svg class="contact__method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
             <div>
-              <span class="contact__method-label">Full Contact Info</span>
-              <span class="contact__method-value">Phone, CV, Details</span>
+              <span class="contact__method-label">{{ i18n "homeFullContact" }}</span>
+              <span class="contact__method-value">{{ i18n "homePhoneCV" }}</span>
             </div>
           </a>
         </div>

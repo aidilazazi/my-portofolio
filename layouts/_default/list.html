@@ -17,6 +17,7 @@
     {{ end }}
 
     {{ $pages := .Pages }}
+    {{ $currentPage := . }}
     {{ if $pages }}
       <div class="projects__grid" role="list">
         {{ range $pages }}
@@ -32,9 +33,9 @@
               </div>
             {{ end }}
             <div class="project-card__content">
-              <h3 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <h3 class="project-card__title"><a href="{{ partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}">{{ .Title }}</a></h3>
               <p class="project-card__description">{{ .Params.description | default .Summary | truncate 160 }}</p>
-              <div class="project-card__tags" aria-label="Technologies used">
+              <div class="project-card__tags" aria-label="{{ i18n "technologiesUsed" }}">
                 {{ with .Params.tags }}
                   {{ range first 4 . }}
                     <span class="project-card__tag">{{ . }}</span>
@@ -42,8 +43,8 @@
                 {{ end }}
               </div>
               <div class="project-card__footer">
-                <a href="{{ .RelPermalink }}" class="project-card__link">
-                  View Details
+                <a href="{{ partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}" class="project-card__link">
+                  {{ i18n "listViewDetails" }}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
@@ -56,15 +57,15 @@
 
       {{/* Pagination */}}
       {{ if gt (len $pages) 10 }}
-        <nav class="pagination flex-center gap-sm mt-xl" aria-label="Pagination">
+        <nav class="pagination flex-center gap-sm mt-xl" aria-label="{{ i18n "listPagination" }}">
           {{ if .Paginator.HasPrev }}
-            <a href="{{ .Paginator.Prev.URL }}" class="btn btn-outline">Previous</a>
+            <a href="{{ partial "relpath.html" (dict "target" .Paginator.Prev.URL "context" $currentPage) }}" class="btn btn-outline">{{ i18n "listPrevious" }}</a>
           {{ end }}
           <span class="flex-center" style="width: 44px; height: 44px; color: var(--color-text-muted);">
-            Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}
+            {{ i18n "listPage" }} {{ .Paginator.PageNumber }} {{ i18n "listOf" }} {{ .Paginator.TotalPages }}
           </span>
           {{ if .Paginator.HasNext }}
-            <a href="{{ .Paginator.Next.URL }}" class="btn btn-outline">Next</a>
+            <a href="{{ partial "relpath.html" (dict "target" .Paginator.Next.URL "context" $currentPage) }}" class="btn btn-outline">{{ i18n "listNext" }}</a>
           {{ end }}
         </nav>
       {{ end }}
@@ -75,8 +76,8 @@
           <line x1="9" y1="9" x2="15" y2="15"/>
           <line x1="15" y1="9" x2="9" y2="15"/>
         </svg>
-        <h3 style="margin-bottom: 0.5rem;">No projects found</h3>
-        <p class="text-muted">Check back later for new content.</p>
+        <h3 style="margin-bottom: 0.5rem;">{{ i18n "listNoneTitle" }}</h3>
+        <p class="text-muted">{{ i18n "listNoneText" }}</p>
       </div>
     {{ end }}
   </div>

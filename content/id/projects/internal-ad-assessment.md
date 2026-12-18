@@ -1,13 +1,13 @@
 +++
 date = '2026-10-20T10:00:00+07:00'
 draft = false
-title = 'Active Directory Lab — Home Lab Setup & Enumeration Practice'
-description = 'Building a Windows Server + Active Directory home lab for practicing enumeration, privilege escalation, and Kerberos attacks. Documenting the setup process and learning notes.'
+title = 'Lab Active Directory — Penyiapan Home Lab & Catatan Belajar'
+description = 'Proyek lab terisolasi berbasis Windows Server dan Active Directory untuk dokumentasi praktik pembelajaran keamanan.'
 type = 'project'
 layout = 'single'
 image = '/images/project-ad-assessment.webp'
-tags = ['Active Directory', 'Home Lab', 'Windows Server', 'Kerberos', 'BloodHound', 'Learning']
-categories = ['Home Lab', 'Learning']
+tags = ['Active Directory', 'Lab Rumahan', 'Windows Server', 'Kerberos', 'BloodHound', 'Pembelajaran']
+categories = ['Lab Rumahan', 'Pembelajaran']
 +++
 
 ## Overview
@@ -145,4 +145,4 @@ wmiexec.py lab.local/student@CLIENT01
 
 ---
 
-*Related: [Active Directory Hardening Guide](/posts/active-directory-hardening-guide/)*
+*Related: [Active Directory Hardening Guide](../../posts/active-directory-hardening-guide/)*

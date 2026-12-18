@@ -1,20 +1,20 @@
 +++
 date = '2026-09-20T10:00:00+07:00'
 draft = false
-title = 'AWS Security Hub Automation — Free Tier Learning Project'
-description = 'Learning notes from building a Security Hub automation pipeline using AWS Free Tier. Covers EventBridge, Step Functions, Lambda, and finding enrichment - written from a student perspective.'
+title = 'Otomatisasi AWS Security Hub — Proyek Belajar Free Tier'
+description = 'Catatan belajar dari membangun pipeline otomatisasi Security Hub menggunakan AWS Free Tier. Membahas EventBridge, Step Functions, Lambda, dan pengayaan temuan dari sudut pandang siswa.'
 type = 'post'
 layout = 'single'
 image = '/images/project-cloud-audit.webp'
-tags = ['AWS', 'Security Hub', 'Automation', 'Serverless', 'Free Tier', 'Learning']
-categories = ['Cloud Security', 'Automation', 'Learning']
+tags = ['AWS', 'Security Hub', 'Otomatisasi', 'Serverless', 'Free Tier', 'Pembelajaran']
+categories = ['Keamanan Cloud', 'Otomatisasi', 'Pembelajaran']
 +++
 
-## Introduction
+## Pendahuluan
 
-As a student learning cloud security, I built a Security Hub automation pipeline entirely within **AWS Free Tier** to understand how findings aggregation, enrichment, and auto-remediation work at scale. This post documents my learning project architecture and key takeaways.
+Sebagai siswa yang mempelajari keamanan cloud, saya membangun pipeline otomatisasi Security Hub sepenuhnya dengan **AWS Free Tier** untuk memahami cara kerja agregasi temuan, pengayaan data, dan remediasi otomatis dalam skala besar. Artikel ini mendokumentasikan arsitektur proyek belajar dan hal-hal penting yang saya pelajari.
 
-## Architecture Overview
+## Ringkasan Arsitektur
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -34,9 +34,9 @@ As a student learning cloud security, I built a Security Hub automation pipeline
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Free Tier Resources Used
+## Sumber Daya Free Tier yang Digunakan
 
-| Service | Free Tier Limit | My Usage |
+| Layanan | Batas Free Tier | Penggunaan Saya |
 |---------|-----------------|----------|
 | Security Hub | 10K findings/month | ~500 findings |
 | EventBridge | 1M events/month | ~2K events |
@@ -44,11 +44,11 @@ As a student learning cloud security, I built a Security Hub automation pipeline
 | Lambda | 1M requests, 400K GB-sec | ~10K requests |
 | DynamoDB | 25 GB storage | ~100 MB |
 | SNS | 1M publishes | ~100 publishes |
-| **Estimated Cost** | **$0/month** | **$0/month** |
+| **Perkiraan Biaya** | **$0/bulan** | **$0/bulan** |
 
-## Core Components
+## Komponen Inti
 
-### 1. Security Hub Setup (Single Account)
+### 1. Penyiapan Security Hub (Satu Akun)
 
 ```bash
 # Enable Security Hub with default standards
@@ -62,7 +62,7 @@ aws securityhub batch-enable-standards --standards-subscription-requests \
   StandardsArn=arn:aws:securityhub:ap-southeast-1::standards/cis-aws-foundations/v/1.2.0
 ```
 
-### 2. EventBridge Rules for Finding Routing
+### 2. Aturan EventBridge untuk Mengarahkan Temuan
 
 ```json
 {
@@ -84,7 +84,7 @@ aws securityhub batch-enable-standards --standards-subscription-requests \
 }
 ```
 
-### 3. Step Functions — Triage State Machine (Learning Version)
+### 3. Step Functions — State Machine Triage (Versi Pembelajaran)
 
 ```json
 {
@@ -143,9 +143,9 @@ aws securityhub batch-enable-standards --standards-subscription-requests \
 }
 ```
 
-### 4. Key Lambda Functions (Python)
+### 4. Fungsi Lambda Utama (Python)
 
-#### Finding Deduplication
+#### Deduplicasi Temuan
 
 ```python
 # SecurityHub-GenerateHash
@@ -192,7 +192,7 @@ def lambda_handler(event, context):
     return {**event, "isDuplicate": False}
 ```
 
-#### Risk Scoring (Simplified for Learning)
+#### Penilaian Risiko (Disederhanakan untuk Pembelajaran)
 
 ```python
 # SecurityHub-RiskScore
@@ -233,7 +233,7 @@ def lambda_handler(event, context):
     return {**finding, "RiskScore": round(context_score, 1), "Priority": priority}
 ```
 
-#### SNS Notification
+#### Notifikasi SNS
 
 ```python
 # SecurityHub-SNSNotify
@@ -266,7 +266,7 @@ Finding ID: {finding['FindingId']}
     return {"status": "notified"}
 ```
 
-## Deployment (SAM Template)
+## Deployment (Templat SAM)
 
 ```yaml
 # template.yaml
@@ -371,7 +371,7 @@ Resources:
                 Resource: "*"
 ```
 
-## Deploy Commands
+## Perintah Deployment
 
 ```bash
 # Build and deploy
@@ -381,41 +381,41 @@ sam deploy --guided \
   --region ap-southeast-1 \
   --capabilities CAPABILITY_IAM
 
-# Subscribe to SNS topic for email notifications
+# Berlangganan ke topik SNS untuk menerima notifikasi email
 aws sns subscribe \
   --topic-arn arn:aws:sns:ap-southeast-1:123456789012:SecurityHub-Learning-Alerts \
   --protocol email \
   --notification-endpoint your-email@example.com
 ```
 
-## What I Learned
+## Hal yang Saya Pelajari
 
-1. **ASFF format is verbose** — Normalizing findings to a clean schema makes everything downstream easier
-2. **Deduplication is critical** — Same finding appears across standards (CIS, PCI, AFSBP); hashing saves massive noise
-3. **Context changes everything** — A "MEDIUM" finding on a production internet-facing resource > "HIGH" on isolated dev resource
-4. **Step Functions = visual debugging** — Seeing execution flow in console helped me understand distributed logic
-5. **Free Tier is sufficient for learning** — All services used well within limits; zero cost
+1. **Format ASFF cukup panjang** — Menormalkan temuan ke skema yang lebih rapi memudahkan proses berikutnya
+2. **Deduplicasi sangat penting** — Temuan yang sama dapat muncul di beberapa standar (CIS, PCI, AFSBP); hashing mengurangi banyak notifikasi berulang
+3. **Konteks sangat berpengaruh** — Temuan "MEDIUM" pada resource produksi yang menghadap internet bisa lebih penting daripada "HIGH" pada resource pengembangan yang terisolasi
+4. **Step Functions membantu debugging visual** — Melihat alur eksekusi di console membantu saya memahami logika terdistribusi
+5. **Free Tier cukup untuk belajar** — Semua layanan digunakan dalam batas gratis, tanpa biaya
 
-## Challenges Faced
+## Tantangan yang Dihadapi
 
-| Challenge | Solution |
+| Tantangan | Solusi |
 |-----------|----------|
-| EventBridge rule not triggering | Checked `detail-type` exact match: "Security Hub Findings - Imported" |
-| Lambda timeout on large findings | Increased timeout to 60s; paginate large finding batches |
-| DynamoDB throttling | Switched to PAY_PER_REQUEST; added exponential backoff |
-| Step Functions execution history | Limited to 25K events; used `ResultPath` to pass only needed data |
-| SNS email not arriving | Confirmed subscription via email link; checked spam folder |
+| Aturan EventBridge tidak terpanggil | Memastikan `detail-type` cocok persis: "Security Hub Findings - Imported" |
+| Lambda timeout saat memproses banyak temuan | Menaikkan timeout menjadi 60 detik; memproses kumpulan temuan besar dengan paginasi |
+| Throttling DynamoDB | Beralih ke PAY_PER_REQUEST; menambahkan exponential backoff |
+| Riwayat eksekusi Step Functions | Dibatasi hingga 25 ribu event; menggunakan `ResultPath` untuk meneruskan data yang diperlukan saja |
+| Email SNS tidak masuk | Mengonfirmasi langganan melalui tautan email; memeriksa folder spam |
 
-## Next Steps for Learning
+## Langkah Pembelajaran Berikutnya
 
-- [ ] Add threat intel enrichment (AlienVault OTX, AbuseIPDB free tiers)
-- [ ] Implement auto-remediation for safe findings (S3 block public, SG restrict SSH)
-- [ ] Build a simple dashboard (QuickSight or static HTML + Lambda + API Gateway)
-- [ ] Add cross-account simulation (assume role into member account)
-- [ ] Integrate with Prowler for additional CIS checks
-- [ ] Learn CDK for infrastructure-as-code instead of SAM
+- [ ] Menambahkan pengayaan intelijen ancaman (paket gratis AlienVault OTX, AbuseIPDB)
+- [ ] Menerapkan remediasi otomatis untuk temuan yang aman ditangani (blokir akses publik S3, batasi SSH pada security group)
+- [ ] Membuat dashboard sederhana (QuickSight atau HTML statis + Lambda + API Gateway)
+- [ ] Menambahkan simulasi lintas akun (assume role ke akun anggota)
+- [ ] Mengintegrasikan Prowler untuk pemeriksaan CIS tambahan
+- [ ] Mempelajari CDK sebagai alternatif SAM untuk infrastructure-as-code
 
-## Resources
+## Sumber Belajar
 
 - [AWS Security Hub User Guide](https://docs.aws.amazon.com/securityhub/latest/userguide/)
 - [ASFF (AWS Security Finding Format)](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings-format.html)
@@ -426,4 +426,4 @@ aws sns subscribe \
 
 ---
 
-*This was a learning project built entirely on AWS Free Tier. Questions? [Contact me](/contact/) or check the [GitHub repo](https://github.com/aidilazazi).*
+*Ini adalah proyek pembelajaran yang sepenuhnya dibuat menggunakan AWS Free Tier. Ada pertanyaan? [Hubungi saya](../../contact/) atau lihat [repositori GitHub](https://github.com/aidilazazi).*

@@ -1,0 +1,15 @@
+{{/*
+  Custom render hook for markdown links.
+  Converts internal links to page-relative paths using relpath partial.
+*/}}
+{{ $destination := .Destination }}
+{{ $text := .Text | safeHTML }}
+{{ $title := .Title }}
+
+{{/* Absolute internal paths need the current language prefix and a page-relative URL. */}}
+{{ if hasPrefix $destination "/" }}
+  {{ $url := partial "relpath.html" (dict "target" $destination "context" $.Page) }}
+  <a href="{{ $url }}"{{ with $title }} title="{{ . }}"{{ end }}>{{ $text }}</a>
+{{ else }}
+  <a href="{{ $destination }}"{{ with $title }} title="{{ . }}"{{ end }}>{{ $text }}</a>
+{{ end }}

@@ -91,4 +91,4 @@ Open for **internship, entry-level, part-time, freelance** in IT Support, Networ
 
 ---
 
-*Download my [CV (Indonesian)](/files/Ahmad_Aidil_Azazi_CV_Indonesia.docx) or connect on [LinkedIn](https://linkedin.com/in/aidil-azazi-95bb5435a) / [GitHub](https://github.com/aidilazazi).*
+*Connect on [LinkedIn](https://linkedin.com/in/aidil-azazi-95bb5435a) / [GitHub](https://github.com/aidilazazi).*

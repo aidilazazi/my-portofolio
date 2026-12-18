@@ -426,4 +426,4 @@ aws sns subscribe \
 
 ---
 
-*This was a learning project built entirely on AWS Free Tier. Questions? [Contact me](/contact/) or check the [GitHub repo](https://github.com/aidilazazi).*
+*This was a learning project built entirely on AWS Free Tier. Questions? [Contact me](../../contact/) or check the [GitHub repo](https://github.com/aidilazazi).*

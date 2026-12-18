@@ -1,94 +1,94 @@
 +++
 date = '2026-12-17T12:23:31+07:00'
 draft = false
-title = 'About Me'
-description = 'IT Support & Network Student | Cybersecurity Enthusiast | SMK TKJ Class XII. Learning offensive security, web app testing, and network infrastructure.'
+title = 'Tentang Saya'
+description = 'Siswa IT Support dan Jaringan | Antusias Keamanan Siber | Kelas XII TKJ SMK. Mempelajari keamanan ofensif, pengujian aplikasi web, dan infrastruktur jaringan.'
 type = 'page'
 layout = 'single'
 image = '/images/about-anime.png'
 +++
 
-## Background
+## Latar Belakang
 
-I'm a **Class XII student** majoring in **Teknik Komputer dan Jaringan (TKJ)** at **SMK Sunan Drajat Lamongan**, with a strong focus on IT Support, networking, and cybersecurity. My journey started with hands-on hardware troubleshooting, OS installation, and network configuration, which naturally led me to explore the security side of technology.
+Saya adalah **siswa kelas XII** jurusan **Teknik Komputer dan Jaringan (TKJ)** di **SMK Sunan Drajat Lamongan**, dengan fokus pada IT Support, jaringan, dan keamanan siber. Perjalanan saya dimulai dari praktik langsung menangani masalah perangkat keras, instalasi sistem operasi, dan konfigurasi jaringan. Dari sana, saya mulai mendalami sisi keamanan teknologi.
 
-Currently learning offensive security through **PortSwigger Web Security Academy**, **TryHackMe**, and practical labs. I enjoy breaking things to understand how they work — from SQL injection and XSS to network reconnaissance and Active Directory concepts.
+Saat ini saya mempelajari keamanan ofensif melalui **PortSwigger Web Security Academy**, **TryHackMe**, dan lab praktik. Saya senang memahami cara kerja suatu sistem — mulai dari konsep SQL injection dan XSS hingga pengintaian jaringan dan konsep Active Directory.
 
-## Education
+## Pendidikan
 
-**SMK Sunan Drajat Lamongan** — Teknik Komputer dan Jaringan (TKJ)  
-*Jul 2024 – 2027 (expected)*  
-- Axioo Class Program participant  
-- Average report card: 88.72/100  
-- Class rank: 4, 7, 1, 2 (semesters 1–4)
+**SMK Sunan Drajat Lamongan** — Teknik Komputer dan Jaringan (TKJ)\
+*Juli 2024 – 2027 (perkiraan lulus)*
+- Peserta Axioo Class Program
+- Rata-rata nilai rapor: 88,72/100
+- Peringkat kelas: 4, 7, 1, 2 (semester 1–4)
 
 **MTs Tarbiyatus Shibyan Sidorejo**  
 *2021 – 2024*
 
-## Experience
+## Pengalaman
 
 ### Praktik Kerja Lapangan — Bagian ICT Sekolah
-*20 Apr – 30 Jul 2026 | Final score: 97/100*
+*20 Apr – 30 Jul 2026 | Nilai akhir: 97/100*
 
-- Computer/laptop troubleshooting: physical inspection, RAM testing, component diagnostics
-- Windows installation & supporting apps (Safe Exam Browser) for lab computers
-- **Proxmox VE** bare-metal installation on physical server
-- Access point configuration: SSID, Wi-Fi password, AP mode, IP addressing, DHCP
-- LAN network & CCTV installation with ICT team: camera mounting, cable pulling, termination, testing
-- Worked under ICT supervisor supervision
+- Menangani masalah komputer/laptop: pemeriksaan fisik, pengujian RAM, dan diagnosis komponen
+- Instalasi Windows dan aplikasi pendukung (Safe Exam Browser) untuk komputer laboratorium
+- Instalasi **Proxmox VE** langsung pada server fisik
+- Konfigurasi access point: SSID, kata sandi Wi-Fi, mode AP, alamat IP, dan DHCP
+- Pemasangan jaringan LAN dan CCTV bersama tim ICT: pemasangan kamera, penarikan kabel, terminasi, dan pengujian
+- Bekerja di bawah arahan pembimbing ICT
 
-### Organizational Roles — Pondok Pesantren
-- **Sekretaris** (Jan 2024 – present): Student administration, internal regulation drafting
-- **Bendahara** (Jun 2025 – present): Financial management for ~115 students using Wallet by BudgetBakers
+### Peran Organisasi — Pondok Pesantren
+- **Sekretaris** (Jan 2024 – sekarang): Administrasi siswa dan penyusunan peraturan internal
+- **Bendahara** (Jun 2025 – sekarang): Mengelola keuangan sekitar 115 siswa menggunakan Wallet by BudgetBakers
 
-## Projects
+## Proyek
 
-### DILZTOOLS — Python SQL Injection Utility
+### DILZTOOLS — Utilitas SQL Injection dengan Python
 **github.com/aidilazazi/dilztools**  
-Python utility for practicing UNION-based SQL Injection: column count detection, data type compatibility testing. Built independently; used AI for explanations. Tested on PortSwigger Web Security Academy labs.
+Utilitas Python untuk berlatih SQL Injection berbasis UNION: mendeteksi jumlah kolom dan menguji kompatibilitas tipe data. Dibuat secara mandiri dengan bantuan AI untuk penjelasan, lalu diuji pada lab PortSwigger Web Security Academy.
 
-### YouTube Clipper — AI-Assisted Desktop App
-Linux desktop app for analyzing long videos and generating short clips. Defined requirements, prompted AI coding tools, tested results. Stack: Python, FastAPI, HTML/CSS/JS, FFmpeg, Faster-Whisper, LLM integration.
+### YouTube Clipper — Aplikasi Desktop dengan Bantuan AI
+Aplikasi desktop Linux untuk menganalisis video berdurasi panjang dan membuat klip pendek. Saya menyusun kebutuhan, memberi instruksi ke tools AI untuk pemrograman, lalu menguji hasilnya. Teknologi: Python, FastAPI, HTML/CSS/JS, FFmpeg, Faster-Whisper, dan integrasi LLM.
 
-### DiSiber — Cybersecurity Education Content
-Content creation for Instagram **@disiber.id**: topic selection, AI-assisted material review, publishing digital security educational content.
+### DiSiber — Konten Edukasi Keamanan Siber
+Membuat konten untuk Instagram **@disiber.id**, mulai dari memilih topik dan meninjau materi dengan bantuan AI hingga menerbitkan konten edukasi keamanan digital.
 
-## Technical Skills
+## Keahlian Teknis
 
-### IT Support & Hardware
-Windows installation/reinstall, dual boot Windows/Linux, GRUB/bootloader troubleshooting, hardware diagnostics (physical, software, component substitution), RAM/SSD upgrades, thermal paste replacement, BIOS/UEFI configuration
+### IT Support & Perangkat Keras
+Instalasi/instalasi ulang Windows, dual boot Windows/Linux, penanganan masalah GRUB/bootloader, diagnosis perangkat keras (fisik, perangkat lunak, dan penggantian komponen), peningkatan RAM/SSD, penggantian thermal paste, konfigurasi BIOS/UEFI
 
-### Networking & Fiber Optic
-Access point configuration (SSID, IP, DHCP), RJ45 crimping & LAN cable testing, network device installation, **MikroTik RouterOS/CHR**: IP addressing, DHCP, DNS, NAT, firewall, routing, bridge, PPPoE, basic VLAN, **Fiber optic**: fusion splicing, patch cord, OTDR basics, Optical Power Meter (OPM), Cisco Packet Tracer (DHCP, routing, subnetting)
+### Jaringan & Fiber Optik
+Konfigurasi access point (SSID, IP, DHCP), crimping RJ45 dan pengujian kabel LAN, pemasangan perangkat jaringan, **MikroTik RouterOS/CHR**: pengalamatan IP, DHCP, DNS, NAT, firewall, routing, bridge, PPPoE, VLAN dasar, **fiber optik**: penyambungan fusion, patch cord, dasar OTDR, Optical Power Meter (OPM), Cisco Packet Tracer (DHCP, routing, subnetting)
 
 ### Linux & Server
-User/permission management, systemd services, SSH remote access, IP/DNS/network config, partitioning & filesystems, Apache & OpenSSH, MySQL/MariaDB (guided), Distros: Ubuntu, Fedora, Manjaro, Kali Linux, Lubuntu, VirtualBox virtualization
+Pengelolaan pengguna/izin, layanan systemd, akses jarak jauh SSH, konfigurasi IP/DNS/jaringan, partisi dan sistem berkas, Apache dan OpenSSH, MySQL/MariaDB (dengan panduan), distro: Ubuntu, Fedora, Manjaro, Kali Linux, Lubuntu, virtualisasi VirtualBox
 
-### Cybersecurity
+### Keamanan Siber
 **Nmap**: host discovery, port scanning, service/version detection, OS detection  
 **Wireshark**: packet capture, display filters  
 **Burp Suite**: Proxy, Repeater, Intruder, HTTP History  
-**Web vulns**: SQL Injection, XSS, IDOR (PortSwigger labs), TryHackMe practice
+**Kerentanan web**: SQL Injection, XSS, IDOR (lab PortSwigger), latihan TryHackMe
 
-### Programming & Tools
-Python (DILZTOOLS), basic JavaScript, PHP/MySQL (AI-assisted), XAMPP, phpMyAdmin, Git/GitHub (refreshing), AI coding: 9Router/Copilot (VS Code), Codex, Antigravity, Microsoft Word, Excel basics, Canva, Wallet by BudgetBakers
+### Pemrograman & Tools
+Python (DILZTOOLS), dasar JavaScript, PHP/MySQL (dengan bantuan AI), XAMPP, phpMyAdmin, Git/GitHub (sedang dipelajari kembali), pemrograman berbantuan AI: 9Router/Copilot (VS Code), Codex, Antigravity, Microsoft Word, dasar Excel, Canva, Wallet by BudgetBakers
 
-## Certifications & Activities
+## Sertifikasi & Kegiatan
 
 - **Certiport/Pearson — Information Technology Specialist: Networking** (22 May 2026)
 - **Axioo Class Program — Technology Specialist**
 - **TelView Security Academy** — CCTV Surveillance System Installation; Security Product Knowledge
 - **UpMySkill** — Axioo Class Program #1 & #2 (23 Nov 2026)
 - **EGAO Creative** — Basic Marketing (13 Oct 2025)
-- **Competitions**: OJM 2025 & 2026; JOINTS x INSPIRE CTF 2026; Schematics NPC ITS 2026; ITFEST UMK 2026
+- **Kompetisi**: OJM 2025 & 2026; JOINTS x INSPIRE CTF 2026; Schematics NPC ITS 2026; ITFEST UMK 2026
 
-## Languages & Availability
+## Bahasa & Ketersediaan
 
 - **Bahasa Indonesia**: Native
-- **Bahasa Inggris**: Basic
+- **Bahasa Inggris**: Dasar
 
-Open for **internship, entry-level, part-time, freelance** in IT Support, Networking, or Cybersecurity. Currently in school (~2–3 hrs/day available), open to remote work (local/international) with agreed schedule.
+Terbuka untuk kesempatan **magang, posisi pemula, paruh waktu, dan freelance** di bidang IT Support, Jaringan, atau Keamanan Siber. Saat ini masih sekolah (tersedia sekitar 2–3 jam/hari) dan terbuka untuk kerja jarak jauh, baik lokal maupun internasional, dengan jadwal yang disepakati.
 
 ---
 
-*Download my [CV (Indonesian)](/files/Ahmad_Aidil_Azazi_CV_Indonesia.docx) or connect on [LinkedIn](https://linkedin.com/in/aidil-azazi-95bb5435a) / [GitHub](https://github.com/aidilazazi).*
+*Terhubung melalui [LinkedIn](https://linkedin.com/in/aidil-azazi-95bb5435a) / [GitHub](https://github.com/aidilazazi).*

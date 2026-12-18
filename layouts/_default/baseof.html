@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}" class="h-full">
+{{ $currentLang := .Site.Language.Lang }}
+{{ if strings.Contains .RelPermalink "/en/" }}{{ $currentLang = "en" }}{{ else if strings.Contains .RelPermalink "/id/" }}{{ $currentLang = "id" }}{{ end }}
+<html lang="{{ $currentLang }}" class="h-full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,41 +42,41 @@
   {{/* Navbar */}}
   <header class="navbar" role="banner">
     <div class="navbar__inner">
-      <a href="{{ .Site.BaseURL }}" class="navbar__logo" aria-label="{{ .Site.Title }} - Home">
+      <a href="{{ partial "relpath.html" (dict "target" "/" "context" .) }}" class="navbar__logo" aria-label="{{ i18n "homeLogo" }}">
         <img src="/images/logo.png" alt="" class="navbar__logo-icon" width="32" height="32" aria-hidden="true">
         <span>{{ .Site.Params.brandName | default .Site.Title }}</span>
       </a>
 
-      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+      <nav class="navbar__nav" role="navigation" aria-label="{{ i18n "navMain" }}">
         <ul class="navbar__nav-list">
-          {{ range .Site.Menus.main }}
-            <li class="navbar__item">
-              <a href="{{ .URL }}" class="navbar__link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}navbar__link--active{{ end }}" aria-current="{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}page{{ end }}">
-                {{ .Name }}
-              </a>
-            </li>
-          {{ end }}
+          <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/" "context" .) }}" class="navbar__link {{ if $.IsHome }}navbar__link--active{{ end }}" aria-current="{{ if $.IsHome }}page{{ end }}">{{ i18n "navHome" }}</a></li>
+          <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/about/" "context" .) }}" class="navbar__link {{ if strings.Contains .RelPermalink "/about/" }}navbar__link--active{{ end }}" aria-current="{{ if strings.Contains .RelPermalink "/about/" }}page{{ end }}">{{ i18n "navAbout" }}</a></li>
+          <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="navbar__link {{ if strings.Contains .RelPermalink "/projects/" }}navbar__link--active{{ end }}" aria-current="{{ if strings.Contains .RelPermalink "/projects/" }}page{{ end }}">{{ i18n "navProjects" }}</a></li>
+          <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/posts/" "context" .) }}" class="navbar__link {{ if strings.Contains .RelPermalink "/posts/" }}navbar__link--active{{ end }}" aria-current="{{ if strings.Contains .RelPermalink "/posts/" }}page{{ end }}">{{ i18n "navBlog" }}</a></li>
+          <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="navbar__link {{ if strings.Contains .RelPermalink "/contact/" }}navbar__link--active{{ end }}" aria-current="{{ if strings.Contains .RelPermalink "/contact/" }}page{{ end }}">{{ i18n "navContact" }}</a></li>
         </ul>
       </nav>
 
       <div class="navbar__actions" style="display: flex; align-items: center; gap: 0.5rem;">
         {{/* Language Switcher */}}
         <div class="navbar__lang" style="display: flex; align-items: center; gap: 0.25rem;">
-          {{ range .Site.Home.AllTranslations }}
-            {{ $isCurrent := eq .Lang $.Site.Language.Lang }}
-            <a href="{{ .Permalink }}" class="navbar__lang-link {{ if $isCurrent }}navbar__lang-link--active{{ end }}" aria-label="{{ .Language.LanguageName }}" style="padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; color: var(--color-text-muted); background: transparent; border: 1px solid transparent; transition: all 0.15s ease-in-out; {{ if $isCurrent }}color: var(--color-accent); border-color: var(--color-accent);{{ else }}&:hover { color: var(--color-text); border-color: var(--color-border); }{{ end }}">
+          {{ $currentPage := . }}
+          {{ range .AllTranslations }}
+            {{ $isCurrent := eq .Lang $currentLang }}
+            {{ $url := partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}
+            <a href="{{ $url }}" class="navbar__lang-link {{ if $isCurrent }}navbar__lang-link--active{{ end }}" aria-label="{{ .Language.LanguageName }}" style="padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; color: var(--color-text-muted); background: transparent; border: 1px solid transparent; transition: all 0.15s ease-in-out; {{ if $isCurrent }}color: var(--color-accent); border-color: var(--color-accent);{{ else }}&:hover { color: var(--color-text); border-color: var(--color-border); }{{ end }}">
               {{ .Language.Lang }}
             </a>
           {{ end }}
         </div>
-        <button class="navbar__toggle" aria-expanded="false" aria-controls="navbar-nav" aria-label="Toggle navigation menu">
+        <button class="navbar__toggle" aria-expanded="false" aria-controls="navbar-nav" aria-label="{{ i18n "navToggle" }}">
           <svg class="navbar__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
             <line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
-        <button class="theme-toggle" aria-label="Toggle theme" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--color-toggle-bg); border: 1px solid var(--color-toggle-border); border-radius: 0.25rem; cursor: pointer; color: var(--color-toggle-text); transition: all 0.15s ease-in-out;">
+        <button class="theme-toggle" aria-label="{{ i18n "themeToggle" }}" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--color-toggle-bg); border: 1px solid var(--color-toggle-border); border-radius: 0.25rem; cursor: pointer; color: var(--color-toggle-text); transition: all 0.15s ease-in-out;">
           <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width: 22px; height: 22px; display: none;">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
@@ -102,12 +104,12 @@
   {{/* Footer */}}
   <footer class="footer" role="contentinfo">
     <div class="container footer__inner">
-      <p class="footer__copyright">&copy; {{ now.Year }} {{ .Site.Params.brandName | default .Site.Title }}. All rights reserved.</p>
+      <p class="footer__copyright">&copy; {{ now.Year }} {{ .Site.Params.brandName | default .Site.Title }}. {{ i18n "footerCopyright" }}</p>
       
-      <nav class="footer__links" aria-label="Footer navigation">
-        {{ range .Site.Menus.footer }}
-          <a href="{{ .URL }}" class="footer__link">{{ .Name }}</a>
-        {{ end }}
+      <nav class="footer__links" aria-label="{{ i18n "navFooter" }}">
+        <a href="{{ partial "relpath.html" (dict "target" "/privacy/" "context" .) }}" class="footer__link">{{ i18n "footerPrivacy" }}</a>
+        <a href="{{ partial "relpath.html" (dict "target" "/terms/" "context" .) }}" class="footer__link">{{ i18n "footerTerms" }}</a>
+        <a href="{{ partial "relpath.html" (dict "target" "/index.xml" "context" .) }}" class="footer__link">{{ i18n "footerRSS" }}</a>
       </nav>
 
       <div class="footer__social" aria-label="Social links">

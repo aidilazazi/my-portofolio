@@ -156,4 +156,4 @@ aws ec2 revoke-security-group-ingress --group-id sg-12345678 --protocol tcp --po
 
 ---
 
-*Related: [AWS Security Hub Automation](/posts/aws-security-hub-automation/)*
+*Related: [AWS Security Hub Automation](../../posts/aws-security-hub-automation/)*

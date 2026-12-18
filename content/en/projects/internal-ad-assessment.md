@@ -145,4 +145,4 @@ wmiexec.py lab.local/student@CLIENT01
 
 ---
 
-*Related: [Active Directory Hardening Guide](/posts/active-directory-hardening-guide/)*
+*Related: [Active Directory Hardening Guide](../../posts/active-directory-hardening-guide/)*

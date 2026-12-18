@@ -60,10 +60,6 @@ Currently available ~2–3 hours/day (school schedule), open to remote work (loc
 - **Phone/WhatsApp**: Within a few hours (daytime WIB)
 - **GitHub**: Check notifications daily
 
-## Download CV
-
-[**Download CV (Indonesian, DOCX)**](/files/Ahmad_Aidil_Azazi_CV_Indonesia.docx)
-
 ---
 
 *Currently a student — eager to learn, contribute, and grow. Let's talk about how I can help your team!*

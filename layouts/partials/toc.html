@@ -1,6 +1,6 @@
 {{ if .TableOfContents }}
-<nav class="card" aria-label="Table of Contents">
-  <h4 style="margin-bottom: 1rem; font-size: 0.9375rem;">On This Page</h4>
+<nav class="card" aria-label="{{ i18n "tocLabel" }}">
+  <h4 style="margin-bottom: 1rem; font-size: 0.9375rem;">{{ i18n "tocTitle" }}</h4>
   <div class="toc" style="font-size: 0.875rem; line-height: 1.8;">
     {{ .TableOfContents }}
   </div>

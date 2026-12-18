@@ -1,30 +1,30 @@
 +++
 date = '2026-08-20T10:00:00+07:00'
 draft = false
-title = 'YouTube Clipper — AI-Assisted Desktop App for Video Analysis'
-description = 'Linux desktop application for analyzing long videos and generating short clips. Built with Python, FastAPI, FFmpeg, Faster-Whisper, and LLM integration. Defined requirements, prompted AI coding tools, tested results.'
+title = 'YouTube Clipper — Aplikasi Desktop Berbantuan AI untuk Analisis Video'
+description = 'Aplikasi desktop Linux untuk menganalisis video panjang dan membuat klip pendek. Dibuat dengan Python, FastAPI, FFmpeg, Faster-Whisper, dan integrasi LLM. Saya menyusun kebutuhan, menggunakan tools AI untuk pemrograman, dan menguji hasilnya.'
 type = 'project'
 layout = 'single'
 image = '/images/project-mobile-review.webp'
-tags = ['Python', 'FastAPI', 'FFmpeg', 'Faster-Whisper', 'LLM', 'AI-Assisted', 'Desktop App']
-categories = ['Programming', 'AI-Assisted Development']
+tags = ['Python', 'FastAPI', 'FFmpeg', 'Faster-Whisper', 'LLM', 'Berbantuan AI', 'Aplikasi Desktop']
+categories = ['Pemrograman', 'Pengembangan Berbantuan AI']
 +++
 
-## Overview
+## Ringkasan
 
-**YouTube Clipper** is a Linux desktop application I built to analyze long-form videos and automatically generate short clips. I defined the requirements, used AI coding tools (9Router/Copilot, Codex, Antigravity) to generate code, and tested/iterated on the results.
+**YouTube Clipper** adalah aplikasi desktop Linux yang saya buat untuk menganalisis video berdurasi panjang dan menghasilkan klip pendek secara otomatis. Saya menyusun kebutuhan, menggunakan tools AI untuk pemrograman (9Router/Copilot, Codex, Antigravity), lalu menguji dan menyempurnakan hasilnya.
 
-**Stack**: Python, FastAPI, HTML/CSS/JavaScript, FFmpeg, Faster-Whisper, LLM integration
+**Teknologi**: Python, FastAPI, HTML/CSS/JavaScript, FFmpeg, Faster-Whisper, integrasi LLM
 
-## Features
+## Fitur
 
-- **Video Analysis** — Input YouTube URL or local file; extract audio, transcribe with Faster-Whisper
-- **Smart Clipping** — LLM identifies highlight moments based on content analysis
-- **Auto-Generate Clips** — FFmpeg cuts segments with timestamps, adds captions
-- **Desktop UI** — Local web interface (FastAPI + vanilla JS) for easy interaction
-- **Export Options** — MP4 clips ready for TikTok/Reels/Shorts (vertical format support)
+- **Analisis Video** — Masukkan URL YouTube atau berkas lokal; audio diekstrak dan ditranskripsikan dengan Faster-Whisper
+- **Pemotongan Cerdas** — LLM mengidentifikasi bagian menarik berdasarkan analisis konten
+- **Pembuatan Klip Otomatis** — FFmpeg memotong segmen berdasarkan timestamp dan menambahkan teks
+- **Antarmuka Desktop** — Antarmuka web lokal (FastAPI + vanilla JS) yang mudah digunakan
+- **Opsi Ekspor** — Klip MP4 siap untuk TikTok/Reels/Shorts (mendukung format vertikal)
 
-## Architecture
+## Arsitektur
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -46,9 +46,9 @@ categories = ['Programming', 'AI-Assisted Development']
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Technical Implementation
+## Implementasi Teknis
 
-### 1. Video/Audio Processing (FFmpeg)
+### 1. Pemrosesan Video/Audio (FFmpeg)
 ```python
 # Extract audio from video
 def extract_audio(video_path, output_path):
@@ -76,7 +76,7 @@ def create_clip(input_path, start, end, output_path, caption_text):
     subprocess.run(cmd, check=True)
 ```
 
-### 2. Transcription (Faster-Whisper)
+### 2. Transkripsi (Faster-Whisper)
 ```python
 from faster_whisper import WhisperModel
 
@@ -90,7 +90,7 @@ def transcribe(audio_path):
     ]
 ```
 
-### 3. LLM Highlight Detection
+### 3. Deteksi Bagian Menarik dengan LLM
 ```python
 # Prompt for highlight detection
 HIGHLIGHT_PROMPT = """
@@ -106,7 +106,7 @@ Transcript: {transcript}
 """
 ```
 
-### 4. FastAPI Backend + Vanilla JS Frontend
+### 4. Backend FastAPI + Frontend Vanilla JS
 ```python
 # main.py
 from fastapi import FastAPI, File, UploadFile
@@ -122,45 +122,45 @@ async def process_video(url: str = Form(...), file: UploadFile = File(None)):
     return {"clips": clip_paths, "transcript": transcript}
 ```
 
-## AI-Assisted Development Workflow
+## Alur Pengembangan Berbantuan AI
 
-| Phase | Tool | How I Used It |
+| Tahap | Tool | Cara Penggunaan |
 |-------|------|---------------|
-| **Requirements** | Manual | Defined features, user flow, tech stack |
-| **Architecture** | 9Router/Copilot | Generated project structure, config files |
-| **Core Logic** | Codex | FFmpeg commands, Whisper integration, FastAPI routes |
-| **Frontend** | Antigravity | HTML/CSS/JS for upload, progress, clip preview |
-| **Debugging** | Copilot Chat | Explained errors, suggested fixes, optimized commands |
-| **Testing** | Manual | Verified clips play, timestamps accurate, UI responsive |
+| **Kebutuhan** | Manual | Menentukan fitur, alur pengguna, dan teknologi |
+| **Arsitektur** | 9Router/Copilot | Membuat struktur proyek dan berkas konfigurasi |
+| **Logika Inti** | Codex | Perintah FFmpeg, integrasi Whisper, rute FastAPI |
+| **Frontend** | Antigravity | HTML/CSS/JS untuk unggah, progres, dan pratinjau klip |
+| **Debugging** | Copilot Chat | Menjelaskan error, menyarankan perbaikan, dan mengoptimalkan perintah |
+| **Pengujian** | Manual | Memastikan klip dapat diputar, timestamp akurat, dan UI responsif |
 
-## Key Learnings
+## Pelajaran Utama
 
-1. **Prompt engineering matters** — Specific, contextual prompts produce working code; vague prompts need heavy iteration
-2. **AI generates, human validates** — Every AI-generated function needed testing; FFmpeg filters especially tricky
-3. **Modular prompts work best** — Break complex tasks into small, focused prompts (one function at a time)
-4. **Local models viable** — Faster-Whisper runs offline on CPU; no API costs for transcription
-5. **FFmpeg is powerful but complex** — Filter graphs for vertical video + captions took most debugging time
+1. **Prompt engineering penting** — Instruksi yang spesifik dan kontekstual menghasilkan kode yang lebih sesuai; instruksi yang samar memerlukan banyak iterasi
+2. **AI menghasilkan, manusia memvalidasi** — Setiap fungsi buatan AI perlu diuji; filter FFmpeg khususnya cukup rumit
+3. **Prompt modular lebih efektif** — Bagi pekerjaan kompleks menjadi prompt kecil dan terarah (satu fungsi setiap kali)
+4. **Model lokal dapat digunakan** — Faster-Whisper berjalan secara offline di CPU; transkripsi tidak memerlukan biaya API
+5. **FFmpeg canggih tetapi kompleks** — Filter graph untuk video vertikal dan teks membutuhkan sebagian besar waktu debugging
 
-## Challenges & Solutions
+## Tantangan & Solusi
 
-| Challenge | Solution |
+| Tantangan | Solusi |
 |-----------|----------|
-| Whisper timestamp accuracy | Used `word_timestamps=True` + post-processing alignment |
-| Vertical video crop (16:9 → 9:16) | `crop=ih:ih:(iw-ih)/2:0,scale=1080:1920` filter |
-| LLM JSON parsing failures | Added strict JSON schema + retry logic with error feedback |
-| Large video memory usage | Stream processing; chunked FFmpeg operations |
-| Cross-platform paths | `pathlib.Path` for all file operations |
+| Akurasi timestamp Whisper | Menggunakan `word_timestamps=True` dan penyelarasan pascapemrosesan |
+| Pemotongan video vertikal (16:9 → 9:16) | Filter `crop=ih:ih:(iw-ih)/2:0,scale=1080:1920` |
+| Kegagalan parsing JSON LLM | Menambahkan skema JSON yang ketat dan logika percobaan ulang dengan umpan balik error |
+| Penggunaan memori video yang besar | Pemrosesan stream dan operasi FFmpeg secara bertahap |
+| Path lintas platform | Menggunakan `pathlib.Path` untuk semua operasi berkas |
 
-## Future Improvements
+## Pengembangan Berikutnya
 
-- [ ] Add GPU acceleration (CUDA) for Whisper
-- [ ] Support multiple LLM providers (Ollama local, OpenAI, Anthropic)
-- [ ] Batch processing queue for multiple videos
-- [ ] Auto-upload to TikTok/Instagram/YouTube APIs
-- [ ] Electron/Tauri wrapper for native desktop feel
-- [ ] Subtitle translation (Whisper + LLM)
+- [ ] Menambahkan akselerasi GPU (CUDA) untuk Whisper
+- [ ] Mendukung beberapa penyedia LLM (Ollama lokal, OpenAI, Anthropic)
+- [ ] Menambahkan antrean pemrosesan batch untuk banyak video
+- [ ] Mengunggah otomatis melalui API TikTok/Instagram/YouTube
+- [ ] Membuat wrapper Electron/Tauri agar terasa seperti aplikasi desktop native
+- [ ] Menerjemahkan subtitle (Whisper + LLM)
 
-## Resources
+## Sumber Belajar
 
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) — Fast local transcription
 - [FFmpeg Filters](https://ffmpeg.org/ffmpeg-filters.html) — Video manipulation reference
@@ -169,4 +169,4 @@ async def process_video(url: str = Form(...), file: UploadFile = File(None)):
 
 ---
 
-*Related: [DILZTOOLS — Python SQL Injection Utility](/projects/sample-project/)*
+*Terkait: [DILZTOOLS — Utilitas SQL Injection dengan Python](../sample-project/)*
