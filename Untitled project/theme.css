@@ -1,0 +1,57 @@
+:root {
+  /* Palette — Studio North's own names */
+  --color-paper: #f3f0e8;
+  --color-soot: #252a24;
+  --color-olive: #626c57;
+  --color-stone: #caccc0;
+  --color-sage: #d0d6bc;
+  --color-apricot: #edbd85;
+  --color-moss: #77845d;
+  --color-lichen: #b6bda0;
+  --color-rust: #a4452c;
+
+  /* Roles — the same names in every Recto design system */
+  --color-surface: var(--color-paper);
+  --color-surface-raised: var(--color-sage);
+  --color-ink: var(--color-soot);
+  --color-ink-muted: var(--color-olive);
+  --color-border: var(--color-stone);
+  --color-brand: var(--color-soot);
+  --color-on-brand: var(--color-paper);
+  --color-accent: var(--color-apricot);
+  --color-link: var(--color-moss);
+  --color-danger: var(--color-rust);
+
+  --font-display: sans-serif;
+  --font-body: sans-serif;
+
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-subheading: 21px;
+  --leading-subheading: 1.6;
+  --text-heading: 24px;
+  --leading-heading: 1.2;
+  --text-display: 100px;
+  --leading-display: 0.98;
+  --tracking-display: -6px;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+
+  --radius-sm: 12px;
+  --radius-md: 40px;
+  --radius-lg: 160px;
+  --radius-pill: 999px;
+
+  --shadow-card: none;
+  --shadow-overlay: none;
+}
+[hidden] { display: none !important; }

@@ -10,6 +10,18 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  .certificates__marquee {
+    overflow-x: auto;
+  }
+
+  .certificates__track {
+    animation: none;
+  }
+
+  .certificates__group--cloned {
+    display: none !important;
+  }
 }
 
 body {
