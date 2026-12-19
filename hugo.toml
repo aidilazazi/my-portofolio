@@ -8,22 +8,22 @@ enableGitInfo = false
 [languages]
   [languages.id]
     contentDir = 'content/id'
-    languageName = 'Indonesia'
+    languageLabel = 'Indonesia'
     weight = 1
     title = 'Aidil — Cybersecurity Portfolio'
-    languageCode = 'id-ID'
+    locale = 'id-ID'
     [languages.id.params]
       brandName = 'Aidil'
-      description = 'Cybersecurity Researcher & Penetration Tester. Sharing knowledge about security research, vulnerability analysis, and defensive strategies.'
+      description = 'Portofolio cybersecurity researcher & penetration tester. Artikel, proyek, dan riset seputar keamanan siber, bug bounty, dan administrasi jaringan.'
       author = 'Aidil'
       keywords = ['cybersecurity', 'penetration testing', 'security research', 'vulnerability analysis', 'bug bounty', 'infosec']
   
   [languages.en]
     contentDir = 'content/en'
-    languageName = 'English'
+    languageLabel = 'English'
     weight = 2
     title = 'Aidil — Cybersecurity Portfolio'
-    languageCode = 'en-US'
+    locale = 'en-US'
     [languages.en.params]
       brandName = 'Aidil'
       description = 'Cybersecurity Researcher & Penetration Tester. Sharing knowledge about security research, vulnerability analysis, and defensive strategies.'

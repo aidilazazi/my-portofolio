@@ -1,0 +1,19 @@
+{{- $pages := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- $pages = $pages | append (dict
+    "title" .Title
+    "link" .Permalink
+    "summary" .Summary
+    "date" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "type" .Type
+    "tags" (.Params.tags | default (slice))
+    "categories" (.Params.categories | default (slice))
+  ) -}}
+{{- end -}}
+{{- dict
+  "title" .Site.Title
+  "description" .Site.Params.description
+  "language" .Site.Language.Lang
+  "baseURL" .Site.BaseURL
+  "pages" $pages
+  | jsonify -}}

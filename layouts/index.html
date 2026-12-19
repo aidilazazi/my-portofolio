@@ -1,53 +1,176 @@
 {{ define "main" }}
+{{/* Structured data for SEO */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ahmad Aidil Azazi",
+  "url": "{{ .Site.BaseURL }}",
+  "jobTitle": "Cybersecurity Researcher & Penetration Tester",
+  "description": "{{ .Site.Params.description }}",
+  "sameAs": [
+    {{ range $i, $social := .Site.Params.social }}{{ if $i }},{{ end }}"{{ $social.url }}"{{ end }}
+  ],
+  "knowsAbout": ["Cybersecurity", "Penetration Testing", "Networking", "IT Support", "Python"]
+}
+</script>
+
 {{/* Hero Section */}}
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__content">
-    <div class="animate-fade-in-up">
-      <div class="hero__badge" aria-label="Current status">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </svg>
-        <span>{{ i18n "homeStatus" }}</span>
+<section class="hero" aria-labelledby="hero-name">
+  <div class="container hero__container">
+    <div class="hero__content">
+      <div class="hero__eyebrow animate-fade-in-up">
+        <span class="hero__badge" aria-hidden="true"></span>
+        <span class="hero__role">{{ i18n "homeRole" }}</span>
+      </div>
+      <h1 id="hero-name" class="hero__title animate-fade-in-up delay-1">
+        {{ i18n "homeFullName" }}
+      </h1>
+      <p class="hero__subtitle animate-fade-in-up delay-2">
+        {{ i18n "homeIntro" }}
+      </p>
+      <div class="hero__actions animate-fade-in-up delay-3">
+        <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="btn btn-primary btn-lg">
+          {{ i18n "homeExploreProjects" }}
+        </a>
+        <a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="btn btn-outline btn-lg">
+          {{ i18n "homeViewCV" }}
+        </a>
+      </div>
+      <div class="hero__social animate-fade-in-up delay-4" aria-label="Social profiles">
+        <a class="hero__social-link" href="https://github.com/aidilazazi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a class="hero__social-link" href="https://linkedin.com/in/aidil-azazi-95bb5435a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a class="hero__social-link" href="mailto:aidilazazi@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6L12 13L2 6"/></svg>
+        </a>
       </div>
     </div>
-    <h1 id="hero-title" class="hero__title animate-fade-in-up delay-1">
-      {{ i18n "homeTitle" }}<br><span class="text-accent">{{ i18n "homeTitleAccent" }}</span>
-    </h1>
-    <p class="hero__subtitle animate-fade-in-up delay-2">
-      {{ i18n "homeSubtitle" }}
-    </p>
-    <div class="hero__actions animate-fade-in-up delay-3">
-      <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="btn btn-primary btn-lg">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-        </svg>
-        {{ i18n "homeProjects" }}
-      </a>
-      <a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="btn btn-outline btn-lg">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        {{ i18n "homeContact" }}
-      </a>
-    </div>
-    <div class="hero__stats animate-fade-in-up delay-4">
-      <div class="hero__stat">
-        <span class="hero__stat-value">97/100</span>
-        <span class="hero__stat-label">{{ i18n "homePKL" }}</span>
-      </div>
-      <div class="hero__stat">
-        <span class="hero__stat-value">88.7</span>
-        <span class="hero__stat-label">{{ i18n "homeGrade" }}</span>
-      </div>
-      <div class="hero__stat">
-        <span class="hero__stat-value">4</span>
-        <span class="hero__stat-label">{{ i18n "homeProjectCount" }}</span>
-      </div>
-      <div class="hero__stat">
-        <span class="hero__stat-value">3+</span>
-        <span class="hero__stat-label">{{ i18n "homeCertifications" }}</span>
+
+    <div class="hero__visual animate-fade-in delay-2" aria-label="{{ i18n "homeSimulationDisclaimer" }}">
+      <div class="network">
+        <div class="network__panel">
+          <div class="network__header">
+            <span class="network__status" id="network-status" data-idle="{{ i18n "homeSimulationIdle" }}" data-running="{{ i18n "homeSimulationRunning" }}">{{ i18n "homeSimulationIdle" }}</span>
+            <div class="network__controls">
+              <button class="network__btn" id="network-run" type="button">{{ i18n "homeRunSimulation" }}</button>
+              <button class="network__btn network__btn--alert" id="network-alert" type="button">{{ i18n "homeSimulateAlert" }}</button>
+            </div>
+          </div>
+
+          <div class="network__viewport" id="network-viewport">
+            <svg class="network__svg" id="network-svg" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <marker id="packet-head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0 0 L6 3 L0 6 Z" fill="#38BDF8"/>
+                </marker>
+                <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+
+              {{/* Connections */}}
+              <g class="network__links">
+                <path class="network__link" data-from="internet" data-to="firewall" d="M80 180 L170 180"/>
+                <path class="network__link" data-from="firewall" data-to="endpoints" d="M250 180 L250 110 L340 110"/>
+                <path class="network__link" data-from="firewall" data-to="server" d="M250 180 L340 180"/>
+                <path class="network__link" data-from="server" data-to="database" d="M430 180 L430 250 L340 250"/>
+                <path class="network__link network__link--dashed" data-from="endpoints" data-to="siem" d="M340 110 L430 110 L430 180"/>
+                <path class="network__link network__link--dashed" data-from="server" data-to="siem" d="M430 180 L430 110"/>
+              </g>
+
+              {{/* Packet layer */}}
+              <g class="network__packets" id="network-packets"></g>
+
+              {{/* Nodes */}}
+              <g class="network__nodes" role="list" aria-label="Network nodes">
+                <g class="network__node" role="listitem" tabindex="0" data-node="internet" transform="translate(40, 180)" aria-label="{{ i18n "homeNodeInternet" }}">
+                  <circle class="network__node-ring" r="28"/>
+                  <circle class="network__node-bg" r="24"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M2 10h16M10 2v16" stroke="currentColor" stroke-width="2"/>
+                  </g>
+                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeInternet" }}</text>
+                </g>
+
+                <g class="network__node" role="listitem" tabindex="0" data-node="firewall" transform="translate(210, 180)" aria-label="{{ i18n "homeNodeFirewall" }}">
+                  <circle class="network__node-ring" r="28"/>
+                  <circle class="network__node-bg" r="24"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <path d="M4 4h12v12H4zM8 4v12M4 8h12" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </g>
+                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeFirewall" }}</text>
+                </g>
+
+                <g class="network__node" role="listitem" tabindex="0" data-node="endpoints" transform="translate(370, 110)" aria-label="{{ i18n "homeNodeEndpoints" }}">
+                  <circle class="network__node-ring" r="28"/>
+                  <circle class="network__node-bg" r="24"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <rect x="2" y="4" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M6 18h8M10 14v4" stroke="currentColor" stroke-width="2"/>
+                  </g>
+                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeEndpoints" }}</text>
+                </g>
+
+                <g class="network__node" role="listitem" tabindex="0" data-node="server" transform="translate(370, 180)" aria-label="{{ i18n "homeNodeServer" }}">
+                  <circle class="network__node-ring" r="28"/>
+                  <circle class="network__node-bg" r="24"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <rect x="3" y="2" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="10" cy="7" r="1.5" fill="currentColor"/>
+                    <circle cx="10" cy="13" r="1.5" fill="currentColor"/>
+                  </g>
+                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeServer" }}</text>
+                </g>
+
+                <g class="network__node" role="listitem" tabindex="0" data-node="database" transform="translate(370, 250)" aria-label="{{ i18n "homeNodeDatabase" }}">
+                  <circle class="network__node-ring" r="28"/>
+                  <circle class="network__node-bg" r="24"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <ellipse cx="10" cy="5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M3 5v8c0 1.66 4.48 3 7 3s7-1.34 7-3V5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M3 9c0 1.66 4.48 3 7 3s7-1.34 7-3" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </g>
+                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeDatabase" }}</text>
+                </g>
+
+                <g class="network__node network__node--siem" role="listitem" tabindex="0" data-node="siem" transform="translate(480, 180)" aria-label="{{ i18n "homeNodeSIEM" }}">
+                  <circle class="network__node-ring" r="32"/>
+                  <circle class="network__node-bg" r="28"/>
+                  <g class="network__icon" transform="translate(-10, -10)">
+                    <rect x="2" y="6" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 10h2M9 8h6M9 12h4" stroke="currentColor" stroke-width="2"/>
+                  </g>
+                  <text class="network__label" y="46" text-anchor="middle">{{ i18n "homeNodeSIEM" }}</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="network__details" id="network-details" role="region" aria-live="polite" aria-label="{{ i18n "homeNetworkNodeDetails" }}" hidden>
+              <button class="network__details-close" id="network-details-close" type="button" aria-label="Close details">&times;</button>
+              <strong class="network__details-title" id="network-details-title"></strong>
+              <p class="network__details-text" id="network-details-text"></p>
+            </div>
+
+            <div class="network__alert" id="network-alert-banner" role="alert" aria-live="assertive" hidden>
+              <div class="network__alert-dot" aria-hidden="true"></div>
+              <div>
+                <div class="network__alert-title">{{ i18n "homeAlertTitle" }}</div>
+                <div class="network__alert-meta">{{ i18n "homeAlertSeverity" }}</div>
+                <p class="network__alert-desc">{{ i18n "homeAlertDescription" }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="network__disclaimer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          {{ i18n "homeSimulationDisclaimer" }}
+        </p>
       </div>
     </div>
   </div>
@@ -58,7 +181,7 @@
   <div class="container">
     <div class="about__grid">
       <div class="about__image animate-fade-in-up">
-        <img src="/images/about-anime.webp" alt="Ahmad Aidil Azazi - TKJ Student & Cybersecurity Learner" loading="lazy">
+        <img src="/images/about-anime.webp" alt="{{ i18n "homeAboutAlt" }}" width="800" height="1000" loading="lazy" decoding="async">
       </div>
       <div class="about__content animate-fade-in-up delay-1">
         <h2 id="about-title" class="about__title">{{ i18n "homeAboutTitle" }}</h2>
@@ -112,11 +235,12 @@
     </header>
     <div class="projects__grid" role="list">
       {{ range first 6 (where .Site.RegularPages "Type" "project") }}
+        {{ $project := . }}
         <article class="project-card" role="listitem">
           {{ with .Params.image }}
-            <img src="{{ . | absURL }}" alt="" class="project-card__image" loading="lazy">
+            <img src="{{ . | absURL }}" alt="{{ i18n "homeProjectCardAlt" }}: {{ $project.Title }}" class="project-card__image" loading="lazy" decoding="async">
           {{ else }}
-            <div class="project-card__image" style="background: linear-gradient(135deg, #1E293B 0%, #0A0F24 100%); display: flex; align-items: center; justify-content: center;">
+            <div class="project-card__image project-card__image--placeholder" role="img" aria-label="{{ i18n "homeProjectImageAlt" }}">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                 <path d="M8 21h8M12 17v4"/>
@@ -167,7 +291,7 @@
       {{ range $posts }}
         <article class="blog-card" role="listitem">
           <div class="blog-card__meta">
-            <time class="blog-card__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <time class="blog-card__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
             {{ with .Params.categories }}
               <span aria-hidden="true">·</span>
               <span class="blog-card__category">{{ index . 0 }}</span>
@@ -240,4 +364,167 @@
     </div>
   </div>
 </section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function () {
+  'use strict';
+
+  var viewport = document.getElementById('network-viewport');
+  var svg = document.getElementById('network-svg');
+  var packetLayer = document.getElementById('network-packets');
+  var statusEl = document.getElementById('network-status');
+  var runBtn = document.getElementById('network-run');
+  var alertBtn = document.getElementById('network-alert');
+  var details = document.getElementById('network-details');
+  var detailsTitle = document.getElementById('network-details-title');
+  var detailsText = document.getElementById('network-details-text');
+  var detailsClose = document.getElementById('network-details-close');
+  var alertBanner = document.getElementById('network-alert-banner');
+
+  if (!viewport || !svg || !packetLayer) return;
+
+  var nodeInfo = {
+    internet: { title: '{{ i18n "homeNodeInternet" }}', text: '{{ i18n "homeNodeInternetDesc" }}' },
+    firewall: { title: '{{ i18n "homeNodeFirewall" }}', text: '{{ i18n "homeNodeFirewallDesc" }}' },
+    endpoints: { title: '{{ i18n "homeNodeEndpoints" }}', text: '{{ i18n "homeNodeEndpointsDesc" }}' },
+    server: { title: '{{ i18n "homeNodeServer" }}', text: '{{ i18n "homeNodeServerDesc" }}' },
+    database: { title: '{{ i18n "homeNodeDatabase" }}', text: '{{ i18n "homeNodeDatabaseDesc" }}' },
+    siem: { title: '{{ i18n "homeNodeSIEM" }}', text: '{{ i18n "homeNodeSIEMDesc" }}' }
+  };
+
+  var links = Array.from(svg.querySelectorAll('.network__link'));
+  var nodes = Array.from(svg.querySelectorAll('.network__node'));
+  var running = false;
+  var packetInterval = null;
+  var alertTimeout = null;
+
+  function showDetails(key) {
+    var info = nodeInfo[key];
+    if (!info) return;
+    detailsTitle.textContent = info.title;
+    detailsText.textContent = info.text;
+    details.hidden = false;
+    nodes.forEach(function (n) { n.classList.toggle('is-active', n.dataset.node === key); });
+  }
+
+  function hideDetails() {
+    details.hidden = true;
+    nodes.forEach(function (n) { n.classList.remove('is-active'); });
+  }
+
+  nodes.forEach(function (node) {
+    node.addEventListener('click', function () {
+      showDetails(node.dataset.node);
+    });
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showDetails(node.dataset.node);
+      }
+    });
+  });
+
+  if (detailsClose) {
+    detailsClose.addEventListener('click', hideDetails);
+  }
+
+  function getLinkLength(path) {
+    return path.getTotalLength ? path.getTotalLength() : 200;
+  }
+
+  function spawnPacket(path, isAlert) {
+    if (!path) return;
+    var length = getLinkLength(path);
+    var packet = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    packet.setAttribute('r', isAlert ? 4 : 3);
+    packet.setAttribute('class', 'network__packet');
+    if (isAlert) {
+      packet.style.fill = '#EF4444';
+      packet.style.filter = 'drop-shadow(0 0 4px rgba(239,68,68,0.9))';
+    }
+    packetLayer.appendChild(packet);
+
+    var start = performance.now();
+    var duration = isAlert ? 1200 : 1800;
+
+    function step(now) {
+      var t = Math.min((now - start) / duration, 1);
+      var point = path.getPointAtLength(t * length);
+      packet.setAttribute('cx', point.x);
+      packet.setAttribute('cy', point.y);
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        packet.remove();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function randomLink() {
+    return links[Math.floor(Math.random() * links.length)];
+  }
+
+  function startSimulation() {
+    if (running) return;
+    running = true;
+    statusEl.textContent = statusEl.dataset.running;
+    statusEl.classList.add('is-running');
+    statusEl.classList.remove('is-alert');
+
+    packetInterval = setInterval(function () {
+      if (document.hidden) return;
+      spawnPacket(randomLink(), false);
+    }, 650);
+  }
+
+  function stopSimulation() {
+    running = false;
+    statusEl.textContent = statusEl.dataset.idle;
+    statusEl.classList.remove('is-running', 'is-alert');
+    clearInterval(packetInterval);
+    clearTimeout(alertTimeout);
+  }
+
+  function triggerAlert() {
+    if (!running) startSimulation();
+    statusEl.classList.add('is-alert');
+    statusEl.classList.remove('is-running');
+
+    links.forEach(function (link) {
+      var to = link.dataset.to;
+      var from = link.dataset.from;
+      if (to === 'siem' || from === 'endpoints' || from === 'server') {
+        setTimeout(function () { spawnPacket(link, true); }, Math.random() * 400);
+      }
+    });
+
+    alertBanner.hidden = false;
+    clearTimeout(alertTimeout);
+    alertTimeout = setTimeout(function () {
+      alertBanner.hidden = true;
+      statusEl.classList.remove('is-alert');
+      statusEl.classList.add('is-running');
+    }, 5000);
+  }
+
+  runBtn.addEventListener('click', function () {
+    if (running) stopSimulation(); else startSimulation();
+  });
+
+  alertBtn.addEventListener('click', triggerAlert);
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && !running) {
+        startSimulation();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  observer.observe(viewport);
+})();
+</script>
 {{ end }}

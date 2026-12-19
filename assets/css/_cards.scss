@@ -37,6 +37,18 @@
   transform: scale(1.02);
 }
 
+.project-card__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1E293B 0%, #0A0F24 100%);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="light"] .project-card__image--placeholder {
+  background: linear-gradient(135deg, #E2E8F0 0%, #F1F5F9 100%);
+}
+
 .project-card__content {
   flex: 1;
   display: flex;

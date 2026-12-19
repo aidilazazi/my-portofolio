@@ -8,9 +8,19 @@
   <meta name="generator" content="Hugo {{ hugo.Version }}">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  
+  <meta name="keywords" content="{{ delimit (.Site.Params.keywords | default (slice)) ", " }}">
+  <meta name="theme-color" content="#060A12">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{/* Alternate languages (hreflang) */}}
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+  {{ end }}
+
   {{/* Open Graph */}}
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ if eq .Site.Language.Lang "id" }}id_ID{{ else }}en_US{{ end }}">
+  <meta property="og:site_name" content="{{ .Site.Params.brandName | default .Site.Title }}">
   <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
@@ -42,12 +52,11 @@
   {{/* Navbar */}}
   <header class="navbar" role="banner">
     <div class="navbar__inner">
-      <a href="{{ partial "relpath.html" (dict "target" "/" "context" .) }}" class="navbar__logo" aria-label="{{ i18n "homeLogo" }}">
-        <img src="/images/logo.png" alt="" class="navbar__logo-icon" width="32" height="32" aria-hidden="true">
-        <span>{{ .Site.Params.brandName | default .Site.Title }}</span>
+      <a href="{{ partial "relpath.html" (dict "target" "/" "context" .) }}" class="navbar__logo" aria-label="AIDIL.SEC — {{ i18n "navHome" }}">
+        <span class="navbar__logo-mark">AIDIL.SEC</span>
       </a>
 
-      <nav class="navbar__nav" role="navigation" aria-label="{{ i18n "navMain" }}">
+      <nav id="navbar-nav" class="navbar__nav" role="navigation" aria-label="{{ i18n "navMain" }}">
         <ul class="navbar__nav-list">
           <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/" "context" .) }}" class="navbar__link {{ if $.IsHome }}navbar__link--active{{ end }}" aria-current="{{ if $.IsHome }}page{{ end }}">{{ i18n "navHome" }}</a></li>
           <li class="navbar__item"><a href="{{ partial "relpath.html" (dict "target" "/about/" "context" .) }}" class="navbar__link {{ if strings.Contains .RelPermalink "/about/" }}navbar__link--active{{ end }}" aria-current="{{ if strings.Contains .RelPermalink "/about/" }}page{{ end }}">{{ i18n "navAbout" }}</a></li>
@@ -57,15 +66,15 @@
         </ul>
       </nav>
 
-      <div class="navbar__actions" style="display: flex; align-items: center; gap: 0.5rem;">
+      <div class="navbar__actions">
         {{/* Language Switcher */}}
-        <div class="navbar__lang" style="display: flex; align-items: center; gap: 0.25rem;">
+        <div class="navbar__lang">
           {{ $currentPage := . }}
           {{ range .AllTranslations }}
             {{ $isCurrent := eq .Lang $currentLang }}
             {{ $url := partial "relpath.html" (dict "target" .RelPermalink "context" $currentPage) }}
-            <a href="{{ $url }}" class="navbar__lang-link {{ if $isCurrent }}navbar__lang-link--active{{ end }}" aria-label="{{ .Language.LanguageName }}" style="padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; color: var(--color-text-muted); background: transparent; border: 1px solid transparent; transition: all 0.15s ease-in-out; {{ if $isCurrent }}color: var(--color-accent); border-color: var(--color-accent);{{ else }}&:hover { color: var(--color-text); border-color: var(--color-border); }{{ end }}">
-              {{ .Language.Lang }}
+            <a href="{{ $url }}" class="navbar__lang-link {{ if $isCurrent }}navbar__lang-link--active{{ end }}" aria-label="{{ .Language.Label }}" aria-current="{{ if $isCurrent }}true{{ end }}">
+              {{ .Lang }}
             </a>
           {{ end }}
         </div>
@@ -76,8 +85,8 @@
             <line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
-        <button class="theme-toggle" aria-label="{{ i18n "themeToggle" }}" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--color-toggle-bg); border: 1px solid var(--color-toggle-border); border-radius: 0.25rem; cursor: pointer; color: var(--color-toggle-text); transition: all 0.15s ease-in-out;">
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width: 22px; height: 22px; display: none;">
+        <button class="theme-toggle" aria-label="{{ i18n "themeToggle" }}" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
@@ -88,7 +97,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
           </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width: 22px; height: 22px;">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
