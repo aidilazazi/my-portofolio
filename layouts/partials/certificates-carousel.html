@@ -34,11 +34,8 @@
             {{ $pdfBaseName := replaceRE "-1$" "" $certificateName }}
             {{ $pdfName := printf "%s.pdf" $pdfBaseName }}
             {{ $pdfResource := resources.Get (printf "sertifikat/%s" $pdfName) }}
-            {{ $thumbName := printf "%s.jpg" $pdfBaseName }}
             {{ $previewSrc := .RelPermalink }}
             {{ $linkHref := .RelPermalink }}
-            {{ $thumbPath := printf "/cert-thumbs/%s" $thumbName }}
-            {{ $previewSrc = $thumbPath }}
             {{ if $pdfResource }}
               {{ $linkHref = $pdfResource.RelPermalink }}
             {{ end }}

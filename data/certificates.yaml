@@ -36,14 +36,14 @@
   label: "Logic Fundamental Certification"
 
 "OJM2025":
-  issuer: "Olimpiade Jaringan Multimedia"
+  issuer: "Citraweb"
   date: "2025-11-01"
-  label: "OJM 2025 Participant"
+  label: "Olimpiade Jaringan MikroTik 2025"
 
 "OJM2026":
-  issuer: "Olimpiade Jaringan Multimedia"
+  issuer: "Citraweb"
   date: "2026-11-01"
-  label: "OJM 2026 Participant"
+  label: "Olimpiade Jaringan MikroTik 2026"
 
 "TSA CCTV Surveillance System Instalation":
   issuer: "TelView Security Academy"
