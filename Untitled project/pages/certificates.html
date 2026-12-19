@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificates — Aidil Azazi</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    :root {
+      --carousel-radius: 480px;
+      --card-width: 320px;
+      --card-height: 450px;
+      --card-gap: 24px;
+      --rotation-speed: 20s;
+      --perspective: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font: var(--text-body)/var(--leading-body) var(--font-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xl) var(--space-md);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+      max-width: 800px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 var(--space-sm);
+      font: var(--text-display)/var(--leading-display) var(--font-display);
+      letter-spacing: var(--tracking-display);
+      color: var(--color-ink);
+    }
+
+    .page-header p {
+      margin: 0;
+      font: var(--text-subheading)/var(--leading-subheading) var(--font-body);
+      color: var(--color-ink-muted);
+    }
+
+    .carousel-container {
+      perspective: var(--perspective);
+      width: 100%;
+      max-width: 1200px;
+      height: 500px;
+      position: relative;
+    }
+
+    .carousel-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCarousel var(--rotation-speed) linear infinite;
+    }
+
+    .carousel-3d.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes rotateCarousel {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .certificate-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--card-width);
+      height: var(--card-height);
+      margin-top: calc(var(--card-height) / -2);
+      margin-left: calc(var(--card-width) / -2);
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .certificate-card:hover {
+      transform: translateZ(50px) scale(1.05);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .certificate-thumbnail {
+      width: 100%;
+      height: 65%;
+      object-fit: cover;
+      background: var(--color-stone);
+    }
+
+    .certificate-info {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .certificate-title {
+      margin: 0;
+      font: var(--text-heading)/var(--leading-heading) var(--font-display);
+      color: var(--color-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .certificate-issuer {
+      margin: 0;
+      font: var(--text-body-sm)/var(--leading-body-sm) var(--font-body);
+      color: var(--color-ink-muted);
+    }
+
+    .certificate-date {
+      margin: 0;
+      font: var(--text-caption)/var(--leading-caption) var(--font-body);
+      color: var(--color-ink-muted);
+    }
+
+    .certificate-type {
+      display: inline-block;
+      padding: 4px 12px;
+      font: var(--text-caption)/var(--leading-caption) var(--font-body);
+      background: var(--color-accent);
+      color: var(--color-soot);
+      border-radius: var(--radius-pill);
+      width: fit-content;
+      margin-top: auto;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .control-btn {
+      padding: var(--space-sm) var(--space-lg);
+      font: var(--text-body)/var(--leading-body) var(--font-body);
+      background: var(--color-brand);
+      color: var(--color-on-brand);
+      border: none;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .control-btn:hover {
+      background: var(--color-ink);
+    }
+
+    .control-btn:active {
+      transform: scale(0.98);
+    }
+
+    .control-btn:focus-visible {
+      outline: 2px solid var(--color-brand);
+      outline-offset: 2px;
+    }
+
+    .certificates-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+      max-width: 1200px;
+      margin-top: var(--space-xl);
+    }
+
+    @media (max-width: 768px) {
+      .carousel-3d {
+        animation: none;
+      }
+
+      .certificate-card {
+        position: relative;
+        margin: 0 auto var(--space-lg);
+        transform: none !important;
+      }
+
+      .certificate-card:hover {
+        transform: translateY(-4px) !important;
+      }
+
+      .carousel-container {
+        height: auto;
+        perspective: none;
+      }
+
+      .carousel-controls {
+        display: none;
+      }
+
+      .certificates-grid {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-3d {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Certificates</h1>
+    <p>Professional certifications and achievements</p>
+  </header>
+
+  <div class="carousel-container" id="carouselContainer">
+    <div class="carousel-3d" id="carousel3d">
+      <!-- Certificate cards will be inserted here by JavaScript -->
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="control-btn" id="pauseBtn" aria-label="Pause rotation">Pause</button>
+    <button class="control-btn" id="prevBtn" aria-label="Previous certificate">Previous</button>
+    <button class="control-btn" id="nextBtn" aria-label="Next certificate">Next</button>
+  </div>
+
+  <div class="certificates-grid" id="certificatesGrid">
+    <!-- Grid fallback for mobile -->
+  </div>
+
+  <script>
+    const certificates = [
+      { title: "ACP 1 2026", issuer: "Adobe", date: "2026", type: "Professional", thumbnail: "../assets/sertifikat/ACP 1 2026-1.webp", pdf: "../assets/sertifikat/ACP 1 2026.pdf" },
+      { title: "ACP 2 2026", issuer: "Adobe", date: "2026", type: "Professional", thumbnail: "../assets/sertifikat/ACP 2 2026-1.webp", pdf: "../assets/sertifikat/ACP 2 2026.pdf" },
+      { title: "AI4Y-NC", issuer: "AI for Youth", date: "2024", type: "Completion", thumbnail: "../assets/sertifikat/AI4Y-NC-1.webp", pdf: "../assets/sertifikat/AI4Y-NC.pdf" },
+      { title: "CTF JOINTSXINSPIRE UGM", issuer: "UGM", date: "2024", type: "Competition", thumbnail: "../assets/sertifikat/CTF JOINTSXINSPIRE UGM.webp", pdf: "../assets/sertifikat/CTF JOINTSXINSPIRE UGM.pdf" },
+      { title: "DigMar X", issuer: "Digital Marketing", date: "2024", type: "Certification", thumbnail: "../assets/sertifikat/DigMar X-1.webp", pdf: "../assets/sertifikat/DigMar X.pdf" },
+      { title: "IT Specialist Network", issuer: "Certiport", date: "2024", type: "Certification", thumbnail: "../assets/sertifikat/IT Specialist Network.webp", pdf: "../assets/sertifikat/IT Specialist Network.pdf" },
+      { title: "Makeblock Logic Fundamental", issuer: "Makeblock", date: "2024", type: "Fundamental", thumbnail: "../assets/sertifikat/Makeblock Logic Fundamental-1.webp", pdf: "../assets/sertifikat/Makeblock Logic Fundamental.pdf" },
+      { title: "OJM 2025", issuer: "Olimpiade Jaringan Multimedia", date: "2025", type: "Competition", thumbnail: "../assets/sertifikat/OJM2025.webp", pdf: null },
+      { title: "OJM 2026", issuer: "Olimpiade Jaringan Multimedia", date: "2026", type: "Competition", thumbnail: "../assets/sertifikat/OJM2026.webp", pdf: null },
+      { title: "TSA CCTV Surveillance System Installation", issuer: "TSA", date: "2024", type: "Technical", thumbnail: "../assets/sertifikat/TSA CCTV Surveillance System Instalation-1.webp", pdf: "../assets/sertifikat/TSA CCTV Surveillance System Instalation.pdf" },
+      { title: "TSA Security Product Knowledge", issuer: "TSA", date: "2024", type: "Technical", thumbnail: "../assets/sertifikat/TSA Security Product Knowledge-1.webp", pdf: "../assets/sertifikat/TSA Security Product Knowledge.pdf" }
+    ];
+
+    const carousel3d = document.getElementById('carousel3d');
+    const certificatesGrid = document.getElementById('certificatesGrid');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const carouselContainer = document.getElementById('carouselContainer');
+
+    const radius = 480;
+    const cardCount = certificates.length;
+    const angleStep = 360 / cardCount;
+    let currentRotation = 0;
+    let isPaused = false;
+    let animationId = null;
+
+    function createCard(cert, index) {
+      const card = document.createElement('div');
+      card.className = 'certificate-card';
+      card.style.transform = `rotateY(${index * angleStep}deg) translateZ(${radius}px)`;
+      card.dataset.index = index;
+
+      const pdfLink = cert.pdf ? `<a href="${cert.pdf}" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">` : '';
+      const pdfLinkEnd = cert.pdf ? '</a>' : '';
+
+      card.innerHTML = `
+        ${pdfLink}
+        <img class="certificate-thumbnail" src="${cert.thumbnail}" alt="${cert.title} certificate" loading="lazy" />
+        <div class="certificate-info">
+          <h3 class="certificate-title">${cert.title}</h3>
+          <p class="certificate-issuer">${cert.issuer}</p>
+          <p class="certificate-date">${cert.date}</p>
+          <span class="certificate-type">${cert.type}</span>
+        </div>
+        ${pdfLinkEnd}
+      `;
+
+      card.addEventListener('click', (e) => {
+        if (!cert.pdf || e.target.tagName === 'A') return;
+        e.preventDefault();
+        window.open(cert.pdf, '_blank', 'noopener');
+      });
+
+      return card;
+    }
+
+    function createGridCard(cert) {
+      const card = document.createElement('div');
+      card.className = 'certificate-card';
+      card.style.transform = 'none';
+
+      const pdfLink = cert.pdf ? `<a href="${cert.pdf}" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">` : '';
+      const pdfLinkEnd = cert.pdf ? '</a>' : '';
+
+      card.innerHTML = `
+        ${pdfLink}
+        <img class="certificate-thumbnail" src="${cert.thumbnail}" alt="${cert.title} certificate" loading="lazy" />
+        <div class="certificate-info">
+          <h3 class="certificate-title">${cert.title}</h3>
+          <p class="certificate-issuer">${cert.issuer}</p>
+          <p class="certificate-date">${cert.date}</p>
+          <span class="certificate-type">${cert.type}</span>
+        </div>
+        ${pdfLinkEnd}
+      `;
+
+      return card;
+    }
+
+    function initCarousel() {
+      certificates.forEach((cert, index) => {
+        const card = createCard(cert, index);
+        carousel3d.appendChild(card);
+
+        const gridCard = createGridCard(cert);
+        certificatesGrid.appendChild(gridCard);
+      });
+    }
+
+    function rotateCarousel(direction = 1) {
+      currentRotation += direction * angleStep;
+      carousel3d.style.transform = `rotateY(${currentRotation}deg)`;
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      carousel3d.classList.toggle('paused', isPaused);
+      pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+      pauseBtn.setAttribute('aria-label', isPaused ? 'Resume rotation' : 'Pause rotation');
+    }
+
+    function handlePrev() {
+      rotateCarousel(-1);
+    }
+
+    function handleNext() {
+      rotateCarousel(1);
+    }
+
+    carouselContainer.addEventListener('mouseenter', () => {
+      carousel3d.classList.add('paused');
+    });
+
+    carouselContainer.addEventListener('mouseleave', () => {
+      if (!isPaused) {
+        carousel3d.classList.remove('paused');
+      }
+    });
+
+    pauseBtn.addEventListener('click', togglePause);
+    prevBtn.addEventListener('click', handlePrev);
+    nextBtn.addEventListener('click', handleNext);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === ' ' || e.key === 'Space') {
+        e.preventDefault();
+        togglePause();
+      }
+    });
+
+    let touchStartX = 0;
+    carouselContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    carouselContainer.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) handleNext();
+        else handlePrev();
+      }
+    }, { passive: true });
+
+    initCarousel();
+  </script>
+</body>
+</html>

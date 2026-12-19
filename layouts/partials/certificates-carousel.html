@@ -1,4 +1,4 @@
-{{/* 3D Certificate Carousel */}}
+{{/* Horizontal Auto-Scroll Certificate Carousel */}}
 {{ $allCerts := resources.Match "sertifikat/*" }}
 {{ $certificates := slice }}
 {{ range $allCerts }}
@@ -17,342 +17,273 @@
 {{ if gt $count 0 }}
 <section class="certificates section" aria-labelledby="certificates-title">
   <div class="container">
-    <header class="projects__header animate-fade-in-up">
-      <h2 id="certificates-title" class="projects__title">{{ i18n "homeCertificatesTitle" }}</h2>
-      <p class="projects__subtitle">{{ i18n "homeCertificatesSubtitle" }}</p>
+    <header class="certificates__header animate-fade-in-up">
+      <h2 id="certificates-title" class="certificates__title">&lt;/Certifications /&gt;</h2>
+      <p class="certificates__subtitle">{{ i18n "homeCertificatesSubtitle" }}</p>
     </header>
   </div>
   
   <div class="certificates-carousel" id="certificates-carousel" role="region" aria-label="{{ i18n "homeCertificatesTitle" }}">
     <div class="certificates-carousel__viewport">
       <div class="certificates-carousel__track" id="certificates-carousel-track" role="list">
-        {{ range $index, $cert := $certificates }}
-          {{ $certificateName := replaceRE "^/sertifikat/|\\.[^.]+$" "" .Name }}
-          {{ $displayName := replaceRE "-1$" "" $certificateName }}
-          {{ $pdfBaseName := replaceRE "-1$" "" $certificateName }}
-          {{ $pdfName := printf "%s.pdf" $pdfBaseName }}
-          {{ $pdfResource := resources.Get (printf "sertifikat/%s" $pdfName) }}
-          {{ $previewSrc := .RelPermalink }}
-          {{ $linkHref := .RelPermalink }}
-          {{ if $pdfResource }}
-            {{ $previewSrc = printf "/cert-thumbs/%s.jpg" $pdfBaseName }}
-            {{ $linkHref = $pdfResource.RelPermalink }}
-          {{ end }}
-          <article class="certificates-carousel__slide" role="listitem" data-index="{{ $index }}" style="--slide-index: {{ $index }};">
-            <div class="certificates-carousel__slide-inner">
-              <img class="certificates-carousel__image" src="{{ $previewSrc }}" alt="{{ i18n "homeCertificatePreview" }}: {{ $displayName }}" loading="lazy">
-              {{ $certData := index $.Site.Data.certificates $certificateName }}
-              <div class="certificates-carousel__meta">
-                <h3 class="certificates-carousel__title">
-                  <a href="{{ $linkHref }}" target="_blank" rel="noopener noreferrer">{{ $displayName }}</a>
-                </h3>
-                {{ with $certData }}
-                  <div class="certificates-carousel__details">
-                    <span class="certificates-carousel__issuer">{{ .issuer }}</span>
+        {{/* Render certificates twice for seamless looping */}}
+        {{ range $i, $seq := seq 1 2 }}
+          {{ range $index, $cert := $certificates }}
+            {{ $certificateName := replaceRE "^/sertifikat/|\\.[^.]+$" "" .Name }}
+            {{ $displayName := replaceRE "-1$" "" $certificateName }}
+            {{ $pdfBaseName := replaceRE "-1$" "" $certificateName }}
+            {{ $pdfName := printf "%s.pdf" $pdfBaseName }}
+            {{ $pdfResource := resources.Get (printf "sertifikat/%s" $pdfName) }}
+            {{ $thumbName := printf "%s.jpg" $pdfBaseName }}
+            {{ $previewSrc := .RelPermalink }}
+            {{ $linkHref := .RelPermalink }}
+            {{ $thumbPath := printf "/cert-thumbs/%s" $thumbName }}
+            {{ $previewSrc = $thumbPath }}
+            {{ if $pdfResource }}
+              {{ $linkHref = $pdfResource.RelPermalink }}
+            {{ end }}
+            <article class="certificates-carousel__slide" role="listitem" data-index="{{ $index }}"
+              data-cert-image="{{ $previewSrc }}"
+              data-cert-full="{{ .RelPermalink }}"
+              data-cert-title="{{ $displayName }}"
+              {{ $certData := index $.Site.Data.certificates $displayName }}
+              data-cert-code="{{ with $certData }}{{ .label }}{{ else }}{{ $displayName }}{{ end }}"
+              data-cert-issuer="{{ with $certData }}{{ .issuer }}{{ end }}"
+              data-cert-date="{{ with $certData }}{{ .date | time.Format "Jan 2006" }}{{ end }}"
+              data-cert-link="{{ $linkHref }}">
+              <div class="certificates-carousel__slide-inner">
+                <img class="certificates-carousel__image" src="{{ $previewSrc }}" alt="{{ i18n "homeCertificatePreview" }}: {{ $displayName }}" loading="lazy" draggable="false" onerror="this.onerror=null; this.src='{{ .RelPermalink }}';">
+                {{ $certData := index $.Site.Data.certificates $displayName }}
+                <div class="certificates-carousel__meta">
+                  {{ with $certData }}
+                    <span class="certificates-carousel__code">{{ .label }}</span>
+                  {{ else }}
+                    <span class="certificates-carousel__code">{{ $displayName }}</span>
+                  {{ end }}
+                  {{ with $certData }}
                     <time class="certificates-carousel__date" datetime="{{ .date }}">{{ .date | time.Format "Jan 2006" }}</time>
-                  </div>
-                {{ end }}
+                  {{ end }}
+                  <h3 class="certificates-carousel__title">
+                    <a href="{{ $linkHref }}" target="_blank" rel="noopener noreferrer">{{ $displayName }}</a>
+                  </h3>
+                  {{ with $certData }}
+                    <span class="certificates-carousel__issuer">{{ .issuer }}</span>
+                  {{ end }}
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          {{ end }}
         {{ end }}
       </div>
     </div>
-    
-    <button class="certificates-carousel__btn certificates-carousel__btn--prev" id="certificates-carousel-prev" aria-label="{{ i18n "homeCarouselPrev" }}" type="button">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-    <button class="certificates-carousel__btn certificates-carousel__btn--next" id="certificates-carousel-next" aria-label="{{ i18n "homeCarouselNext" }}" type="button">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
-    
-    <div class="certificates-carousel__indicators" id="certificates-carousel-indicators" role="tablist" aria-label="Certificate navigation">
-      {{ range $index, $cert := $certificates }}
-        <button class="certificates-carousel__indicator" role="tab" aria-selected="{{ eq $index 0 }}" aria-label="{{ i18n "homeCarouselSlide" }} {{ add $index 1 }} of {{ $count }}" data-index="{{ $index }}"></button>
-      {{ end }}
-    </div>
   </div>
 </section>
+
+{{/* Certificate Detail Modal */}}
+<div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+  <div class="cert-modal__backdrop" data-cert-close></div>
+  <div class="cert-modal__box" role="document">
+    <button class="cert-modal__close" type="button" aria-label="Close" data-cert-close>&times;</button>
+    <div class="cert-modal__media">
+      <img class="cert-modal__image" id="cert-modal-image" src="" alt="">
+    </div>
+    <div class="cert-modal__info">
+      <span class="cert-modal__code" id="cert-modal-code"></span>
+      <h3 class="cert-modal__title" id="cert-modal-title"></h3>
+      <time class="cert-modal__date" id="cert-modal-date"></time>
+      <p class="cert-modal__issuer" id="cert-modal-issuer"></p>
+      <a class="cert-modal__link" id="cert-modal-link" href="#" target="_blank" rel="noopener noreferrer">{{ i18n "homeCertificatePreview" }}</a>
+    </div>
+  </div>
+</div>
 {{ end }}
 
-{{/* 3D Carousel Interaction Script */}}
+{{/* Auto-Scroll Carousel Script */}}
 <script>
   (function() {
     const carousel = document.getElementById('certificates-carousel');
     const track = document.getElementById('certificates-carousel-track');
-    const prevBtn = document.getElementById('certificates-carousel-prev');
-    const nextBtn = document.getElementById('certificates-carousel-next');
-    const indicators = document.getElementById('certificates-carousel-indicators');
-    
+
     if (!carousel || !track) return;
-    
-    const slides = track.querySelectorAll('.certificates-carousel__slide');
-    const slideCount = slides.length;
-    if (slideCount === 0) return;
-    
-    // Configuration
-    const config = {
-      autoRotateSpeed: 3000, // ms per slide
-      transitionDuration: 600, // ms
-      perspective: 1000,
-      radius: 0, // Will be calculated based on slide width
-      rotationY: 0,
-      currentIndex: 0,
-      isDragging: false,
-      isAutoRotating: true,
-      autoRotateTimer: null,
-      dragStartX: 0,
-      dragCurrentX: 0,
-      dragRotationStart: 0,
-      hasMoved: false
-    };
-    
-    // Calculate radius based on slide width
-    function calculateRadius() {
-      const slide = slides[0];
-      const slideRect = slide.getBoundingClientRect();
-      const slideWidth = slideRect.width;
-      // Radius = slideWidth / (2 * tan(PI / slideCount))
-      config.radius = slideWidth / (2 * Math.tan(Math.PI / slideCount));
-      // Ensure minimum radius for visibility
-      config.radius = Math.max(config.radius, slideWidth * 0.7);
+
+    const slides = Array.from(track.querySelectorAll('.certificates-carousel__slide'));
+    if (slides.length === 0) return;
+
+    // Kecepatan: 30 pixel per detik (perlahan ke arah kiri)
+    const SPEED = 30;
+    let loopWidth = 0; // satu set sertifikat, dipakai juga untuk membungkus posisi drag
+
+    function setup() {
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      const half = slides.length / 2;
+      // Satu set sertifikat = setengah dari total slide (konten dirender 2x)
+      const setWidth = slides.slice(0, half).reduce((sum, s) => sum + s.offsetWidth, 0) + gap * half;
+      if (setWidth <= 0) return;
+      loopWidth = setWidth;
+
+      const duration = setWidth / SPEED;
+
+      // Set CSS variable agar animasi bisa dijalankan murni oleh CSS (paling stabil)
+      track.style.setProperty('--marquee-distance', '-' + setWidth + 'px');
+      track.style.setProperty('--marquee-duration', duration + 's');
+      track.style.animation = 'none'; // reset
+      // Force reflow sebelum memasang animasi lagi
+      void track.offsetWidth;
+      track.style.animation = 'certificate-marquee var(--marquee-duration) linear infinite';
     }
-    
-    // Initialize carousel
-    function init() {
-      calculateRadius();
-      positionSlides();
-      startAutoRotate();
-      bindEvents();
-      updateIndicators();
-      
-      // Recalculate on resize
-      window.addEventListener('resize', debounce(() => {
-        calculateRadius();
-        positionSlides();
-      }, 250));
+
+    // Jeda saat hover / fokus / disentuh agar tautan mudah diklik
+    carousel.addEventListener('mouseenter', () => { track.style.animationPlayState = 'paused'; });
+    carousel.addEventListener('mouseleave', () => { track.style.animationPlayState = 'running'; });
+    carousel.addEventListener('focusin', () => { track.style.animationPlayState = 'paused'; });
+    carousel.addEventListener('focusout', () => { track.style.animationPlayState = 'running'; });
+    carousel.addEventListener('touchstart', () => { track.style.animationPlayState = 'paused'; }, { passive: true });
+    carousel.addEventListener('touchend', () => { track.style.animationPlayState = 'running'; }, { passive: true });
+
+    // Geser seluruh jalur dengan kursor (dan sentuh).
+    // Animasi auto-scroll memakai `transform`, drag memakai `translate`,
+    // sehingga keduanya berjalan bersamaan tanpa saling menimpa.
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let dragOffset = 0;      // posisi geseran yang tersimpan (bertahan setelah lepas)
+    let dragStartOffset = 0; // posisi saat drag dimulai
+    let pointerId = null;
+    const DRAG_THRESHOLD = 5;
+
+    // Bungkus offset ke dalam satu putaran agar tidak pernah keluar layar.
+    // Karena konten dirender dua kali identik, perpindahan satu putaran tidak terlihat.
+    function wrapOffset(value) {
+      if (loopWidth <= 0) return value;
+      return ((value % loopWidth) + loopWidth) % loopWidth - loopWidth;
     }
-    
-    // Position slides in 3D space
-    function positionSlides(animate = false) {
-      const angleStep = (2 * Math.PI) / slideCount;
-      
-      slides.forEach((slide, index) => {
-        const angle = config.rotationY + (index * angleStep);
-        const x = Math.sin(angle) * config.radius;
-        const z = Math.cos(angle) * config.radius;
-        const scale = 0.6 + 0.4 * Math.cos(angle); // Front slides larger
-        const opacity = 0.4 + 0.6 * Math.cos(angle); // Front slides more opaque
-        const zIndex = Math.round(100 * Math.cos(angle));
-        
-        const transform = `translateX(${x}px) translateZ(${z}px) rotateY(${-angle}rad) scale(${scale})`;
-        
-        if (animate) {
-          slide.style.transition = `transform ${config.transitionDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity ${config.transitionDuration}ms ease`;
-        } else {
-          slide.style.transition = 'none';
-        }
-        
-        slide.style.transform = transform;
-        slide.style.opacity = opacity;
-        slide.style.zIndex = zIndex;
-        
-        // Update active state
-        const isActive = index === config.currentIndex;
-        slide.classList.toggle('certificates-carousel__slide--active', isActive);
-        slide.setAttribute('aria-current', isActive ? 'true' : 'false');
-      });
-    }
-    
-    // Rotate to specific index
-    function rotateTo(index, animate = true) {
-      config.currentIndex = (index % slideCount + slideCount) % slideCount;
-      const angleStep = (2 * Math.PI) / slideCount;
-      config.rotationY = -config.currentIndex * angleStep;
-      positionSlides(animate);
-      updateIndicators();
-    }
-    
-    // Rotate by delta
-    function rotateBy(delta, animate = true) {
-      rotateTo(config.currentIndex + delta, animate);
-    }
-    
-    // Auto-rotate
-    function startAutoRotate() {
-      stopAutoRotate();
-      config.isAutoRotating = true;
-      config.autoRotateTimer = setInterval(() => {
-        if (!config.isDragging) {
-          rotateBy(1, true);
-        }
-      }, config.autoRotateSpeed);
-    }
-    
-    function stopAutoRotate() {
-      if (config.autoRotateTimer) {
-        clearInterval(config.autoRotateTimer);
-        config.autoRotateTimer = null;
-      }
-      config.isAutoRotating = false;
-    }
-    
-    // Update indicators
-    function updateIndicators() {
-      if (!indicators) return;
-      const indicatorBtns = indicators.querySelectorAll('.certificates-carousel__indicator');
-      indicatorBtns.forEach((btn, index) => {
-        const isActive = index === config.currentIndex;
-        btn.classList.toggle('certificates-carousel__indicator--active', isActive);
-        btn.setAttribute('aria-selected', isActive);
-      });
-    }
-    
-    // Event binding
-    function bindEvents() {
-      // Mouse drag
-      carousel.addEventListener('mousedown', onDragStart);
-      window.addEventListener('mousemove', onDragMove);
-      window.addEventListener('mouseup', onDragEnd);
-      
-      // Touch drag
-      carousel.addEventListener('touchstart', onDragStart, { passive: true });
-      window.addEventListener('touchmove', onDragMove, { passive: true });
-      window.addEventListener('touchend', onDragEnd);
-      
-      // Prevent clicks during drag
-      carousel.addEventListener('click', (e) => {
-        if (config.hasMoved) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      }, true);
-      
-      // Prev/Next buttons
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          stopAutoRotate();
-          rotateBy(-1, true);
-          startAutoRotate();
-        });
-      }
-      
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          stopAutoRotate();
-          rotateBy(1, true);
-          startAutoRotate();
-        });
-      }
-      
-      // Indicators
-      if (indicators) {
-        indicators.addEventListener('click', (e) => {
-          const indicator = e.target.closest('.certificates-carousel__indicator');
-          if (indicator) {
-            const index = parseInt(indicator.dataset.index, 10);
-            stopAutoRotate();
-            rotateTo(index, true);
-            startAutoRotate();
-          }
-        });
-      }
-      
-      // Pause on focus (accessibility), but not hover - continuous rotation
-      carousel.addEventListener('focusin', () => stopAutoRotate());
-      carousel.addEventListener('focusout', () => {
-        if (!config.isDragging) startAutoRotate();
-      });
-      
-      // Keyboard navigation
-      carousel.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stopAutoRotate();
-          rotateBy(-1, true);
-          startAutoRotate();
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          stopAutoRotate();
-          rotateBy(1, true);
-          startAutoRotate();
-        }
-      });
-    }
-    
-    // Drag handlers
-    function onDragStart(e) {
-      if (e.button !== 0 && e.type === 'mousedown') return; // Only left click
-      
-      config.isDragging = true;
-      config.hasMoved = false;
-      config.dragStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
-      config.dragRotationStart = config.rotationY;
-      stopAutoRotate();
-      carousel.classList.add('certificates-carousel--dragging');
+
+    carousel.addEventListener('dragstart', (event) => event.preventDefault());
+
+    function onPointerDown(event) {
+      if (event.button !== undefined && event.button !== 0) return; // kiri saja
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      dragStartOffset = dragOffset;
+      pointerId = event.pointerId;
+      carousel.classList.add('is-dragging');
       track.style.transition = 'none';
-      
-      // Prevent text selection
-      e.preventDefault();
+      // Jangan capture pointer dulu — kalau diklik biasa, event click harus
+      // tetap menyasar kartu (bukan carousel) supaya modal bisa terbuka.
     }
-    
-    function onDragMove(e) {
-      if (!config.isDragging) return;
-      
-      const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-      const deltaX = clientX - config.dragStartX;
-      
-      // Check if moved enough to count as drag
-      if (Math.abs(deltaX) > 5) {
-        config.hasMoved = true;
-      }
-      
-      if (!config.hasMoved) return;
-      
-      config.dragCurrentX = clientX;
-      
-      // Calculate rotation based on drag distance
-      // 1 pixel = ~0.5 degrees
-      const dragRotation = (deltaX / 300) * (2 * Math.PI);
-      config.rotationY = config.dragRotationStart - dragRotation;
-      
-      positionSlides(false);
-    }
-    
-    function onDragEnd(e) {
-      if (!config.isDragging) return;
-      
-      config.isDragging = false;
-      carousel.classList.remove('certificates-carousel--dragging');
-      
-      if (config.hasMoved) {
-        // Snap to nearest slide
-        const angleStep = (2 * Math.PI) / slideCount;
-        const targetIndex = Math.round(-config.rotationY / angleStep);
-        rotateTo(targetIndex, true);
-      } else {
-        // Just reposition without animation
-        positionSlides(false);
-      }
-      
-      // Resume auto-rotate after delay
-      setTimeout(() => {
-        if (document.activeElement !== carousel) {
-          startAutoRotate();
+
+    function onPointerMove(event) {
+      if (!dragging) return;
+      const next = dragStartOffset + (event.clientX - startX);
+      if (!moved && Math.abs(next - dragStartOffset) > DRAG_THRESHOLD) {
+        moved = true;
+        // Mulai capture hanya setelah benar-benar digeser
+        if (pointerId !== null) {
+          try { carousel.setPointerCapture(pointerId); } catch (e) {}
         }
-      }, 1500);
+      }
+      if (!moved) return;
+      dragOffset = next;
+      track.style.translate = dragOffset + 'px 0';
     }
-    
-    // Debounce utility
-    function debounce(fn, delay) {
-      let timeoutId;
-      return (...args) => {
-        clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => fn(...args), delay);
-      };
+
+    function onClickCapture(event) {
+      if (moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+      }
     }
-    
-    // Initialize
-    init();
+
+    function onPointerUp(event) {
+      if (!dragging) return;
+      dragging = false;
+      carousel.classList.remove('is-dragging');
+      if (pointerId !== null && carousel.hasPointerCapture(pointerId)) {
+        carousel.releasePointerCapture(pointerId);
+      }
+      pointerId = null;
+      // Posisi geseran tetap dipertahankan (tidak kembali ke nol).
+      // Dibungkus satu putaran penuh agar tetap berada di area tampilan.
+      dragOffset = wrapOffset(dragOffset);
+      track.style.transition = 'none';
+      track.style.translate = dragOffset + 'px 0';
+    }
+
+    carousel.addEventListener('pointerdown', onPointerDown);
+    carousel.addEventListener('pointermove', onPointerMove);
+    carousel.addEventListener('pointerup', onPointerUp);
+    carousel.addEventListener('pointercancel', onPointerUp);
+    carousel.addEventListener('click', onClickCapture, true);
+
+    window.addEventListener('resize', setup);
+
+    // Jalankan segera, lalu perbaiki ukuran setelah gambar dimuat
+    setup();
+    const images = Array.from(track.querySelectorAll('img'));
+    images.forEach(function(img) {
+      if (!img.complete) {
+        img.addEventListener('load', setup, { once: true });
+        img.addEventListener('error', setup, { once: true });
+      }
+    });
+  })();
+</script>
+
+{{/* Certificate Modal Script */}}
+<script>
+  (function() {
+    const modal = document.getElementById('cert-modal');
+    const track = document.getElementById('certificates-carousel-track');
+    if (!modal || !track) return;
+
+    const image = document.getElementById('cert-modal-image');
+    const code = document.getElementById('cert-modal-code');
+    const title = document.getElementById('cert-modal-title');
+    const date = document.getElementById('cert-modal-date');
+    const issuer = document.getElementById('cert-modal-issuer');
+    const link = document.getElementById('cert-modal-link');
+
+    function open(slide) {
+      const d = slide.dataset;
+      image.src = d.certImage || d.certFull || '';
+      image.alt = (d.certTitle || '') + ' certificate';
+      code.textContent = d.certCode || '';
+      title.textContent = d.certTitle || '';
+      date.textContent = d.certDate || '';
+      issuer.textContent = d.certIssuer || '';
+      if (d.certLink) {
+        link.href = d.certLink;
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      modal.hidden = true;
+      image.src = '';
+      document.body.style.overflow = '';
+    }
+
+    track.addEventListener('click', function(event) {
+      const slide = event.target.closest('.certificates-carousel__slide');
+      if (!slide) return;
+      // Jangan buka PDF langsung — tampilkan modal detail dulu
+      if (event.target.closest('a')) event.preventDefault();
+      open(slide);
+    });
+
+    modal.querySelectorAll('[data-cert-close]').forEach(function(el) {
+      el.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && !modal.hidden) close();
+    });
   })();
 </script>

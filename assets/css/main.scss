@@ -14,16 +14,18 @@
   --color-accent: #{$color-accent};
   --color-accent-hover: #{$color-accent-hover};
   --color-accent-gold: #{$color-accent-gold};
+  --color-accent-electric: #{$color-accent}; // Electric Blue highlight
+  --color-accent-glow: rgba(56, 189, 248, 0.18); // subtle Sky Cyan glow
   --color-text: #{$color-text-light};
   --color-text-muted: #{$color-text-muted};
   --color-text-dark: #{$color-text-dark};
   --color-border: #{$color-border};
   --color-form-bg: #{$color-bg-secondary};
   --color-form-border: #{$color-border};
-  --color-navbar-bg: rgba(10, 15, 36, 0.95);
+  --color-navbar-bg: rgba(6, 10, 18, 0.95);
   --color-navbar-border: #{$color-border};
   --color-hero-gradient-1: rgba(59, 130, 246, 0.15);
-  --color-hero-gradient-2: rgba(251, 191, 36, 0.08);
+  --color-hero-gradient-2: rgba(56, 189, 248, 0.12);
   --color-card-hover-border: #{$color-accent};
   --color-card-hover-shadow: rgba(0, 0, 0, 0.2);
   --color-highlight-bg: rgba(255, 255, 255, 0.03);
@@ -78,7 +80,7 @@
   --color-navbar-mobile-shadow: rgba(0, 0, 0, 0.3);
   --color-navbar-mobile-active-bg: rgba(59, 130, 246, 0.15);
   --color-navbar-mobile-active-text: #{$color-accent};
-  --color-navbar-scrolled-bg: rgba(10, 15, 36, 0.98);
+  --color-navbar-scrolled-bg: rgba(6, 10, 18, 0.98);
   --color-navbar-scrolled-shadow: rgba(0, 0, 0, 0.2);
   --color-form-focus-border: #{$color-accent};
   --color-form-focus-shadow: rgba(59, 130, 246, 0.2);
@@ -93,6 +95,8 @@
   --color-accent: #{$color-accent-light};
   --color-accent-hover: #{$color-accent-light-hover};
   --color-accent-gold: #{$color-accent-gold};
+  --color-accent-electric: #{$color-accent-light}; // Electric Blue highlight
+  --color-accent-glow: rgba(56, 189, 248, 0.16); // subtle Sky Cyan glow (light theme)
   --color-text: #{$color-text-light-primary};
   --color-text-muted: #{$color-text-light-muted};
   --color-text-dark: #{$color-text-light-primary};
@@ -102,7 +106,7 @@
   --color-navbar-bg: rgba(248, 250, 252, 0.95);
   --color-navbar-border: #{$color-border-light};
   --color-hero-gradient-1: rgba(30, 64, 175, 0.1);
-  --color-hero-gradient-2: rgba(251, 191, 36, 0.08);
+  --color-hero-gradient-2: rgba(56, 189, 248, 0.12);
   --color-card-hover-border: #{$color-accent-light};
   --color-card-hover-shadow: rgba(0, 0, 0, 0.1);
   --color-highlight-bg: #{$color-bg-light-secondary};
@@ -494,57 +498,127 @@
   margin-top: $spacing-xl;
 }
 
-// 3D Certificate Carousel
+// Horizontal auto-scroll certificate marquee
 .certificates {
-  overflow: hidden;
   background-color: var(--color-bg-secondary);
 }
 
 .certificates .container {
-  margin-bottom: $spacing-2xl;
+  margin-bottom: $spacing-xl;
+}
+
+// Section header — centered title with thin blue horizontal lines
+.certificates__header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+}
+
+.certificates__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  margin: 0;
+  font-family: $font-family-mono;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  text-align: center;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 0 1 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-accent-electric));
+  }
+
+  &::after {
+    background: linear-gradient(to left, transparent, var(--color-accent-electric));
+  }
+}
+
+.certificates__subtitle {
+  color: $color-text-muted;
+  max-width: 600px;
+  margin: $spacing-xs auto 0;
+  font-size: 0.9375rem;
 }
 
 .certificates-carousel {
   position: relative;
   width: 100%;
-  min-height: 240px;
-  perspective: 1000px;
+  overflow: hidden;
+  padding: $spacing-lg 0;
+  cursor: grab;
+  // Fade di kedua tepi agar transisi loop terasa halus
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.certificates-carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.certificates-carousel__track,
+.certificates-carousel__track * {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .certificates-carousel__viewport {
   width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
+  overflow: hidden;
 }
 
 .certificates-carousel__track {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  gap: $spacing-lg;
+  will-change: transform;
+  // Gerakan ke kiri; jarak & durasi dihitung JS lewat CSS variable
+  animation: certificate-marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@keyframes certificate-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--marquee-distance, -50%)); }
 }
 
 .certificates-carousel__slide {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 220px;
+  position: relative;
+  flex: 0 0 auto;
+  width: 260px;
   max-width: 85vw;
-  transform-origin: center center;
-  transform-style: preserve-3d;
-  cursor: grab;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.6s ease;
-}
+  cursor: pointer;
+  box-sizing: border-box;
+  background-color: #111C2E;
+  border: 1px solid #26364D;
+  border-radius: $radius-md;
+  overflow: hidden;
+  opacity: 0.75;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: border-color $transition-base, box-shadow $transition-base,
+    opacity $transition-base, filter $transition-base, transform $transition-base;
 
-.certificates-carousel__slide:active {
-  cursor: grabbing;
-}
+  // Hovered card: brighter, Electric Blue thin border
+  &:hover {
+    opacity: 1;
+    filter: brightness(1.12);
+    border-color: var(--color-accent-electric);
+    box-shadow: 0 12px 36px var(--color-accent-glow);
+    transform: translateY(-2px);
+    z-index: 2;
+  }
 
-.certificates-carousel--dragging .certificates-carousel__slide {
-  cursor: grabbing;
-  transition: none;
+  // Slightly dim neighbors when a card is hovered
+  .certificates-carousel__track:hover &:not(:hover) {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
 }
 
 .certificates-carousel__slide-inner {
@@ -552,71 +626,68 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
 .certificates-carousel__image {
+  display: block;
   width: 100%;
-  height: auto;
-  max-height: 170px;
-  object-fit: contain;
-  border-radius: $radius-md;
-  filter: grayscale(100%);
-  transition: filter $transition-base, transform $transition-base, border-radius $transition-base;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  height: 190px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 0;
+  filter: grayscale(100%) brightness(0.85);
+  background-color: #060A12;
+  transition: filter $transition-base, transform $transition-base;
 }
 
-.certificates-carousel__slide--active .certificates-carousel__image {
-  filter: grayscale(0%);
-  transform: scale(1.02);
-  border-radius: $radius-sm;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+.certificates-carousel__slide:hover .certificates-carousel__image {
+  filter: grayscale(0%) brightness(1.05);
 }
 
 .certificates-carousel__meta {
-  background-color: var(--color-bg-card);
-  border-radius: 0 0 $radius-md $radius-md;
-  padding: $spacing-xs $spacing-sm;
-  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: $spacing-sm;
+  background-color: #111C2E;
+  border-top: 1px solid #26364D;
   box-sizing: border-box;
-  margin-top: $spacing-xs;
-  opacity: 0.8;
-  transition: opacity $transition-base;
 }
 
-.certificates-carousel__slide--active .certificates-carousel__meta {
-  opacity: 1;
+.certificates-carousel__code {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-electric);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.certificates-carousel__date {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  color: $color-text-muted;
+  text-align: left;
 }
 
 .certificates-carousel__title {
   margin: 0;
-  font-size: 0.8125rem;
-  font-weight: $font-weight-medium;
+  font-size: 0.9375rem;
+  font-weight: $font-weight-semibold;
   line-height: 1.3;
-  text-align: center;
   color: var(--color-text);
+  text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.certificates-carousel__details {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: $spacing-xs;
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--color-text-muted);
-}
-
 .certificates-carousel__issuer {
-  font-weight: $font-weight-medium;
-}
-
-.certificates-carousel__date {
-  font-weight: $font-weight-normal;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: $color-text-muted;
+  text-align: left;
 }
 
 .certificates-carousel__title a {
@@ -625,136 +696,176 @@
 }
 
 .certificates-carousel__title a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-electric);
 }
 
-// Navigation buttons
-.certificates-carousel__btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all $transition-fast;
-  z-index: 10;
-  opacity: 0.7;
-}
-
-.certificates-carousel__btn:hover {
-  opacity: 1;
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
-  transform: translateY(-50%) scale(1.1);
-}
-
-.certificates-carousel__btn:focus-visible {
-  outline: 2px solid var(--color-accent);
+.certificates-carousel__slide:focus-within {
+  outline: 2px solid var(--color-accent-electric);
   outline-offset: 2px;
 }
 
-.certificates-carousel__btn--prev {
-  left: $spacing-md;
-}
-
-.certificates-carousel__btn--next {
-  right: $spacing-md;
-}
-
-@media (max-width: #{$bp-tablet}) {
-  .certificates-carousel__btn {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .certificates-carousel__btn--prev {
-    left: $spacing-sm;
-  }
-  
-  .certificates-carousel__btn--next {
-    right: $spacing-sm;
-  }
-}
-
-// Indicators
-.certificates-carousel__indicators {
-  display: flex;
-  justify-content: center;
-  gap: $spacing-xs;
-  margin-top: $spacing-md;
-  padding: $spacing-sm 0;
-}
-
-.certificates-carousel__indicator {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--color-border);
-  border: none;
-  cursor: pointer;
-  transition: all $transition-fast;
-  opacity: 0.6;
-}
-
-.certificates-carousel__indicator:hover {
-  opacity: 1;
-  background-color: var(--color-text-muted);
-}
-
-.certificates-carousel__indicator--active {
-  background-color: var(--color-accent);
-  opacity: 1;
-  transform: scale(1.2);
-}
-
-.certificates-carousel__indicator:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-// Reduced motion
+// Reduced motion: animasi dimatikan, daftar bisa di-scroll manual
 @media (prefers-reduced-motion: reduce) {
-  .certificates-carousel__slide,
+  .certificates-carousel {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+
   .certificates-carousel__track {
-    transition: none !important;
+    animation: none !important;
   }
-  
-  .certificates-carousel__image {
-    transition: none !important;
-  }
-  
+
+  .certificates-carousel__slide,
+  .certificates-carousel__image,
   .certificates-carousel__meta {
     transition: none !important;
   }
-  
-  .certificates-carousel__btn {
-    transition: none !important;
-  }
-  
-  .certificates-carousel__indicator {
-    transition: none !important;
+
+  .certificates-carousel__slide:hover {
+    transform: none !important;
   }
 }
 
 @media (max-width: #{$bp-tablet}) {
   .certificates-carousel {
-    min-height: 220px;
+    min-height: 280px;
+    padding: $spacing-md 0;
   }
-  
+
+  .certificates-carousel__track {
+    gap: $spacing-md;
+  }
+
   .certificates-carousel__slide {
-    width: 190px;
+    width: 220px;
   }
-  
+
   .certificates-carousel__image {
-    max-height: 150px;
+    height: 160px;
+  }
+}
+
+// Certificate detail modal
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+}
+
+.cert-modal[hidden] {
+  display: none;
+}
+
+.cert-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(3, 6, 12, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.cert-modal__box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: $spacing-lg;
+  box-sizing: border-box;
+  background-color: #111C2E;
+  border: 1px solid #26364D;
+  border-radius: $radius-lg;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.cert-modal__close {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: $color-text-muted;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid #26364D;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    color: var(--color-accent-electric);
+    border-color: var(--color-accent-electric);
+  }
+}
+
+.cert-modal__media {
+  display: flex;
+  justify-content: center;
+  background-color: #060A12;
+  border: 1px solid #26364D;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.cert-modal__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cert-modal__info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.cert-modal__code {
+  font-family: $font-family-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-electric);
+}
+
+.cert-modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+.cert-modal__date {
+  font-family: $font-family-mono;
+  font-size: 0.8125rem;
+  color: $color-text-muted;
+}
+
+.cert-modal__issuer {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: $color-text-muted;
+}
+
+.cert-modal__link {
+  align-self: flex-start;
+  margin-top: $spacing-xs;
+  font-size: 0.875rem;
+  color: var(--color-accent-electric);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
   }
 }
 

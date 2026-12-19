@@ -5,7 +5,7 @@ title = 'Tentang Saya'
 description = 'Siswa IT Support dan Jaringan | Antusias Keamanan Siber | Kelas XII TKJ SMK. Mempelajari keamanan ofensif, pengujian aplikasi web, dan infrastruktur jaringan.'
 type = 'page'
 layout = 'single'
-image = '/images/about-anime.png'
+image = '/images/about-anime.webp'
 +++
 
 ## Latar Belakang

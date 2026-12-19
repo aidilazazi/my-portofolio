@@ -1,25 +1,25 @@
-// Color Palette - Darker, closer to pxilg.com
+// Color Palette - Midnight Navy + Electric Blue (Blue Team)
 // Dark theme (default)
-$color-bg-dark: #030712;        // Near black
-$color-bg-secondary: #0A0F1A;   // Very dark navy
-$color-bg-card: #0D1117;        // Dark card background
-$color-accent: #1E40AF;         // Darker blue accent
-$color-accent-hover: #2563EB;   // Lighter blue for hover
-$color-accent-gold: #FBBF24;    // Gold accent
-$color-text-light: #E2E8F0;     // Slightly dimmed white
-$color-text-muted: #64748B;     // Muted slate
-$color-text-dark: #020617;      // Near black text
-$color-border: #1E293B;         // Dark border
+$color-bg-dark: #060A12;         // Background (deeper midnight)
+$color-bg-secondary: #0A101C;    // Slightly raised navy surface (deeper)
+$color-bg-card: #111C2E;         // Card background
+$color-accent: #3B82F6;          // Electric Blue
+$color-accent-hover: #38BDF8;    // Sky Cyan
+$color-accent-gold: #38BDF8;     // Secondary accent (renamed role kept for compatibility)
+$color-text-light: #F1F5F9;      // Main text
+$color-text-muted: #94A3B8;      // Secondary text
+$color-text-dark: #060A12;       // Text on bright accent surfaces
+$color-border: #26364D;          // Border
 
 // Light theme
-$color-bg-light: #F8FAFC;       // Light background
+$color-bg-light: #F8FAFC;        // Light background
 $color-bg-light-secondary: #F1F5F9; // Light secondary
-$color-bg-light-card: #FFFFFF;  // White card
-$color-accent-light: #1E40AF;   // Same accent
-$color-accent-light-hover: #2563EB;
+$color-bg-light-card: #FFFFFF;   // White card
+$color-accent-light: #3B82F6;    // Electric Blue
+$color-accent-light-hover: #38BDF8;
 $color-text-light-primary: #0F172A; // Dark text
 $color-text-light-muted: #475569;   // Muted slate
-$color-border-light: #E2E8F0;   // Light border
+$color-border-light: #D7E1EF;    // Light border
 
 // Typography
 $font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
