@@ -140,7 +140,12 @@
     const html = document.documentElement;
     
     // Check for saved theme preference or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem('theme') || 'dark';
+    } catch (e) {
+      savedTheme = 'dark';
+    }
     html.setAttribute('data-theme', savedTheme);
     updateThemeIcons(savedTheme);
     
@@ -149,7 +154,7 @@
         const currentTheme = html.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+        try { localStorage.setItem('theme', newTheme); } catch (e) {}
         themeToggle.setAttribute('aria-pressed', newTheme === 'light');
         updateThemeIcons(newTheme);
       });

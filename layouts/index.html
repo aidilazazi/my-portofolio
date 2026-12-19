@@ -485,10 +485,8 @@
   function focusWindow(app) {
     var w = windows[app];
     if (!w) return;
-    if (w.minimized) {
-      w.minimized = false;
-      w.el.hidden = false;
-    }
+    w.minimized = false;
+    w.el.hidden = false;
     w.el.style.zIndex = String(++zIndex);
     activeApp = app;
     Object.keys(windows).forEach(function (key) {
@@ -565,10 +563,7 @@
     });
   }
 
-  document.querySelectorAll('[data-open]').forEach(function (btn) {
-    btn.addEventListener('click', function () { openWindow(btn.dataset.open); });
-  });
-  document.getElementById('ws-launch-terminal').addEventListener('click', function () { openWindow('terminal'); });
+  document.getElementById('ws-launch-terminal').addEventListener('click', function (e) { e.stopPropagation(); openWindow('terminal'); });
 
   Object.keys(windows).forEach(function (app) {
     var w = windows[app];
