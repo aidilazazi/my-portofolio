@@ -15,7 +15,7 @@
 }
 </script>
 
-{{/* Hero Section */}}
+{{/* Hero Section — Virtual Security Workstation */}}
 <section class="hero" aria-labelledby="hero-name">
   <div class="container hero__container">
     <div class="hero__content">
@@ -30,12 +30,8 @@
         {{ i18n "homeIntro" }}
       </p>
       <div class="hero__actions animate-fade-in-up delay-3">
-        <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="btn btn-primary btn-lg">
-          {{ i18n "homeExploreProjects" }}
-        </a>
-        <a href="{{ partial "relpath.html" (dict "target" "/contact/" "context" .) }}" class="btn btn-outline btn-lg">
-          {{ i18n "homeViewCV" }}
-        </a>
+        <button class="btn btn-primary btn-lg" id="ws-launch-terminal" type="button">{{ i18n "wsTerminal" }}</button>
+        <a href="{{ partial "relpath.html" (dict "target" "/projects/" "context" .) }}" class="btn btn-outline btn-lg">{{ i18n "homeExploreProjects" }}</a>
       </div>
       <div class="hero__social animate-fade-in-up delay-4" aria-label="Social profiles">
         <a class="hero__social-link" href="https://github.com/aidilazazi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -50,128 +46,128 @@
       </div>
     </div>
 
-    <div class="hero__visual animate-fade-in delay-2" aria-label="{{ i18n "homeSimulationDisclaimer" }}">
-      <div class="network">
-        <div class="network__panel">
-          <div class="network__header">
-            <span class="network__status" id="network-status" data-idle="{{ i18n "homeSimulationIdle" }}" data-running="{{ i18n "homeSimulationRunning" }}">{{ i18n "homeSimulationIdle" }}</span>
-            <div class="network__controls">
-              <button class="network__btn" id="network-run" type="button">{{ i18n "homeRunSimulation" }}</button>
-              <button class="network__btn network__btn--alert" id="network-alert" type="button">{{ i18n "homeSimulateAlert" }}</button>
+    <div class="hero__visual animate-fade-in delay-2">
+      <div class="ws" id="ws" data-locale="{{ .Site.Language.Lang }}">
+        {{/* Desktop wallpaper */}}
+        <div class="ws__wallpaper" aria-hidden="true">
+          <div class="ws__grid"></div>
+          <div class="ws__wallpaper-mark">AIDIL<span>.SEC</span></div>
+          <div class="ws__wallpaper-sub">VIRTUAL SECURITY WORKSTATION</div>
+        </div>
+
+        {{/* Desktop icons */}}
+        <div class="ws__icons" aria-label="Desktop applications">
+          <button class="ws-icon" type="button" data-open="terminal" aria-label="{{ i18n "wsTerminal" }}">
+            <span class="ws-icon__glyph" aria-hidden="true">&gt;_</span>
+            <span class="ws-icon__label">{{ i18n "wsTerminal" }}</span>
+          </button>
+          <button class="ws-icon" type="button" data-open="siem" aria-label="{{ i18n "wsSiem" }}">
+            <span class="ws-icon__glyph" aria-hidden="true">◈</span>
+            <span class="ws-icon__label">{{ i18n "wsSiem" }}</span>
+          </button>
+          <button class="ws-icon" type="button" data-open="logs" aria-label="{{ i18n "wsLogAnalyzer" }}">
+            <span class="ws-icon__glyph" aria-hidden="true">☰</span>
+            <span class="ws-icon__label">{{ i18n "wsLogAnalyzer" }}</span>
+          </button>
+        </div>
+
+        {{/* Window layer */}}
+        <div class="ws__windows" id="ws-windows" aria-live="off">
+          {{/* Terminal window */}}
+          <section class="ws-window" id="ws-window-terminal" data-app="terminal" role="dialog" aria-label="{{ i18n "wsTerminal" }}" hidden>
+            <header class="ws-window__bar" data-drag-handle>
+              <span class="ws-window__title"><span class="ws-window__dot" aria-hidden="true"></span>{{ i18n "wsTerminal" }}</span>
+              <div class="ws-window__controls">
+                <button class="ws-window__btn" type="button" data-action="minimize" aria-label="{{ i18n "wsMinimize" }}">−</button>
+                <button class="ws-window__btn" type="button" data-action="maximize" aria-label="{{ i18n "wsMaximize" }}">□</button>
+                <button class="ws-window__btn" type="button" data-action="close" aria-label="{{ i18n "wsClose" }}">×</button>
+              </div>
+            </header>
+            <div class="ws-window__body ws-terminal">
+              <div class="ws-terminal__output" id="terminal-output" role="log" aria-live="polite"></div>
+              <form class="ws-terminal__input-row" id="terminal-form" autocomplete="off">
+                <span class="ws-terminal__prompt">aidil@sec:~$</span>
+                <input class="ws-terminal__input" id="terminal-input" type="text" aria-label="Terminal command" spellcheck="false" autocomplete="off">
+              </form>
             </div>
-          </div>
+          </section>
 
-          <div class="network__viewport" id="network-viewport">
-            <svg class="network__svg" id="network-svg" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <defs>
-                <marker id="packet-head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
-                  <path d="M0 0 L6 3 L0 6 Z" fill="#38BDF8"/>
-                </marker>
-                <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                </filter>
-              </defs>
-
-              {{/* Connections */}}
-              <g class="network__links">
-                <path class="network__link" data-from="internet" data-to="firewall" d="M80 180 L170 180"/>
-                <path class="network__link" data-from="firewall" data-to="endpoints" d="M250 180 L250 110 L340 110"/>
-                <path class="network__link" data-from="firewall" data-to="server" d="M250 180 L340 180"/>
-                <path class="network__link" data-from="server" data-to="database" d="M430 180 L430 250 L340 250"/>
-                <path class="network__link network__link--dashed" data-from="endpoints" data-to="siem" d="M340 110 L430 110 L430 180"/>
-                <path class="network__link network__link--dashed" data-from="server" data-to="siem" d="M430 180 L430 110"/>
-              </g>
-
-              {{/* Packet layer */}}
-              <g class="network__packets" id="network-packets"></g>
-
-              {{/* Nodes */}}
-              <g class="network__nodes" role="list" aria-label="Network nodes">
-                <g class="network__node" role="listitem" tabindex="0" data-node="internet" transform="translate(40, 180)" aria-label="{{ i18n "homeNodeInternet" }}">
-                  <circle class="network__node-ring" r="28"/>
-                  <circle class="network__node-bg" r="24"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path d="M2 10h16M10 2v16" stroke="currentColor" stroke-width="2"/>
-                  </g>
-                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeInternet" }}</text>
-                </g>
-
-                <g class="network__node" role="listitem" tabindex="0" data-node="firewall" transform="translate(210, 180)" aria-label="{{ i18n "homeNodeFirewall" }}">
-                  <circle class="network__node-ring" r="28"/>
-                  <circle class="network__node-bg" r="24"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <path d="M4 4h12v12H4zM8 4v12M4 8h12" fill="none" stroke="currentColor" stroke-width="2"/>
-                  </g>
-                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeFirewall" }}</text>
-                </g>
-
-                <g class="network__node" role="listitem" tabindex="0" data-node="endpoints" transform="translate(370, 110)" aria-label="{{ i18n "homeNodeEndpoints" }}">
-                  <circle class="network__node-ring" r="28"/>
-                  <circle class="network__node-bg" r="24"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <rect x="2" y="4" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path d="M6 18h8M10 14v4" stroke="currentColor" stroke-width="2"/>
-                  </g>
-                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeEndpoints" }}</text>
-                </g>
-
-                <g class="network__node" role="listitem" tabindex="0" data-node="server" transform="translate(370, 180)" aria-label="{{ i18n "homeNodeServer" }}">
-                  <circle class="network__node-ring" r="28"/>
-                  <circle class="network__node-bg" r="24"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <rect x="3" y="2" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="10" cy="7" r="1.5" fill="currentColor"/>
-                    <circle cx="10" cy="13" r="1.5" fill="currentColor"/>
-                  </g>
-                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeServer" }}</text>
-                </g>
-
-                <g class="network__node" role="listitem" tabindex="0" data-node="database" transform="translate(370, 250)" aria-label="{{ i18n "homeNodeDatabase" }}">
-                  <circle class="network__node-ring" r="28"/>
-                  <circle class="network__node-bg" r="24"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <ellipse cx="10" cy="5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path d="M3 5v8c0 1.66 4.48 3 7 3s7-1.34 7-3V5" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path d="M3 9c0 1.66 4.48 3 7 3s7-1.34 7-3" fill="none" stroke="currentColor" stroke-width="2"/>
-                  </g>
-                  <text class="network__label" y="42" text-anchor="middle">{{ i18n "homeNodeDatabase" }}</text>
-                </g>
-
-                <g class="network__node network__node--siem" role="listitem" tabindex="0" data-node="siem" transform="translate(480, 180)" aria-label="{{ i18n "homeNodeSIEM" }}">
-                  <circle class="network__node-ring" r="32"/>
-                  <circle class="network__node-bg" r="28"/>
-                  <g class="network__icon" transform="translate(-10, -10)">
-                    <rect x="2" y="6" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path d="M5 10h2M9 8h6M9 12h4" stroke="currentColor" stroke-width="2"/>
-                  </g>
-                  <text class="network__label" y="46" text-anchor="middle">{{ i18n "homeNodeSIEM" }}</text>
-                </g>
-              </g>
-            </svg>
-
-            <div class="network__details" id="network-details" role="region" aria-live="polite" aria-label="{{ i18n "homeNetworkNodeDetails" }}" hidden>
-              <button class="network__details-close" id="network-details-close" type="button" aria-label="Close details">&times;</button>
-              <strong class="network__details-title" id="network-details-title"></strong>
-              <p class="network__details-text" id="network-details-text"></p>
+          {{/* SIEM window */}}
+          <section class="ws-window ws-window--wide" id="ws-window-siem" data-app="siem" role="dialog" aria-label="{{ i18n "wsSiem" }}" hidden>
+            <header class="ws-window__bar" data-drag-handle>
+              <span class="ws-window__title"><span class="ws-window__dot" aria-hidden="true"></span>{{ i18n "wsSiem" }}</span>
+              <div class="ws-window__controls">
+                <button class="ws-window__btn" type="button" data-action="minimize" aria-label="{{ i18n "wsMinimize" }}">−</button>
+                <button class="ws-window__btn" type="button" data-action="maximize" aria-label="{{ i18n "wsMaximize" }}">□</button>
+                <button class="ws-window__btn" type="button" data-action="close" aria-label="{{ i18n "wsClose" }}">×</button>
+              </div>
+            </header>
+            <div class="ws-window__body ws-siem">
+              <div class="ws-siem__toolbar">
+                <input class="ws-input" id="siem-search" type="search" placeholder="{{ i18n "wsSiemSearch" }}" aria-label="{{ i18n "wsSiemSearch" }}">
+                <div class="ws-segment" id="siem-filters" role="group" aria-label="Severity filter">
+                  <button class="ws-segment__btn is-active" type="button" data-severity="all">{{ i18n "wsSiemAll" }}</button>
+                  <button class="ws-segment__btn" type="button" data-severity="high">{{ i18n "wsSiemHigh" }}</button>
+                  <button class="ws-segment__btn" type="button" data-severity="medium">{{ i18n "wsSiemMedium" }}</button>
+                  <button class="ws-segment__btn" type="button" data-severity="low">{{ i18n "wsSiemLow" }}</button>
+                </div>
+              </div>
+              <div class="ws-siem__stats" id="siem-stats" aria-live="polite"></div>
+              <div class="ws-siem__list" id="siem-list" role="list"></div>
+              <aside class="ws-siem__detail" id="siem-detail" hidden aria-live="polite">
+                <button class="ws-panel__close" id="siem-detail-close" type="button" aria-label="{{ i18n "wsClose" }}">×</button>
+                <div id="siem-detail-content"></div>
+              </aside>
             </div>
+          </section>
 
-            <div class="network__alert" id="network-alert-banner" role="alert" aria-live="assertive" hidden>
-              <div class="network__alert-dot" aria-hidden="true"></div>
-              <div>
-                <div class="network__alert-title">{{ i18n "homeAlertTitle" }}</div>
-                <div class="network__alert-meta">{{ i18n "homeAlertSeverity" }}</div>
-                <p class="network__alert-desc">{{ i18n "homeAlertDescription" }}</p>
+          {{/* Log Analyzer window */}}
+          <section class="ws-window ws-window--wide" id="ws-window-logs" data-app="logs" role="dialog" aria-label="{{ i18n "wsLogAnalyzer" }}" hidden>
+            <header class="ws-window__bar" data-drag-handle>
+              <span class="ws-window__title"><span class="ws-window__dot" aria-hidden="true"></span>{{ i18n "wsLogAnalyzer" }}</span>
+              <div class="ws-window__controls">
+                <button class="ws-window__btn" type="button" data-action="minimize" aria-label="{{ i18n "wsMinimize" }}">−</button>
+                <button class="ws-window__btn" type="button" data-action="maximize" aria-label="{{ i18n "wsMaximize" }}">□</button>
+                <button class="ws-window__btn" type="button" data-action="close" aria-label="{{ i18n "wsClose" }}">×</button>
+              </div>
+            </header>
+            <div class="ws-window__body ws-logs">
+              <div class="ws-logs__toolbar">
+                <input class="ws-input" id="logs-search" type="search" placeholder="{{ i18n "wsLogSearch" }}" aria-label="{{ i18n "wsLogSearch" }}">
+                <div class="ws-segment" id="logs-filters" role="group" aria-label="Log filter">
+                  <button class="ws-segment__btn is-active" type="button" data-filter="all">{{ i18n "wsLogAll" }}</button>
+                  <button class="ws-segment__btn" type="button" data-filter="failed">{{ i18n "wsLogFailed" }}</button>
+                  <button class="ws-segment__btn" type="button" data-filter="success">{{ i18n "wsLogSuccess" }}</button>
+                  <button class="ws-segment__btn" type="button" data-filter="suspicious">{{ i18n "wsLogSuspicious" }}</button>
+                </div>
+              </div>
+              <div class="ws-logs__body">
+                <div class="ws-logs__list" id="logs-list" role="list"></div>
+                <aside class="ws-logs__analysis" id="logs-analysis">
+                  <div class="ws-logs__analysis-title">{{ i18n "wsLogAnalysis" }}</div>
+                  <p id="logs-analysis-text">{{ i18n "wsLogAnalysisText" }}</p>
+                </aside>
               </div>
             </div>
+          </section>
+        </div>
+
+        {{/* Toast */}}
+        <div class="ws-toast" id="ws-toast" role="status" aria-live="polite" hidden></div>
+
+        {{/* Taskbar */}}
+        <div class="ws-taskbar" role="toolbar" aria-label="Taskbar">
+          <div class="ws-taskbar__app" id="ws-taskbar-apps" aria-label="Open applications"></div>
+          <div class="ws-taskbar__right">
+            <span class="ws-taskbar__status"><span class="ws-taskbar__status-dot" aria-hidden="true"></span>{{ i18n "wsStatusOnline" }} · {{ i18n "wsStatusSimulated" }}</span>
+            <time class="ws-taskbar__clock" id="ws-clock" aria-label="Current time">--:--</time>
           </div>
         </div>
-        <p class="network__disclaimer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          {{ i18n "homeSimulationDisclaimer" }}
-        </p>
       </div>
+      <p class="network__disclaimer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        {{ i18n "wsSimulatedData" }}
+      </p>
     </div>
   </div>
 </section>
@@ -371,160 +367,477 @@
 (function () {
   'use strict';
 
-  var viewport = document.getElementById('network-viewport');
-  var svg = document.getElementById('network-svg');
-  var packetLayer = document.getElementById('network-packets');
-  var statusEl = document.getElementById('network-status');
-  var runBtn = document.getElementById('network-run');
-  var alertBtn = document.getElementById('network-alert');
-  var details = document.getElementById('network-details');
-  var detailsTitle = document.getElementById('network-details-title');
-  var detailsText = document.getElementById('network-details-text');
-  var detailsClose = document.getElementById('network-details-close');
-  var alertBanner = document.getElementById('network-alert-banner');
+  var root = document.getElementById('ws');
+  if (!root) return;
 
-  if (!viewport || !svg || !packetLayer) return;
-
-  var nodeInfo = {
-    internet: { title: '{{ i18n "homeNodeInternet" }}', text: '{{ i18n "homeNodeInternetDesc" }}' },
-    firewall: { title: '{{ i18n "homeNodeFirewall" }}', text: '{{ i18n "homeNodeFirewallDesc" }}' },
-    endpoints: { title: '{{ i18n "homeNodeEndpoints" }}', text: '{{ i18n "homeNodeEndpointsDesc" }}' },
-    server: { title: '{{ i18n "homeNodeServer" }}', text: '{{ i18n "homeNodeServerDesc" }}' },
-    database: { title: '{{ i18n "homeNodeDatabase" }}', text: '{{ i18n "homeNodeDatabaseDesc" }}' },
-    siem: { title: '{{ i18n "homeNodeSIEM" }}', text: '{{ i18n "homeNodeSIEMDesc" }}' }
+  var STRINGS = {
+    welcome: '{{ i18n "wsTerminalWelcome" }}',
+    hint: '{{ i18n "wsTerminalHint" }}',
+    help: '{{ i18n "wsTerminalHelp" }}',
+    unknown: '{{ i18n "wsTerminalUnknown" }}',
+    catUsage: '{{ i18n "wsTerminalCatUsage" }}',
+    fileNotFound: '{{ i18n "wsTerminalFileNotFound" }}',
+    noAlerts: '{{ i18n "wsSiemNoAlerts" }}',
+    eventCount: '{{ i18n "wsSiemEventCount" }}',
+    investigated: '{{ i18n "wsSiemInvestigated" }}',
+    investigate: '{{ i18n "wsSiemInvestigate" }}',
+    detail: '{{ i18n "wsSiemDetails" }}',
+    openLog: '{{ i18n "wsSiemOpenLog" }}',
+    noEntries: '{{ i18n "wsLogNoEntries" }}',
+    complete: '{{ i18n "wsInvestigationComplete" }}'
   };
 
-  var links = Array.from(svg.querySelectorAll('.network__link'));
-  var nodes = Array.from(svg.querySelectorAll('.network__node'));
-  var running = false;
-  var packetInterval = null;
-  var alertTimeout = null;
-
-  function showDetails(key) {
-    var info = nodeInfo[key];
-    if (!info) return;
-    detailsTitle.textContent = info.title;
-    detailsText.textContent = info.text;
-    details.hidden = false;
-    nodes.forEach(function (n) { n.classList.toggle('is-active', n.dataset.node === key); });
-  }
-
-  function hideDetails() {
-    details.hidden = true;
-    nodes.forEach(function (n) { n.classList.remove('is-active'); });
-  }
-
-  nodes.forEach(function (node) {
-    node.addEventListener('click', function () {
-      showDetails(node.dataset.node);
-    });
-    node.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        showDetails(node.dataset.node);
+  /* ============================================================
+     SHARED SIMULATION DATA (Stage 5 source of truth)
+     ============================================================ */
+  var SIM = {
+    files: {
+      'logs/auth.log': [
+        'Dec 20 08:12:04 workstation sshd[1182]: Accepted password for aidil from 10.0.0.24 port 51234 ssh2',
+        'Dec 20 08:14:39 workstation sshd[1190]: Failed password for invalid user admin from 203.0.113.42 port 51001 ssh2',
+        'Dec 20 08:14:41 workstation sshd[1190]: Failed password for invalid user admin from 203.0.113.42 port 51002 ssh2',
+        'Dec 20 08:14:44 workstation sshd[1190]: Failed password for invalid user admin from 203.0.113.42 port 51003 ssh2',
+        'Dec 20 08:15:02 workstation sshd[1196]: Failed password for aidil from 203.0.113.42 port 51004 ssh2',
+        'Dec 20 08:15:19 workstation sshd[1196]: Accepted password for aidil from 203.0.113.42 port 51005 ssh2',
+        'Dec 20 08:15:20 workstation sudo: aidil : TTY=pts/0 ; PWD=/home/aidil ; USER=root ; COMMAND=/usr/bin/systemctl status sshd',
+        'Dec 20 08:31:10 workstation sshd[1240]: Accepted password for aidil from 10.0.0.24 port 51290 ssh2',
+        'Dec 20 09:02:55 workstation sshd[1301]: Failed password for invalid user root from 198.51.100.17 port 41002 ssh2',
+        'Dec 20 09:03:01 workstation sshd[1301]: Failed password for invalid user root from 198.51.100.17 port 41003 ssh2'
+      ],
+      'logs/firewall.log': [
+        'Dec 20 08:14:39 FW DROP src=203.0.113.42 dst=10.0.0.10 proto=TCP dpt=22 rule=BRUTE-FORCE',
+        'Dec 20 08:15:19 FW ALLOW src=203.0.113.42 dst=10.0.0.10 proto=TCP dpt=22 rule=DEFAULT',
+        'Dec 20 09:02:55 FW DROP src=198.51.100.17 dst=10.0.0.10 proto=TCP dpt=22 rule=BRUTE-FORCE'
+      ],
+      'README.md': [
+        '# AIDIL.SEC Workstation',
+        'Simulated cybersecurity environment for portfolio demonstration.',
+        'Available files: logs/auth.log, logs/firewall.log, README.md'
+      ]
+    },
+    alerts: [
+      {
+        id: 'ALT-2041', severity: 'high', title: 'Possible successful brute force',
+        source: 'auth.log', timestamp: 'Dec 20 08:15:19', ip: '203.0.113.42',
+        description: 'Multiple failed SSH logins followed by a successful login from the same external IP.',
+        eventIds: [2, 3, 4, 5, 6], investigated: false
+      },
+      {
+        id: 'ALT-2042', severity: 'medium', title: 'Repeated failed SSH logins',
+        source: 'auth.log', timestamp: 'Dec 20 09:03:01', ip: '198.51.100.17',
+        description: 'Repeated failed authentication attempts against invalid users from a single source.',
+        eventIds: [9, 10], investigated: false
+      },
+      {
+        id: 'ALT-2043', severity: 'low', title: 'New external login location',
+        source: 'auth.log', timestamp: 'Dec 20 08:15:19', ip: '203.0.113.42',
+        description: 'Successful login from an IP address not previously observed for this account.',
+        eventIds: [6], investigated: false
       }
+    ]
+  };
+
+  // Normalize auth log into shared event objects used by Terminal, SIEM, Log Analyzer
+  var events = SIM.files['logs/auth.log'].map(function (line, index) {
+    var failed = /Failed password/.test(line);
+    var accepted = /Accepted password/.test(line);
+    var ipMatch = line.match(/from (\d+\.\d+\.\d+\.\d+)/);
+    var ip = ipMatch ? ipMatch[1] : '-';
+    var suspicious = /203\.0\.113\.42|198\.51\.100\.17/.test(line);
+    return {
+      id: index + 1,
+      raw: line,
+      timestamp: line.slice(0, 15),
+      ip: ip,
+      status: failed ? 'failed' : (accepted ? 'success' : 'info'),
+      suspicious: suspicious,
+      line: line
+    };
+  });
+
+  /* ============================================================
+     Stage 1 — Desktop, windows, taskbar, clock
+     ============================================================ */
+  var windows = {};
+  var zIndex = 10;
+  var activeApp = null;
+  var taskbarApps = document.getElementById('ws-taskbar-apps');
+  var toast = document.getElementById('ws-toast');
+  var toastTimer = null;
+
+  ['terminal', 'siem', 'logs'].forEach(function (app) {
+    windows[app] = {
+      el: document.getElementById('ws-window-' + app),
+      minimized: false,
+      maximized: false,
+      prev: null
+    };
+  });
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
+  }
+
+  function focusWindow(app) {
+    var w = windows[app];
+    if (!w) return;
+    if (w.minimized) {
+      w.minimized = false;
+      w.el.hidden = false;
+    }
+    w.el.style.zIndex = String(++zIndex);
+    activeApp = app;
+    Object.keys(windows).forEach(function (key) {
+      windows[key].el.classList.toggle('is-focused', key === app);
+    });
+    renderTaskbar();
+    var input = w.el.querySelector('input:not([type="search"]):not([type="hidden"])');
+    if (app === 'terminal') {
+      var terminalInput = document.getElementById('terminal-input');
+      if (terminalInput) terminalInput.focus();
+    }
+  }
+
+  function openWindow(app) {
+    focusWindow(app);
+    if (app === 'terminal' && !windows.terminal.opened) {
+      windows.terminal.opened = true;
+      initTerminal();
+    }
+    if (app === 'siem' && !windows.siem.opened) {
+      windows.siem.opened = true;
+      renderSiem();
+    }
+    if (app === 'logs' && !windows.logs.opened) {
+      windows.logs.opened = true;
+      renderLogs();
+    }
+  }
+
+  function closeWindow(app) {
+    var w = windows[app];
+    w.el.hidden = true;
+    w.minimized = false;
+    w.maximized = false;
+    w.el.classList.remove('is-maximized');
+    w.el.style.width = '';
+    w.el.style.height = '';
+    w.el.style.left = '';
+    w.el.style.top = '';
+    renderTaskbar();
+  }
+
+  function minimizeWindow(app) {
+    var w = windows[app];
+    w.minimized = true;
+    w.el.hidden = true;
+    renderTaskbar();
+  }
+
+  function toggleMaximize(app) {
+    var w = windows[app];
+    w.maximized = !w.maximized;
+    w.el.classList.toggle('is-maximized', w.maximized);
+    var btn = w.el.querySelector('[data-action="maximize"]');
+    if (btn) btn.textContent = w.maximized ? '❐' : '□';
+  }
+
+  function renderTaskbar() {
+    if (!taskbarApps) return;
+    taskbarApps.innerHTML = '';
+    var labels = { terminal: '>_', siem: '◈', logs: '☰' };
+    Object.keys(windows).forEach(function (app) {
+      var w = windows[app];
+      if (w.el.hidden) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ws-taskbar__app-btn' + (app === activeApp ? ' is-active' : '');
+      btn.setAttribute('aria-label', app);
+      btn.textContent = labels[app];
+      btn.addEventListener('click', function () {
+        if (app === activeApp && !w.minimized) minimizeWindow(app); else focusWindow(app);
+      });
+      taskbarApps.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openWindow(btn.dataset.open); });
+  });
+  document.getElementById('ws-launch-terminal').addEventListener('click', function () { openWindow('terminal'); });
+
+  Object.keys(windows).forEach(function (app) {
+    var w = windows[app];
+    w.el.querySelectorAll('[data-action]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var action = btn.dataset.action;
+        if (action === 'close') closeWindow(app);
+        if (action === 'minimize') minimizeWindow(app);
+        if (action === 'maximize') toggleMaximize(app);
+      });
+    });
+    w.el.addEventListener('pointerdown', function () { focusWindow(app); });
+
+    // Dragging via title bar
+    var handle = w.el.querySelector('[data-drag-handle]');
+    var dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+
+    handle.addEventListener('pointerdown', function (e) {
+      if (w.maximized || e.target.closest('button')) return;
+      dragging = true;
+      startX = e.clientX; startY = e.clientY;
+      var rect = w.el.getBoundingClientRect();
+      var parentRect = root.getBoundingClientRect();
+      origX = rect.left - parentRect.left;
+      origY = rect.top - parentRect.top;
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      var parentRect = root.getBoundingClientRect();
+      var maxX = parentRect.width - w.el.offsetWidth - 8;
+      var maxY = parentRect.height - 60;
+      w.el.style.left = Math.max(8, Math.min(origX + dx, maxX)) + 'px';
+      w.el.style.top = Math.max(8, Math.min(origY + dy, maxY)) + 'px';
+      w.el.style.transform = 'none';
+    });
+    handle.addEventListener('pointerup', function (e) {
+      dragging = false;
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
     });
   });
 
-  if (detailsClose) {
-    detailsClose.addEventListener('click', hideDetails);
+  // Clock
+  var clock = document.getElementById('ws-clock');
+  function updateClock() {
+    var now = new Date();
+    clock.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ============================================================
+     Stage 2 — Terminal
+     ============================================================ */
+  var terminalOutput = document.getElementById('terminal-output');
+  var terminalForm = document.getElementById('terminal-form');
+  var terminalInput = document.getElementById('terminal-input');
+  var history = [];
+
+  function printTerminal(text, cls) {
+    var div = document.createElement('div');
+    div.className = 'ws-terminal__line' + (cls ? ' ' + cls : '');
+    div.textContent = text;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
   }
 
-  function getLinkLength(path) {
-    return path.getTotalLength ? path.getTotalLength() : 200;
+  function initTerminal() {
+    if (terminalOutput.children.length) return;
+    printTerminal(STRINGS.welcome, 'is-accent');
+    printTerminal(STRINGS.hint);
+    printTerminal('');
   }
 
-  function spawnPacket(path, isAlert) {
-    if (!path) return;
-    var length = getLinkLength(path);
-    var packet = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    packet.setAttribute('r', isAlert ? 4 : 3);
-    packet.setAttribute('class', 'network__packet');
-    if (isAlert) {
-      packet.style.fill = '#EF4444';
-      packet.style.filter = 'drop-shadow(0 0 4px rgba(239,68,68,0.9))';
+  function executeCommand(raw) {
+    var cmd = raw.trim();
+    if (!cmd) return;
+    printTerminal('aidil@sec:~$ ' + cmd, 'is-command');
+    history.push(cmd);
+    var parts = cmd.split(/\s+/);
+    var name = parts[0].toLowerCase();
+    var arg = parts.slice(1).join(' ');
+
+    switch (name) {
+      case 'help':
+        printTerminal(STRINGS.help);
+        break;
+      case 'clear':
+        terminalOutput.innerHTML = '';
+        break;
+      case 'ls':
+        printTerminal('logs/  README.md');
+        break;
+      case 'pwd':
+        printTerminal('/home/aidil');
+        break;
+      case 'whoami':
+        printTerminal('aidil');
+        break;
+      case 'date':
+        printTerminal(new Date().toString());
+        break;
+      case 'uname':
+        printTerminal('Linux aidil-sec 6.8.0 x86_64 GNU/Linux [SIMULATED]');
+        break;
+      case 'cat':
+        if (!arg) { printTerminal(STRINGS.catUsage, 'is-error'); break; }
+        if (SIM.files[arg]) {
+          SIM.files[arg].forEach(function (line) { printTerminal(line); });
+        } else {
+          printTerminal('cat: ' + arg + ': ' + STRINGS.fileNotFound, 'is-error');
+        }
+        break;
+      case 'history':
+        history.forEach(function (h, i) { printTerminal((i + 1) + '  ' + h); });
+        break;
+      default:
+        printTerminal('bash: ' + name + ': ' + STRINGS.unknown, 'is-error');
     }
-    packetLayer.appendChild(packet);
-
-    var start = performance.now();
-    var duration = isAlert ? 1200 : 1800;
-
-    function step(now) {
-      var t = Math.min((now - start) / duration, 1);
-      var point = path.getPointAtLength(t * length);
-      packet.setAttribute('cx', point.x);
-      packet.setAttribute('cy', point.y);
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        packet.remove();
-      }
-    }
-    requestAnimationFrame(step);
   }
 
-  function randomLink() {
-    return links[Math.floor(Math.random() * links.length)];
-  }
-
-  function startSimulation() {
-    if (running) return;
-    running = true;
-    statusEl.textContent = statusEl.dataset.running;
-    statusEl.classList.add('is-running');
-    statusEl.classList.remove('is-alert');
-
-    packetInterval = setInterval(function () {
-      if (document.hidden) return;
-      spawnPacket(randomLink(), false);
-    }, 650);
-  }
-
-  function stopSimulation() {
-    running = false;
-    statusEl.textContent = statusEl.dataset.idle;
-    statusEl.classList.remove('is-running', 'is-alert');
-    clearInterval(packetInterval);
-    clearTimeout(alertTimeout);
-  }
-
-  function triggerAlert() {
-    if (!running) startSimulation();
-    statusEl.classList.add('is-alert');
-    statusEl.classList.remove('is-running');
-
-    links.forEach(function (link) {
-      var to = link.dataset.to;
-      var from = link.dataset.from;
-      if (to === 'siem' || from === 'endpoints' || from === 'server') {
-        setTimeout(function () { spawnPacket(link, true); }, Math.random() * 400);
-      }
-    });
-
-    alertBanner.hidden = false;
-    clearTimeout(alertTimeout);
-    alertTimeout = setTimeout(function () {
-      alertBanner.hidden = true;
-      statusEl.classList.remove('is-alert');
-      statusEl.classList.add('is-running');
-    }, 5000);
-  }
-
-  runBtn.addEventListener('click', function () {
-    if (running) stopSimulation(); else startSimulation();
+  terminalForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = terminalInput.value;
+    terminalInput.value = '';
+    executeCommand(value);
   });
 
-  alertBtn.addEventListener('click', triggerAlert);
+  /* ============================================================
+     Stage 3 — SIEM Console
+     ============================================================ */
+  var siemList = document.getElementById('siem-list');
+  var siemStats = document.getElementById('siem-stats');
+  var siemDetail = document.getElementById('siem-detail');
+  var siemDetailContent = document.getElementById('siem-detail-content');
+  var siemSearch = document.getElementById('siem-search');
+  var siemSeverity = 'all';
 
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting && !running) {
-        startSimulation();
-      }
+  function renderSiem() {
+    var query = siemSearch.value.toLowerCase();
+    var filtered = SIM.alerts.filter(function (a) {
+      var matchSeverity = siemSeverity === 'all' || a.severity === siemSeverity;
+      var matchQuery = !query || (a.title + a.description + a.ip + a.id).toLowerCase().indexOf(query) !== -1;
+      return matchSeverity && matchQuery;
     });
-  }, { threshold: 0.25 });
 
-  observer.observe(viewport);
+    var open = SIM.alerts.filter(function (a) { return !a.investigated; }).length;
+    siemStats.textContent = SIM.alerts.length + ' ' + STRINGS.eventCount + ' · ' + open + ' ' + STRINGS.investigate;
+
+    siemList.innerHTML = '';
+    if (!filtered.length) {
+      siemList.innerHTML = '<p class="ws-empty">' + STRINGS.noAlerts + '</p>';
+      return;
+    }
+
+    filtered.forEach(function (a) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ws-alert ws-alert--' + a.severity + (a.investigated ? ' is-investigated' : '');
+      item.setAttribute('role', 'listitem');
+      item.innerHTML =
+        '<span class="ws-alert__sev">' + a.severity.toUpperCase() + '</span>' +
+        '<span class="ws-alert__main"><strong>' + a.id + ' · ' + a.title + '</strong>' +
+        '<small>' + a.timestamp + ' · ' + a.ip + ' · ' + (a.investigated ? STRINGS.investigated : a.source) + '</small></span>';
+      item.addEventListener('click', function () { showSiemDetail(a); });
+      siemList.appendChild(item);
+    });
+  }
+
+  function showSiemDetail(alert) {
+    siemDetail.hidden = false;
+    var related = events.filter(function (e) { return alert.eventIds.indexOf(e.id) !== -1; });
+    siemDetailContent.innerHTML =
+      '<h4>' + STRINGS.detail + '</h4>' +
+      '<p><strong>' + alert.id + '</strong> — ' + alert.title + '</p>' +
+      '<p><span class="ws-badge ws-alert--' + alert.severity + '">' + alert.severity.toUpperCase() + '</span></p>' +
+      '<p>' + alert.description + '</p>' +
+      '<dl><dt>Source IP</dt><dd>' + alert.ip + '</dd><dt>Time</dt><dd>' + alert.timestamp + '</dd>' +
+      '<dt>Source</dt><dd>' + alert.source + '</dd></dl>' +
+      '<div class="ws-siem__evidence"><strong>Evidence (' + related.length + ' events)</strong>' +
+      related.map(function (e) { return '<code>' + e.raw + '</code>'; }).join('') + '</div>' +
+      '<div class="ws-siem__actions">' +
+      '<button class="ws-small-btn" type="button" id="siem-open-log">' + STRINGS.openLog + '</button>' +
+      '<button class="ws-small-btn ws-small-btn--primary" type="button" id="siem-investigate"' + (alert.investigated ? ' disabled' : '') + '>' +
+      (alert.investigated ? STRINGS.investigated : STRINGS.investigate) + '</button></div>';
+
+    document.getElementById('siem-open-log').addEventListener('click', function () {
+      openWindow('logs');
+      document.getElementById('logs-search').value = alert.ip;
+      renderLogs();
+    });
+    var investigateBtn = document.getElementById('siem-investigate');
+    if (!alert.investigated) {
+      investigateBtn.addEventListener('click', function () {
+        alert.investigated = true;
+        showToast(STRINGS.complete);
+        renderSiem();
+        showSiemDetail(alert);
+      });
+    }
+  }
+
+  siemSearch.addEventListener('input', renderSiem);
+  document.getElementById('siem-filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-severity]');
+    if (!btn) return;
+    siemSeverity = btn.dataset.severity;
+    this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    renderSiem();
+  });
+  document.getElementById('siem-detail-close').addEventListener('click', function () { siemDetail.hidden = true; });
+
+  /* ============================================================
+     Stage 4 — Log Analyzer
+     ============================================================ */
+  var logsList = document.getElementById('logs-list');
+  var logsSearch = document.getElementById('logs-search');
+  var logsFilter = 'all';
+
+  function renderLogs() {
+    var query = logsSearch.value.toLowerCase();
+    var filtered = events.filter(function (e) {
+      var matchFilter = logsFilter === 'all' ||
+        (logsFilter === 'suspicious' ? e.suspicious : e.status === logsFilter);
+      var matchQuery = !query || e.raw.toLowerCase().indexOf(query) !== -1;
+      return matchFilter && matchQuery;
+    });
+
+    logsList.innerHTML = '';
+    if (!filtered.length) {
+      logsList.innerHTML = '<p class="ws-empty">' + STRINGS.noEntries + '</p>';
+      return;
+    }
+
+    filtered.forEach(function (e) {
+      var row = document.createElement('div');
+      row.className = 'ws-log-row' +
+        (e.status === 'failed' ? ' is-failed' : '') +
+        (e.status === 'success' ? ' is-success' : '') +
+        (e.suspicious ? ' is-suspicious' : '');
+      row.innerHTML =
+        '<time>' + e.timestamp + '</time>' +
+        '<span class="ws-log-row__ip">' + e.ip + '</span>' +
+        '<span class="ws-log-row__status">' + e.status.toUpperCase() + '</span>' +
+        '<code>' + e.raw + '</code>';
+      logsList.appendChild(row);
+    });
+  }
+
+  logsSearch.addEventListener('input', renderLogs);
+  document.getElementById('logs-filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    logsFilter = btn.dataset.filter;
+    this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    renderLogs();
+  });
+
+  renderTaskbar();
+
+  // Fallback: delegasi klik global agar ikon tetap berfungsi
+  // meski binding langsung gagal di browser tertentu.
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-open]');
+    if (opener) openWindow(opener.dataset.open);
+  });
 })();
 </script>
 {{ end }}
