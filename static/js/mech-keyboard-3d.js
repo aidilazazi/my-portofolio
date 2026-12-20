@@ -528,28 +528,111 @@
     sparkGeo.attributes.position.needsUpdate = true;
   }
 
-  // Pooled jagged lightning arcs (electric blue / cyan)
+  // Pooled jagged lightning arcs (bright white-cyan / electric blue)
   const arcPool = [];
-  const ARC_SEGS = 6;
-  for (let i = 0; i < 6; i++) {
+  const ARC_SEGS = 10;
+  for (let i = 0; i < 10; i++) {
     const pts = new Float32Array((ARC_SEGS + 1) * 3);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
     const mat = new THREE.LineBasicMaterial({
-      color: i % 2 === 0 ? 0x7dd3fc : PALETTE.accentBlue,
+      color: i % 3 === 0 ? 0xe0f2fe : i % 3 === 1 ? 0x38bdf8 : PALETTE.accentBlue,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
     });
     const line = new THREE.Line(geo, mat);
     line.visible = false;
-    line.userData = { active: false, life: 0, maxLife: 0.16 };
+    line.userData = { active: false, life: 0, maxLife: 0.24 };
     kb.add(line);
     arcPool.push(line);
   }
   let arcCursor = 0;
 
-  function emitArc(x, z, radius, maxLife) {
+  // Full-viewport 2D canvas overlay for thick, glowing, branching lightning bolts (front: above keys, back: underneath keyboard)
+  const fxCanvas = document.createElement('canvas');
+  fxCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40;';
+  fxCanvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(fxCanvas);
+  const fxCtx = fxCanvas.getContext('2d');
+
+  // Back-layer canvas anchored inside .mech-keyboard behind .mech-keyboard__3d so landing bolts sit underneath the casing
+  const fxBackCanvas = document.createElement('canvas');
+  fxBackCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;';
+  fxBackCanvas.setAttribute('aria-hidden', 'true');
+  root.insertBefore(fxBackCanvas, host);
+  host.style.zIndex = '2';
+  const fxBackCtx = fxBackCanvas.getContext('2d');
+
+  let fxW = 0;
+  let fxH = 0;
+  function resizeFx() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth;
+    fxH = window.innerHeight;
+    fxCanvas.width = Math.round(fxW * dpr);
+    fxCanvas.height = Math.round(fxH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fxBackCanvas.width = Math.round(fxW * dpr);
+    fxBackCanvas.height = Math.round(fxH * dpr);
+    fxBackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+
+  const screenBolts = [];
+  let screenFlash = 0;
+  const _proj = new THREE.Vector3();
+
+  function projectToScreen(x, y, z) {
+    kb.updateMatrixWorld(true);
+    _proj.set(x, y, z).applyMatrix4(kb.matrixWorld).project(camera);
+    const rect = renderer.domElement.getBoundingClientRect();
+    return {
+      x: rect.left + (_proj.x * 0.5 + 0.5) * rect.width,
+      y: rect.top + (-_proj.y * 0.5 + 0.5) * rect.height,
+    };
+  }
+
+  function buildBoltPath(x1, y1, x2, y2, segs, jitter) {
+    const pts = [{ x: x1, y: y1 }];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      const offset = (Math.random() - 0.5) * 2 * jitter * Math.sin(t * Math.PI);
+      pts.push({ x: x1 + dx * t + nx * offset, y: y1 + dy * t + ny * offset });
+    }
+    pts.push({ x: x2, y: y2 });
+    return pts;
+  }
+
+  function spawnScreenBolt(anchorX, anchorY, anchorZ, lenPx, thickness, maxLife, branchDepth = 1, behind = false) {
+    if (prefersReduced) return;
+    const angle = Math.random() * Math.PI * 2;
+    const ex = Math.cos(angle) * lenPx;
+    const ey = Math.sin(angle) * lenPx;
+    const pts = buildBoltPath(0, 0, ex, ey, 12, lenPx * 0.16);
+    const branches = [];
+    if (branchDepth > 0) {
+      const bCount = branchDepth + 1;
+      for (let b = 0; b < bCount; b++) {
+        const idx = 2 + Math.floor(Math.random() * (pts.length - 4));
+        const p = pts[idx];
+        const bAngle = angle + (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.65);
+        const bLen = lenPx * (0.3 + Math.random() * 0.35);
+        branches.push(buildBoltPath(p.x, p.y, p.x + Math.cos(bAngle) * bLen, p.y + Math.sin(bAngle) * bLen, 7, bLen * 0.18));
+      }
+    }
+    screenBolts.push({ anchorX, anchorY, anchorZ, pts, branches, thickness, life: 0, maxLife, behind });
+    if (screenBolts.length > 26) screenBolts.shift();
+  }
+
+  function emitArc(x, z, radius, maxLife, yBase = 0.28, heightScale = 1) {
+    // Keep subtle 3D core line on the board
     const line = arcPool[arcCursor % arcPool.length];
     arcCursor++;
     const arr = line.geometry.attributes.position.array;
@@ -558,15 +641,24 @@
     const endZ = z + Math.sin(angle) * radius;
     for (let s = 0; s <= ARC_SEGS; s++) {
       const t = s / ARC_SEGS;
-      const jitter = s === 0 || s === ARC_SEGS ? 0 : 0.28;
+      const jitter = s === 0 || s === ARC_SEGS ? 0 : 0.42;
       arr[s * 3] = x + (endX - x) * t + (Math.random() - 0.5) * jitter;
-      arr[s * 3 + 1] = 0.28 + Math.sin(t * Math.PI) * (0.4 + Math.random() * 0.45);
+      arr[s * 3 + 1] = yBase + Math.sin(t * Math.PI) * (0.2 + Math.random() * 0.45) * heightScale;
       arr[s * 3 + 2] = z + (endZ - z) * t + (Math.random() - 0.5) * jitter;
     }
     line.geometry.attributes.position.needsUpdate = true;
     line.visible = true;
     line.material.opacity = 1;
     line.userData = { active: true, life: 0, maxLife };
+
+    // Anchor thick glowing bolt to live 3D coordinates so it follows jumps & rotations.
+    // Ground-level bolts (yBase < 0) render on fxBackCanvas underneath the keyboard.
+    const behind = yBase < 0;
+    const scalePx = Math.min(Math.max(fxW, fxH) * 0.95, 115 + radius * 145);
+    const thickness = Math.min(9, 2.2 + radius * 0.95);
+    const branches = radius >= 4.5 ? 3 : radius >= 2.5 ? 2 : 1;
+    spawnScreenBolt(x, yBase, z, scalePx, thickness, Math.max(0.18, maxLife), branches, behind);
+    if (radius >= 4.5) screenFlash = Math.min(0.28, screenFlash + 0.14);
   }
 
   function spawnRipple(x, z, level) {
@@ -607,12 +699,13 @@
       emitSparks(0, 0, 48, 7.6, 0.72);
     }
 
-    // Jagged cyan lightning arcs (Level 2+)
-    if (level >= 2) emitArc(x, z, 1.3 + level * 0.55, 0.14);
-    if (level >= 3) emitArc(x, z, 2.6 + level * 0.6, 0.18);
+    // Jagged cyan lightning arcs (every press emits lightning, scaling up by level)
+    emitArc(x, z, 1.1 + level * 0.55, 0.16);
+    if (level >= 2) emitArc(x, z, 1.8 + level * 0.5, 0.18);
+    if (level >= 3) emitArc(x, z, 2.8 + level * 0.6, 0.22);
     if (level === 4) {
-      emitArc(0, 0, 5.6, 0.24);
-      emitArc(0, 0, 6.2, 0.26);
+      emitArc(0, 0, 5.6, 0.28);
+      emitArc(0, 0, 6.2, 0.30);
     }
   }
 
@@ -772,7 +865,11 @@
     // Chassis recoil / jump by impact level
     if (!prefersReduced) {
       const normX = mesh.position.x / (innerW / 2);
-      if (level === 2) {
+      if (level === 1) {
+        chassisYVel += 0.45;
+        recoilPitch += 0.01;
+        recoilRoll -= normX * 0.009;
+      } else if (level === 2) {
         chassisYVel += 0.9;
         recoilPitch += 0.018;
         recoilRoll -= normX * 0.014;
@@ -807,10 +904,29 @@
     }
   });
 
+  let heldMesh = null;
+  let heldDuration = 0;
+  let chargeTimer = 0;
+
+  function releaseHeld(mesh) {
+    if (!mesh || mesh === heldMesh) {
+      if (heldMesh) heldMesh.userData.pressed = false;
+      heldMesh = null;
+      heldDuration = 0;
+      chargeTimer = 0;
+    } else {
+      mesh.userData.pressed = false;
+    }
+  }
+
   renderer.domElement.addEventListener('pointerleave', () => {
     targetRotY = 0;
     targetRotX = 0.08;
+    releaseHeld(null);
   });
+
+  renderer.domElement.addEventListener('pointerup', () => releaseHeld(null));
+  window.addEventListener('pointerup', () => releaseHeld(null));
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -821,8 +937,10 @@
     if (hits.length > 0) {
       const mesh = hits[0].object;
       const dk = mesh.userData.dataKey;
+      heldMesh = mesh;
+      heldDuration = 0;
+      chargeTimer = 0;
       triggerKeyPress(mesh, dk, false);
-      setTimeout(() => { mesh.userData.pressed = false; }, 120);
       if (dk) {
         const btn = root.querySelector(`.mk-key[data-key="${CSS.escape(dk)}"]`);
         if (btn) btn.click();
@@ -832,12 +950,19 @@
 
   window.addEventListener('keydown', (e) => {
     const m = keyMap.get(e.key.toLowerCase());
-    if (m) triggerKeyPress(m, e.key, e.repeat);
+    if (m) {
+      if (!e.repeat) {
+        heldMesh = m;
+        heldDuration = 0;
+        chargeTimer = 0;
+      }
+      triggerKeyPress(m, e.key, e.repeat);
+    }
   });
 
   window.addEventListener('keyup', (e) => {
     const m = keyMap.get(e.key.toLowerCase());
-    if (m) m.userData.pressed = false;
+    if (m) releaseHeld(m);
   });
 
   // Resize observer
@@ -862,6 +987,29 @@
 
     // Smooth activity lighting decay
     activity = Math.max(0, activity - dt * 0.42);
+
+    // Hold-to-charge lightning: the longer a key is held, the bigger & faster the bolts
+    if (heldMesh && !prefersReduced) {
+      heldDuration += dt;
+      chargeTimer += dt;
+      const charge = Math.min(1, heldDuration / 2.2);
+      activity = Math.max(activity, 0.22 + charge * 0.78);
+      const interval = Math.max(0.055, 0.18 - charge * 0.125);
+      if (chargeTimer >= interval) {
+        chargeTimer = 0;
+        const radius = 1.2 + charge * 4.6;
+        const boltLife = 0.16 + charge * 0.18;
+        emitArc(heldMesh.position.x, heldMesh.position.z, radius, boltLife, 0.28, 0.7 + charge * 0.9);
+        if (charge > 0.35) {
+          emitArc(heldMesh.position.x, heldMesh.position.z, radius * 1.15, boltLife, -0.68, 0.35);
+        }
+        emitSparks(heldMesh.position.x, heldMesh.position.z, Math.round(3 + charge * 10), 2.2 + charge * 3.8, 0.28 + charge * 0.2);
+        recoilPitch += (Math.random() - 0.5) * (0.008 + charge * 0.022);
+        recoilRoll += (Math.random() - 0.5) * (0.008 + charge * 0.022);
+        chassisYVel += 0.2 + charge * 0.55;
+      }
+    }
+
     fillCyan.intensity = 1.0 + activity * 1.45;
     stripMesh.material.opacity = 0.55 + activity * 0.4;
 
@@ -876,9 +1024,36 @@
         if (chassisY <= 0) {
           chassisY = 0;
           if (lastFrameY > 0.25) {
-            squash = 0.94; // Brief landing squash
+            // Landing impact effect: squash + shockwave + sideways sparks + arcs + thud
+            squash = 0.91;
+            recoilPitch -= 0.035;
+            if (!prefersReduced) {
+              // Ground-level shockwave ring underneath the keyboard
+              const lr = ripplePool[rippleIdx % ripplePool.length];
+              rippleIdx++;
+              lr.position.set(0, -0.78, 0);
+              lr.scale.set(1.0, 1.0, 1.0);
+              lr.visible = true;
+              lr.userData.active = true;
+              lr.userData.life = 0;
+              lr.userData.maxLife = 0.52;
+              lr.userData.maxScale = 12.0;
+              lr.material.opacity = 0.9;
+
+              emitSparks(-innerW * 0.35, innerD * 0.42, 12, 4.6, 0.44);
+              emitSparks(innerW * 0.35, innerD * 0.42, 12, 4.6, 0.44);
+              // Ground-level lightning bursting out from underneath the keyboard (drawn on fxBackCanvas)
+              emitArc(-innerW * 0.35, innerD * 0.35, 4.8, 0.34, -0.68, 0.35);
+              emitArc(-innerW * 0.15, innerD * 0.42, 5.4, 0.36, -0.68, 0.3);
+              emitArc(0, innerD * 0.45, 6.2, 0.38, -0.68, 0.28);
+              emitArc(innerW * 0.15, innerD * 0.42, 5.4, 0.36, -0.68, 0.3);
+              emitArc(innerW * 0.35, innerD * 0.35, 4.8, 0.34, -0.68, 0.35);
+              emitArc(0, -innerD * 0.3, 5.8, 0.32, -0.68, 0.25);
+              activity = Math.min(1, activity + 0.35);
+            }
+            playSwitchSound(' ');
           }
-          chassisYVel = -chassisYVel * 0.18;
+          chassisYVel = -chassisYVel * 0.22;
           if (Math.abs(chassisYVel) < 0.2) chassisYVel = 0;
         }
       } else {
@@ -968,6 +1143,57 @@
       } else {
         line.material.opacity = (1 - t);
       }
+    }
+
+    // Full-screen glowing branching lightning overlay (back layer underneath keyboard, front layer above keys)
+    fxCtx.clearRect(0, 0, fxW, fxH);
+    fxBackCtx.clearRect(0, 0, fxW, fxH);
+    if (screenFlash > 0.005) {
+      fxCtx.fillStyle = `rgba(56, 189, 248, ${screenFlash.toFixed(3)})`;
+      fxCtx.fillRect(0, 0, fxW, fxH);
+      screenFlash = Math.max(0, screenFlash - dt * 1.6);
+    }
+    if (screenBolts.length > 0) {
+      fxCtx.save();
+      fxCtx.globalCompositeOperation = 'lighter';
+      fxCtx.lineCap = 'round';
+      fxCtx.lineJoin = 'round';
+      fxBackCtx.save();
+      fxBackCtx.globalCompositeOperation = 'lighter';
+      fxBackCtx.lineCap = 'round';
+      fxBackCtx.lineJoin = 'round';
+      for (let i = screenBolts.length - 1; i >= 0; i--) {
+        const b = screenBolts[i];
+        b.life += dt;
+        const t = b.life / b.maxLife;
+        if (t >= 1) {
+          screenBolts.splice(i, 1);
+          continue;
+        }
+        const ctx = b.behind ? fxBackCtx : fxCtx;
+        const alpha = (1 - t) * (1 - t);
+        const origin = projectToScreen(b.anchorX, b.anchorY, b.anchorZ);
+        const drawPath = (pts, width, color) => {
+          ctx.beginPath();
+          ctx.moveTo(origin.x + pts[0].x, origin.y + pts[0].y);
+          for (let k = 1; k < pts.length; k++) ctx.lineTo(origin.x + pts[k].x, origin.y + pts[k].y);
+          ctx.lineWidth = width;
+          ctx.strokeStyle = color;
+          ctx.stroke();
+        };
+        // Outer cyan glow
+        drawPath(b.pts, b.thickness * 3.8, `rgba(56, 189, 248, ${(alpha * 0.28).toFixed(3)})`);
+        // Mid electric blue
+        drawPath(b.pts, b.thickness * 1.8, `rgba(59, 130, 246, ${(alpha * 0.72).toFixed(3)})`);
+        // Crisp white-cyan core
+        drawPath(b.pts, Math.max(1.2, b.thickness * 0.55), `rgba(224, 242, 254, ${alpha.toFixed(3)})`);
+        for (const br of b.branches) {
+          drawPath(br, b.thickness * 2.2, `rgba(56, 189, 248, ${(alpha * 0.22).toFixed(3)})`);
+          drawPath(br, Math.max(0.8, b.thickness * 0.4), `rgba(224, 242, 254, ${(alpha * 0.85).toFixed(3)})`);
+        }
+      }
+      fxCtx.restore();
+      fxBackCtx.restore();
     }
 
     renderer.render(scene, camera);

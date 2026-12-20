@@ -596,9 +596,11 @@
     if (!keyEl) return;
 
     e.preventDefault();
-    if (pressed.has(code)) return;
-    pressed.add(code);
-    pressVisual(keyEl);
+    var isRepeat = !!e.repeat || pressed.has(code);
+    if (!isRepeat) {
+      pressed.add(code);
+      pressVisual(keyEl);
+    }
 
     if (key === 'Backspace') {
       backspace();
@@ -610,7 +612,9 @@
       typeChar(key);
     }
 
-    measureImpact(code, key || char);
+    if (!isRepeat) {
+      measureImpact(code, key || char);
+    }
   }
 
   function handlePhysicalUp(e) {
