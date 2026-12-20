@@ -22,8 +22,12 @@ $color-text-light-muted: #475569;   // Muted slate
 $color-border-light: #D7E1EF;    // Light border
 
 // Typography
-$font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+// display: headlines / logo / section titles (Chakra Petch)
+// base: body, nav, buttons (IBM Plex Sans)
+// mono: keyboard, labels, metadata, code (IBM Plex Mono)
+$font-family-display: 'Chakra Petch', 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-base: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-mono: 'IBM Plex Mono', 'Fira Code', Consolas, monospace;
 $font-weight-normal: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;

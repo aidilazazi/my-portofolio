@@ -30,10 +30,10 @@
 }
 
 .navbar__logo-mark {
-  font-family: $font-family-mono;
+  font-family: $font-family-display;
   font-weight: $font-weight-bold;
   font-size: 1.125rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   color: var(--color-text);
   transition: color $transition-base;
 
@@ -69,6 +69,7 @@
 .navbar__link {
   display: block;
   padding: 6px 10px;
+  font-family: $font-family-base;
   font-weight: $font-weight-medium;
   font-size: 0.875rem;
   color: var(--color-text-muted);

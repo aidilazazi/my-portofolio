@@ -104,8 +104,9 @@ my-portfolio/
 - **Text Muted**: `#64748B`
 
 ### Typography
-- **UI Font**: Inter (400, 500, 600, 700)
-- **Mono Font**: JetBrains Mono (400, 500)
+- **Display Font**: Chakra Petch (500, 600, 700) — logo, headlines, section and project titles
+- **UI Font**: IBM Plex Sans (400, 500, 600) — body, navigation, buttons
+- **Mono Font**: IBM Plex Mono (400, 500) — keyboard legends, technical labels, metadata, code
 - **Scale**: Clamp-based fluid typography
 
 ### Spacing System
@@ -246,6 +247,7 @@ MIT License — Feel free to use as a template for your own portfolio.
 ## 🙏 Credits
 
 - [Hugo](https://gohugo.io/) — Static site generator
-- [Inter Font](https://rsms.me/inter/) — UI typography
-- [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — Code typography
+- [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) — display typography
+- [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) — UI typography
+- [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) — technical typography
 - Design inspiration: [pxilg.com](https://pxilg.com/), [ja1sharma.com](https://ja1sharma.com/), [cybershane.dev](https://cybershane.dev/)

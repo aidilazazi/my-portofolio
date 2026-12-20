@@ -56,8 +56,9 @@
 }
 
 .project-card__title {
+  font-family: $font-family-display;
   font-size: 1.25rem;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   margin-bottom: $spacing-xs;
   color: var(--color-text);
 }
@@ -78,6 +79,7 @@
 }
 
 .project-card__tag {
+  font-family: $font-family-mono;
   font-size: 0.75rem;
   font-weight: $font-weight-medium;
   padding: 0.25rem 0.625rem;
@@ -143,6 +145,8 @@
   display: flex;
   align-items: center;
   gap: $spacing-sm;
+  font-family: $font-family-mono;
+  font-weight: $font-weight-normal;
   font-size: 0.8125rem;
   color: var(--color-text-muted);
   margin-bottom: $spacing-xs;
@@ -153,8 +157,9 @@
 }
 
 .blog-card__title {
+  font-family: $font-family-display;
   font-size: 1.125rem;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   margin-bottom: $spacing-xs;
   color: var(--color-text);
   transition: color $transition-base;
@@ -219,8 +224,9 @@
 }
 
 .feature-card__title {
+  font-family: $font-family-display;
   font-size: 1.125rem;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   margin-bottom: $spacing-xs;
 }
 
