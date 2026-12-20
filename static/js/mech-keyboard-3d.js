@@ -184,13 +184,54 @@
   plateMesh.position.y = -0.12;
   kb.add(plateMesh);
 
+  // Front bezel engraved badge plate matching reference image:
+  // ">_ AIDIL.SEC   /// CYBERSECURITY • NETWORK • LINUX"
+  const badgeCanvas = document.createElement('canvas');
+  badgeCanvas.width = 1024;
+  badgeCanvas.height = 96;
+  const bctx = badgeCanvas.getContext('2d');
+  bctx.fillStyle = '#0D1524';
+  bctx.fillRect(0, 0, 1024, 96);
+
+  // Subtle top highlight line
+  bctx.fillStyle = 'rgba(59, 130, 246, 0.55)';
+  bctx.fillRect(0, 0, 1024, 3);
+
+  bctx.textBaseline = 'middle';
+  // Left: >_ AIDIL.SEC
+  bctx.textAlign = 'left';
+  bctx.font = '700 32px "IBM Plex Mono", monospace';
+  bctx.fillStyle = '#38BDF8';
+  bctx.fillText('>_', 36, 50);
+  bctx.fillStyle = '#F8FAFC';
+  bctx.fillText('AIDIL.SEC', 90, 50);
+
+  // Right: /// CYBERSECURITY • NETWORK • LINUX
+  bctx.textAlign = 'right';
+  bctx.font = '600 24px "IBM Plex Mono", monospace';
+  bctx.fillStyle = '#94A3B8';
+  bctx.fillText('CYBERSECURITY • NETWORK • LINUX', 988, 50);
+  bctx.fillStyle = '#3B82F6';
+  bctx.fillText('///', 515, 50);
+
+  const badgeTex = new THREE.CanvasTexture(badgeCanvas);
+  badgeTex.colorSpace = THREE.SRGBColorSpace;
+  badgeTex.anisotropy = 4;
+
+  const badgeMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(caseW * 0.92, 0.44),
+    new THREE.MeshBasicMaterial({ map: badgeTex })
+  );
+  badgeMesh.position.set(0, -0.34, caseD / 2 + 0.085);
+  kb.add(badgeMesh);
+
   // Subtle front accent strip (electric blue rim on front chamfer)
-  const stripGeo = new THREE.BoxGeometry(caseW * 0.82, 0.028, 0.02);
+  const stripGeo = new THREE.BoxGeometry(caseW * 0.92, 0.022, 0.02);
   const stripMesh = new THREE.Mesh(
     stripGeo,
-    new THREE.MeshBasicMaterial({ color: PALETTE.accentBlue, transparent: true, opacity: 0.65 })
+    new THREE.MeshBasicMaterial({ color: PALETTE.accentBlue, transparent: true, opacity: 0.75 })
   );
-  stripMesh.position.set(0, -0.02, caseD / 2 + 0.065);
+  stripMesh.position.set(0, -0.11, caseD / 2 + 0.085);
   kb.add(stripMesh);
 
   // Soft grounded shadow plane (fake AO, zero GPU shadow map cost)
