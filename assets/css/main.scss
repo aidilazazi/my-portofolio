@@ -412,8 +412,9 @@
 .hero__visual {
   min-width: 0;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
 }
 
 // Interactive Mechanical Keyboard — Cybersecurity Blue 75% ANSI
@@ -484,10 +485,10 @@
 
 .mech-keyboard__case {
   position: relative;
-  // Width is the tuned case size. The key grid stays content-sized, so extra width is empty case on the right.
+  // Width wraps the 75% ANSI key rows cleanly with no excess empty space.
   box-sizing: border-box;
-  width: var(--mk-case-width);
-  max-width: none;
+  width: fit-content;
+  max-width: 100%;
   padding: calc(var(--mk-u) * 0.7);
   background:
     linear-gradient(180deg, #1a2332 0%, #0d1219 50%, #080b10 100%);
@@ -641,39 +642,47 @@
   display: block;
 }
 
-// Main cluster (alphanumeric + nav + arrows) — 75% ANSI layout.
-// 72 quarter-unit tracks so 1.25u / 1.5u / 1.75u / 2.25u land on whole columns.
+// Main cluster — 75% ANSI layout (16u wide per row, separated into rows & clusters).
 .mech-keyboard__main {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-gap);
   width: max-content;
-  grid-template-columns: repeat(72, calc((var(--mk-u) - var(--mk-gap) * 0.75) / 4));
-  grid-auto-rows: var(--mk-h);
-  column-gap: calc(var(--mk-gap) / 4);
-  row-gap: var(--mk-gap);
 }
 
-// Rows are implicit by grid auto placement; use classes for minor adjustments
 .mk-row {
-  display: contents;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--mk-gap);
+  width: max-content;
 }
 
-// Unit width helpers. Each 1u is 4 quarter tracks, so a row of 18u fills the grid exactly.
-.u-1      { grid-column: auto / span 4; }
-.u-1-25   { grid-column: auto / span 5; }
-.u-1-5    { grid-column: auto / span 6; }
-.u-1-75   { grid-column: auto / span 7; }
-.u-2      { grid-column: auto / span 8; }
-.u-2-25   { grid-column: auto / span 9; }
-.u-2-75   { grid-column: auto / span 11; }
-.u-4      { grid-column: auto / span 16; }
-.u-5      { grid-column: auto / span 20; }
-.u-6-25   { grid-column: auto / span 25; }
-
-// Empty grid spacer to keep alignment where needed
-.mk-key-spacer {
-  display: block;
-  grid-column: auto / span 8;
+.mk-row--fn {
+  margin-bottom: calc(var(--mk-gap) * 0.5);
 }
+
+.mk-cluster {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--mk-gap);
+}
+
+// Unit width helpers using exact mechanical keyboard pitch: N * u + (N - 1) * gap.
+// Each row sums to exactly 16u (15u main + 1u nav column, or 13u + 3u arrows on bottom row).
+.mk-key {
+  flex: 0 0 auto;
+  height: var(--mk-h);
+}
+.u-1    { width: var(--mk-u); }
+.u-1-25 { width: calc(var(--mk-u) * 1.25 + var(--mk-gap) * 0.25); }
+.u-1-5  { width: calc(var(--mk-u) * 1.5  + var(--mk-gap) * 0.5); }
+.u-1-75 { width: calc(var(--mk-u) * 1.75 + var(--mk-gap) * 0.75); }
+.u-2    { width: calc(var(--mk-u) * 2    + var(--mk-gap)); }
+.u-2-25 { width: calc(var(--mk-u) * 2.25 + var(--mk-gap) * 1.25); }
+.u-2-75 { width: calc(var(--mk-u) * 2.75 + var(--mk-gap) * 1.75); }
+.u-6-25 { width: calc(var(--mk-u) * 6.25 + var(--mk-gap) * 5.25); }
 
 .mk-key {
   --mk-top-color: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
@@ -681,8 +690,6 @@
   --mk-active-color: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
 
   position: relative;
-  width: 100%;
-  height: 100%;
   padding: 0;
   font-family: $font-family-mono;
   font-size: clamp(0.55rem, 0.9vw, 0.7rem);
@@ -901,18 +908,19 @@
   }
 
   .mech-keyboard__case {
-    width: auto;
-    min-width: 620px;
+    width: fit-content;
+    max-width: none;
   }
 }
 
 @media (max-width: #{$bp-mobile}) {
   .mech-keyboard {
-    --mk-u: 14px;
+    --mk-u: 18px;
   }
 
   .mech-keyboard__case {
-    min-width: 460px;
+    width: fit-content;
+    max-width: none;
   }
 
   .hero__visual {
@@ -966,7 +974,11 @@
 
 // Typing display
 .mk-display {
-  margin-top: $spacing-md;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
   background: rgba(17, 28, 46, 0.8);
   border: 1px solid #26364D;
   border-radius: $radius-md;
@@ -1869,3 +1881,5 @@ button:focus-visible {
     border: 1px solid #ccc;
   }
 }
+// Part 2: Three.js 3D mechanical keyboard container & CSS fallback toggle
+.mech-keyboard__3d{width:100%;display:flex;justify-content:center;align-items:center;line-height:0}.mech-keyboard__3d canvas{max-width:100%;height:auto!important;display:block}.mech-keyboard.is-3d-ready .mech-keyboard__stage,.mech-keyboard.is-3d-ready .mech-keyboard__shadow{display:none}
