@@ -38,10 +38,19 @@
 
   const scene = new THREE.Scene();
 
-  // Camera: front-top 3D perspective showing casing thickness & sculpted keycap walls
+  // Camera: front-top 3D perspective with padded canvas so jumps, sparks & shockwaves never clip
+  const PAD_X = 1.7;
+  const PAD_Y = 2.0;
+  const BASE_FOV = 28;
+  const MATCHED_FOV = (2 * Math.atan(Math.tan((BASE_FOV * Math.PI) / 360) * PAD_Y) * 180) / Math.PI;
+
   const width = Math.max(320, root.clientWidth || 680);
   const height = Math.round(width * 0.48);
-  const camera = new THREE.PerspectiveCamera(28, width / height, 0.1, 100);
+  host.style.height = `${height}px`;
+
+  const canvasW = Math.round(width * PAD_X);
+  const canvasH = Math.round(height * PAD_Y);
+  const camera = new THREE.PerspectiveCamera(MATCHED_FOV, canvasW / canvasH, 0.1, 100);
   camera.position.set(0, 8.6, 15.2);
   camera.lookAt(0, -0.1, 0);
 
@@ -51,7 +60,7 @@
     powerPreference: 'high-performance',
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(width, height);
+  renderer.setSize(canvasW, canvasH);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -450,6 +459,338 @@
   // Mark CSS keyboard as enhanced (hide flat CSS case while keeping DOM & aria accessible)
   root.classList.add('is-3d-ready');
 
+  // --- PART 4: Advanced Mechanical Interaction System ---
+  // Initialize per-key spring physics state
+  for (const m of keyMeshes) {
+    m.userData.yOffset = 0;
+    m.userData.yVel = 0;
+    m.userData.waveOffset = 0;
+    m.userData.waveDecay = 0;
+    m.userData.glow = 0;
+  }
+
+  // 1) Cyber Energy Burst: Shockwave Rings + Electric Spark Particles + Lightning Arcs
+  const ripplePool = [];
+  const rippleGeo = new THREE.RingGeometry(0.18, 0.36, 28);
+  rippleGeo.rotateX(-Math.PI / 2);
+  for (let i = 0; i < 8; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? PALETTE.accentCyan : PALETTE.accentBlue,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    const ring = new THREE.Mesh(rippleGeo, mat);
+    ring.position.y = -0.09;
+    ring.visible = false;
+    ring.userData = { active: false, life: 0, maxLife: 0.42, maxScale: 3.0 };
+    kb.add(ring);
+    ripplePool.push(ring);
+  }
+  let rippleIdx = 0;
+
+  // Pooled electric spark particles (zero DOM nodes, single draw call)
+  const MAX_SPARKS = 96;
+  const sparkPos = new Float32Array(MAX_SPARKS * 3);
+  const sparkVel = new Float32Array(MAX_SPARKS * 3);
+  const sparkLife = new Float32Array(MAX_SPARKS);
+  const sparkMaxLife = new Float32Array(MAX_SPARKS);
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  for (let i = 0; i < MAX_SPARKS; i++) sparkPos[i * 3 + 1] = -999;
+  const sparkMat = new THREE.PointsMaterial({
+    color: PALETTE.accentCyan,
+    size: 0.14,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const sparks = new THREE.Points(sparkGeo, sparkMat);
+  kb.add(sparks);
+  let sparkCursor = 0;
+
+  function emitSparks(x, z, count, speed, life) {
+    for (let i = 0; i < count; i++) {
+      const idx = sparkCursor % MAX_SPARKS;
+      sparkCursor++;
+      const angle = Math.random() * Math.PI * 2;
+      const spd = speed * (0.45 + Math.random() * 0.75);
+      sparkPos[idx * 3] = x + (Math.random() - 0.5) * 0.25;
+      sparkPos[idx * 3 + 1] = 0.22 + Math.random() * 0.15;
+      sparkPos[idx * 3 + 2] = z + (Math.random() - 0.5) * 0.25;
+      sparkVel[idx * 3] = Math.cos(angle) * spd;
+      sparkVel[idx * 3 + 1] = 1.6 + Math.random() * (speed * 0.85);
+      sparkVel[idx * 3 + 2] = Math.sin(angle) * spd;
+      sparkLife[idx] = life * (0.7 + Math.random() * 0.45);
+      sparkMaxLife[idx] = sparkLife[idx];
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+  }
+
+  // Pooled jagged lightning arcs (electric blue / cyan)
+  const arcPool = [];
+  const ARC_SEGS = 6;
+  for (let i = 0; i < 6; i++) {
+    const pts = new Float32Array((ARC_SEGS + 1) * 3);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+    const mat = new THREE.LineBasicMaterial({
+      color: i % 2 === 0 ? 0x7dd3fc : PALETTE.accentBlue,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+    });
+    const line = new THREE.Line(geo, mat);
+    line.visible = false;
+    line.userData = { active: false, life: 0, maxLife: 0.16 };
+    kb.add(line);
+    arcPool.push(line);
+  }
+  let arcCursor = 0;
+
+  function emitArc(x, z, radius, maxLife) {
+    const line = arcPool[arcCursor % arcPool.length];
+    arcCursor++;
+    const arr = line.geometry.attributes.position.array;
+    const angle = Math.random() * Math.PI * 2;
+    const endX = x + Math.cos(angle) * radius;
+    const endZ = z + Math.sin(angle) * radius;
+    for (let s = 0; s <= ARC_SEGS; s++) {
+      const t = s / ARC_SEGS;
+      const jitter = s === 0 || s === ARC_SEGS ? 0 : 0.28;
+      arr[s * 3] = x + (endX - x) * t + (Math.random() - 0.5) * jitter;
+      arr[s * 3 + 1] = 0.28 + Math.sin(t * Math.PI) * (0.4 + Math.random() * 0.45);
+      arr[s * 3 + 2] = z + (endZ - z) * t + (Math.random() - 0.5) * jitter;
+    }
+    line.geometry.attributes.position.needsUpdate = true;
+    line.visible = true;
+    line.material.opacity = 1;
+    line.userData = { active: true, life: 0, maxLife };
+  }
+
+  function spawnRipple(x, z, level) {
+    if (prefersReduced) return;
+    // Shockwave ring
+    const r = ripplePool[rippleIdx % ripplePool.length];
+    rippleIdx++;
+    r.position.x = x;
+    r.position.z = z;
+    r.scale.set(0.6, 0.6, 0.6);
+    r.visible = true;
+    r.userData.active = true;
+    r.userData.life = 0;
+    r.userData.maxLife = level === 4 ? 0.65 : 0.28 + level * 0.08;
+    r.userData.maxScale = level === 4 ? 14.5 : level === 3 ? 6.8 : level === 2 ? 3.8 : 2.1;
+    r.material.opacity = Math.min(0.95, 0.35 + level * 0.16);
+
+    // Secondary mega shockwave for Level 4
+    if (level === 4) {
+      const r2 = ripplePool[rippleIdx % ripplePool.length];
+      rippleIdx++;
+      r2.position.x = 0;
+      r2.position.z = 0;
+      r2.scale.set(1.2, 1.2, 1.2);
+      r2.visible = true;
+      r2.userData.active = true;
+      r2.userData.life = 0;
+      r2.userData.maxLife = 0.78;
+      r2.userData.maxScale = 18.0;
+      r2.material.opacity = 0.9;
+    }
+
+    // Electric spark particles scaled by impact level
+    if (level === 1) emitSparks(x, z, 6, 2.2, 0.26);
+    else if (level === 2) emitSparks(x, z, 14, 3.6, 0.38);
+    else if (level === 3) emitSparks(x, z, 26, 5.2, 0.48);
+    else {
+      emitSparks(0, 0, 48, 7.6, 0.72);
+    }
+
+    // Jagged cyan lightning arcs (Level 2+)
+    if (level >= 2) emitArc(x, z, 1.3 + level * 0.55, 0.14);
+    if (level >= 3) emitArc(x, z, 2.6 + level * 0.6, 0.18);
+    if (level === 4) {
+      emitArc(0, 0, 5.6, 0.24);
+      emitArc(0, 0, 6.2, 0.26);
+    }
+  }
+
+  // 2) Web Audio API Mechanical Switch Sound (OFF by default, zero external files)
+  let soundEnabled = false;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playSwitchSound(dataKey) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const k = (dataKey || '').toLowerCase();
+    const isSpace = k === ' ';
+    const isEnter = k === 'enter';
+    const isBackspace = k === 'backspace';
+
+    // Short tactile noise burst
+    const dur = isSpace ? 0.055 : isEnter ? 0.042 : 0.032;
+    const bufSize = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+    }
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = isSpace ? 680 : isEnter ? 1450 : isBackspace ? 1150 : 1950;
+    filter.Q.value = isSpace ? 1.1 : 1.8;
+
+    const gain = audioCtx.createGain();
+    const peak = isSpace ? 0.24 : isEnter ? 0.2 : 0.14;
+    gain.gain.setValueAtTime(peak, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    src.start(now);
+
+    // Subtle body thock oscillator for Space/Enter
+    if (isSpace || isEnter) {
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(isSpace ? 135 : 190, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.055);
+      og.gain.setValueAtTime(isSpace ? 0.16 : 0.1, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(og);
+      og.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }
+  }
+
+  // Add compact Mute/Unmute button inside .mk-display__footer (next to Reset)
+  const footer = document.querySelector('.mk-display__footer');
+  if (footer && !document.getElementById('mk-sound-toggle')) {
+    const sfxBtn = document.createElement('button');
+    sfxBtn.id = 'mk-sound-toggle';
+    sfxBtn.type = 'button';
+    sfxBtn.className = 'mk-display__reset';
+    sfxBtn.setAttribute('aria-pressed', 'false');
+    sfxBtn.textContent = 'SFX: OFF';
+    sfxBtn.style.marginRight = '6px';
+    sfxBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      sfxBtn.setAttribute('aria-pressed', String(soundEnabled));
+      sfxBtn.textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
+      if (soundEnabled) {
+        ensureAudio();
+        playSwitchSound('Enter');
+      }
+    });
+    const resetBtn = footer.querySelector('#mk-reset');
+    if (resetBtn) footer.insertBefore(sfxBtn, resetBtn);
+    else footer.appendChild(sfxBtn);
+  }
+
+  // 3) Dynamic 4-Level Impact System & Chassis Physics
+  const pressTimes = [];
+  const WINDOW_MS = 1200;
+  let lastExtremeAt = 0;
+  const EXTREME_COOLDOWN_MS = 3500;
+
+  let activity = 0; // 0..1 smooth lighting intensity
+  let chassisY = 0;
+  let chassisYVel = 0;
+  let recoilPitch = 0;
+  let recoilRoll = 0;
+  let squash = 1;
+  let lastFrameY = 0;
+
+  function triggerKeyPress(mesh, dataKey, isRepeat = false) {
+    if (!mesh) return;
+    mesh.userData.pressed = true;
+    mesh.userData.glow = 1;
+
+    if (isRepeat) return; // Ignore autorepeat for impact count & sound
+
+    const now = performance.now();
+    pressTimes.push(now);
+    while (pressTimes.length && now - pressTimes[0] > WINDOW_MS) {
+      pressTimes.shift();
+    }
+
+    // Determine impact level from non-repeat burst speed
+    const burst = pressTimes.length;
+    let level = 1;
+    if (burst >= 13 && now - lastExtremeAt > EXTREME_COOLDOWN_MS) {
+      level = 4;
+      lastExtremeAt = now;
+    } else if (burst >= 8) {
+      level = 3;
+    } else if (burst >= 4) {
+      level = 2;
+    }
+
+    // Activity lighting boost
+    activity = Math.min(1, activity + 0.16 + level * 0.08);
+
+    // Ripple under pressed keycap
+    spawnRipple(mesh.position.x, mesh.position.z, level);
+
+    // Key wave on neighbors for Level 2+
+    if (!prefersReduced && level >= 2) {
+      const radius = level === 4 ? 3.2 : level === 3 ? 2.4 : 1.75;
+      for (const other of keyMeshes) {
+        if (other === mesh) continue;
+        const dx = other.position.x - mesh.position.x;
+        const dz = other.position.z - mesh.position.z;
+        const d = Math.hypot(dx, dz);
+        if (d < radius) {
+          const strength = (1 - d / radius) * (0.025 + level * 0.015);
+          other.userData.waveOffset = Math.max(other.userData.waveOffset, strength);
+          other.userData.waveDecay = 1;
+        }
+      }
+    }
+
+    // Chassis recoil / jump by impact level
+    if (!prefersReduced) {
+      const normX = mesh.position.x / (innerW / 2);
+      if (level === 2) {
+        chassisYVel += 0.9;
+        recoilPitch += 0.018;
+        recoilRoll -= normX * 0.014;
+      } else if (level === 3) {
+        chassisYVel += 2.1;
+        recoilPitch += 0.036;
+        recoilRoll -= normX * 0.028;
+      } else if (level === 4) {
+        // Rare special jump into the air!
+        chassisYVel = 5.4;
+        recoilPitch = 0.09;
+        recoilRoll = (Math.random() > 0.5 ? 1 : -1) * 0.06;
+      }
+    }
+
+    playSwitchSound(dataKey);
+  }
+
   // --- Interaction: physical keys + pointer hover/click ---
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-99, -99);
@@ -471,14 +812,17 @@
     targetRotX = 0.08;
   });
 
-  renderer.domElement.addEventListener('pointerdown', () => {
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(keyMeshes, false);
     if (hits.length > 0) {
       const mesh = hits[0].object;
-      mesh.userData.pressed = true;
-      setTimeout(() => { mesh.userData.pressed = false; }, 130);
       const dk = mesh.userData.dataKey;
+      triggerKeyPress(mesh, dk, false);
+      setTimeout(() => { mesh.userData.pressed = false; }, 120);
       if (dk) {
         const btn = root.querySelector(`.mk-key[data-key="${CSS.escape(dk)}"]`);
         if (btn) btn.click();
@@ -488,7 +832,7 @@
 
   window.addEventListener('keydown', (e) => {
     const m = keyMap.get(e.key.toLowerCase());
-    if (m) m.userData.pressed = true;
+    if (m) triggerKeyPress(m, e.key, e.repeat);
   });
 
   window.addEventListener('keyup', (e) => {
@@ -500,22 +844,133 @@
   const ro = new ResizeObserver(() => {
     const w = Math.max(300, root.clientWidth || 680);
     const h = Math.round(w * 0.48);
-    camera.aspect = w / h;
+    host.style.height = `${h}px`;
+    const cw = Math.round(w * PAD_X);
+    const ch = Math.round(h * PAD_Y);
+    camera.aspect = cw / ch;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    renderer.setSize(cw, ch);
   });
   ro.observe(root);
 
-  // Render loop
-  function animate() {
+  // --- Animation Loop (60fps spring physics) ---
+  let prevTime = performance.now();
+  function animate(now) {
     requestAnimationFrame(animate);
-    kb.rotation.y += (targetRotY - kb.rotation.y) * 0.08;
-    kb.rotation.x += (targetRotX - kb.rotation.x) * 0.08;
-    for (const m of keyMeshes) {
-      const goalY = m.userData.baseY - (m.userData.pressed ? 0.14 : 0);
-      m.position.y += (goalY - m.position.y) * 0.35;
+    const dt = Math.min(0.05, (now - prevTime) / 1000);
+    prevTime = now;
+
+    // Smooth activity lighting decay
+    activity = Math.max(0, activity - dt * 0.42);
+    fillCyan.intensity = 1.0 + activity * 1.45;
+    stripMesh.material.opacity = 0.55 + activity * 0.4;
+
+    // Chassis spring / jump physics
+    if (!prefersReduced) {
+      const gravity = -18.0;
+      const springK = 52.0;
+      const damp = 8.5;
+      if (chassisY > 0 || chassisYVel > 0) {
+        chassisYVel += gravity * dt;
+        chassisY += chassisYVel * dt;
+        if (chassisY <= 0) {
+          chassisY = 0;
+          if (lastFrameY > 0.25) {
+            squash = 0.94; // Brief landing squash
+          }
+          chassisYVel = -chassisYVel * 0.18;
+          if (Math.abs(chassisYVel) < 0.2) chassisYVel = 0;
+        }
+      } else {
+        chassisYVel += (-chassisY * springK - chassisYVel * damp) * dt;
+        chassisY += chassisYVel * dt;
+      }
+      lastFrameY = chassisY;
+      recoilPitch += (0 - recoilPitch) * Math.min(1, dt * 8);
+      recoilRoll += (0 - recoilRoll) * Math.min(1, dt * 8);
+      squash += (1 - squash) * Math.min(1, dt * 12);
     }
+
+    kb.position.y = chassisY;
+    kb.scale.set(1 / Math.sqrt(squash), squash, 1 / Math.sqrt(squash));
+    kb.rotation.y += (targetRotY + recoilRoll * 0.5 - kb.rotation.y) * 0.12;
+    kb.rotation.x += (targetRotX - recoilPitch - kb.rotation.x) * 0.12;
+    kb.rotation.z += (recoilRoll - kb.rotation.z) * 0.12;
+
+    // Shadow reacts naturally to keyboard height
+    const shScale = Math.max(0.7, 1 - chassisY * 0.12);
+    shadowPlane.position.y = -0.82 - chassisY;
+    shadowPlane.scale.set(shScale, shScale, 1);
+    shadowPlane.material.opacity = Math.max(0.28, 1 - chassisY * 0.35);
+
+    // Individual keycap natural press & return (smooth, no wobble)
+    const keyLerp = Math.min(1, dt * 28);
+    for (const m of keyMeshes) {
+      const target = (m.userData.pressed ? -0.15 : 0) - m.userData.waveOffset;
+      m.userData.yOffset += (target - m.userData.yOffset) * keyLerp;
+      m.position.y = m.userData.baseY + m.userData.yOffset;
+
+      if (m.userData.waveOffset > 0.001) {
+        m.userData.waveOffset *= Math.pow(0.04, dt);
+      } else {
+        m.userData.waveOffset = 0;
+      }
+
+      if (m.userData.glow > 0.01) {
+        m.userData.glow = Math.max(0, m.userData.glow - dt * 4.5);
+        m.material[0].emissive.setHex(PALETTE.accentCyan);
+        m.material[0].emissiveIntensity = m.userData.glow * 0.35;
+      } else if (m.material[0].emissiveIntensity !== 0) {
+        m.material[0].emissiveIntensity = 0;
+      }
+    }
+
+    // Shockwave ring animation
+    for (const r of ripplePool) {
+      if (!r.userData.active) continue;
+      r.userData.life += dt;
+      const t = r.userData.life / r.userData.maxLife;
+      if (t >= 1) {
+        r.userData.active = false;
+        r.visible = false;
+      } else {
+        const s = 0.6 + t * r.userData.maxScale;
+        r.scale.set(s, s, s);
+        r.material.opacity = (1 - t) * (1 - t) * 0.78;
+      }
+    }
+
+    // Electric spark particle physics
+    let anySpark = false;
+    for (let i = 0; i < MAX_SPARKS; i++) {
+      if (sparkLife[i] <= 0) continue;
+      anySpark = true;
+      sparkLife[i] -= dt;
+      if (sparkLife[i] <= 0) {
+        sparkPos[i * 3 + 1] = -999;
+      } else {
+        sparkVel[i * 3 + 1] -= 9.5 * dt;
+        sparkPos[i * 3] += sparkVel[i * 3] * dt;
+        sparkPos[i * 3 + 1] += sparkVel[i * 3 + 1] * dt;
+        sparkPos[i * 3 + 2] += sparkVel[i * 3 + 2] * dt;
+      }
+    }
+    if (anySpark) sparkGeo.attributes.position.needsUpdate = true;
+
+    // Jagged lightning arc fade
+    for (const line of arcPool) {
+      if (!line.userData.active) continue;
+      line.userData.life += dt;
+      const t = line.userData.life / line.userData.maxLife;
+      if (t >= 1) {
+        line.userData.active = false;
+        line.visible = false;
+      } else {
+        line.material.opacity = (1 - t);
+      }
+    }
+
     renderer.render(scene, camera);
   }
-  animate();
+  requestAnimationFrame(animate);
 })();

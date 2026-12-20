@@ -974,6 +974,7 @@
 
 // Typing display
 .mk-display {
+  order: -1;
   width: 100%;
   max-width: 720px;
   margin-top: 0;
@@ -1882,4 +1883,4 @@ button:focus-visible {
   }
 }
 // Part 2: Three.js 3D mechanical keyboard container & CSS fallback toggle
-.mech-keyboard__3d{width:100%;display:flex;justify-content:center;align-items:center;line-height:0}.mech-keyboard__3d canvas{max-width:100%;height:auto!important;display:block}.mech-keyboard.is-3d-ready .mech-keyboard__stage,.mech-keyboard.is-3d-ready .mech-keyboard__shadow{display:none}
+.mech-keyboard__3d{position:relative;width:100%;overflow:visible;line-height:0}.mech-keyboard__3d canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;display:block;pointer-events:auto}.mech-keyboard.is-3d-ready{overflow:visible}.mech-keyboard.is-3d-ready .mech-keyboard__stage,.mech-keyboard.is-3d-ready .mech-keyboard__shadow{display:none}
