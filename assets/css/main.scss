@@ -292,10 +292,7 @@
 // Hero section
 .hero {
   position: relative;
-  min-height: calc(100vh - 65px);
-  display: flex;
-  align-items: center;
-  padding: $spacing-2xl 0;
+  padding: $spacing-xl 0 $spacing-2xl;
   overflow: hidden;
   background-color: #0B1220;
 }
@@ -1179,6 +1176,10 @@
 }
 
 @media (max-width: #{$bp-tablet}) {
+  .hero {
+    padding: $spacing-lg 0 $spacing-xl;
+  }
+
   .projects__grid {
     grid-template-columns: 1fr;
   }

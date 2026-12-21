@@ -198,14 +198,6 @@
         </div>
         <div class="mech-keyboard__shadow" id="mech-keyboard-shadow" aria-hidden="true"></div>
       </div>
-
-      <div class="mk-display" id="mk-display" aria-live="polite" aria-label="{{ i18n "mkDisplayAria" }}">
-        <div class="mk-display__screen" id="mk-screen" role="textbox" aria-readonly="true" aria-label="{{ i18n "mkDisplayAria" }}" data-placeholder="{{ i18n "mkHint" }}"></div>
-        <div class="mk-display__footer">
-          <span class="mk-display__hint" id="mk-hint">{{ i18n "mkHint" }}</span>
-          <button class="mk-display__reset" id="mk-reset" type="button" aria-label="{{ i18n "mkReset" }}">{{ i18n "mkReset" }}</button>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -409,11 +401,8 @@
   var root = document.getElementById('mech-keyboard');
   var stage = document.getElementById('mech-keyboard-stage');
   var caseEl = document.getElementById('mech-keyboard-case');
-  var screen = document.getElementById('mk-screen');
-  var resetBtn = document.getElementById('mk-reset');
-  if (!root || !stage || !caseEl || !screen) return;
+  if (!root || !stage || !caseEl) return;
 
-  var MAX_CHARS = 240;
   var pressed = new Set();
 
   // Dynamic impact state
@@ -535,49 +524,6 @@
     root.querySelectorAll('.mk-key.is-neighbor').forEach(function (k) { k.classList.remove('is-neighbor'); });
   }
 
-  function typeChar(char) {
-    if (!char) return;
-    if (char === '\n') {
-      screen.appendChild(document.createElement('br'));
-    } else if (char === '\t') {
-      screen.appendChild(document.createTextNode('    '));
-    } else {
-      screen.appendChild(document.createTextNode(char));
-    }
-    trimScreen();
-    scrollToEnd();
-  }
-
-  function backspace() {
-    if (!screen.lastChild) return;
-    if (screen.lastChild.nodeType === Node.ELEMENT_NODE && screen.lastChild.tagName === 'BR') {
-      screen.removeChild(screen.lastChild);
-    } else if (screen.lastChild.nodeType === Node.TEXT_NODE) {
-      var text = screen.lastChild.textContent;
-      if (text.length <= 1) {
-        screen.removeChild(screen.lastChild);
-      } else {
-        screen.lastChild.textContent = text.slice(0, -1);
-      }
-    }
-    scrollToEnd();
-  }
-
-  function trimScreen() {
-    var text = screen.innerText || '';
-    if (text.length > MAX_CHARS) {
-      screen.textContent = text.slice(-MAX_CHARS);
-    }
-  }
-
-  function scrollToEnd() {
-    screen.scrollTop = screen.scrollHeight;
-  }
-
-  function clearScreen() {
-    screen.innerHTML = '';
-  }
-
   function handlePhysicalDown(e) {
     // Ignore when typing in real inputs/textareas.
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -600,20 +546,7 @@
     if (!isRepeat) {
       pressed.add(code);
       pressVisual(keyEl);
-    }
-
-    if (key === 'Backspace') {
-      backspace();
-    } else if (key === 'Enter') {
-      typeChar('\n');
-    } else if (key === 'Escape' || key === 'CapsLock' || key === 'Tab') {
-      typeChar(key === 'Tab' ? '\t' : '');
-    } else if (key.length === 1) {
-      typeChar(key);
-    }
-
-    if (!isRepeat) {
-      measureImpact(code, key || char);
+      measureImpact(code, key);
     }
   }
 
@@ -629,22 +562,10 @@
     var keyEl = e.target.closest('.mk-key');
     if (!keyEl) return;
     e.preventDefault();
-    var char = keyEl.dataset.char || '';
     var code = keyEl.dataset.key || '';
     if (pressed.has(code)) return;
     pressed.add(code);
     pressVisual(keyEl);
-
-    if (code === 'Backspace') {
-      backspace();
-    } else if (code === 'Enter') {
-      typeChar('\n');
-    } else if (code === 'Escape' || code === 'CapsLock') {
-      // no typing
-    } else if (char) {
-      typeChar(char);
-    }
-
     measureImpact(code, code);
   }
 
@@ -665,12 +586,6 @@
   root.addEventListener('pointerup', handleVirtualUp);
   root.addEventListener('pointerleave', handleVirtualUp);
   root.addEventListener('pointercancel', handleVirtualUp);
-
-  // Reset.
-  if (resetBtn) resetBtn.addEventListener('click', function () {
-    clearScreen();
-    resetImpactState();
-  });
 
   // Idle reset after 2 seconds of no typing.
   var idleTimer = null;
