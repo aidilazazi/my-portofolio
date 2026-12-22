@@ -269,6 +269,14 @@ html[data-theme="light"] .theme-toggle__icon {
 
 // Mobile styles
 @media (max-width: #{$bp-tablet}) {
+  .navbar {
+    padding: $spacing-sm;
+  }
+
+  .navbar__inner {
+    gap: $spacing-xs;
+  }
+
   .navbar__toggle {
     display: flex;
   }
@@ -295,6 +303,25 @@ html[data-theme="light"] .theme-toggle__icon {
   .navbar__link {
     padding: 10px 12px;
     width: 100%;
+  }
+}
+
+@media (max-width: #{$bp-mobile}) {
+  .navbar__logo-mark {
+    font-size: 0.95rem;
+  }
+
+  .navbar__lang {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 58px;
+  }
+
+  html[data-theme="light"] .theme-toggle::before,
+  html[data-theme="light"] .theme-toggle__icon {
+    transform: translateX(26px);
   }
 }
 

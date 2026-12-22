@@ -5,6 +5,12 @@
 @forward 'cards';
 @forward 'navbar';
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 // CSS Custom Properties for theming
 :root {
   // Dark theme (default)
@@ -174,6 +180,28 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 $spacing-lg;
+}
+
+@media (max-width: #{$bp-tablet}) {
+  .container {
+    padding-right: $spacing-sm;
+    padding-left: $spacing-sm;
+  }
+
+  .section {
+    padding: $spacing-xl 0;
+  }
+
+  .section--lg {
+    padding: $spacing-2xl 0;
+  }
+}
+
+@media (max-width: #{$bp-mobile}) {
+  .container {
+    padding-right: $spacing-xs;
+    padding-left: $spacing-xs;
+  }
 }
 
 .section {
@@ -894,40 +922,58 @@
 
 @media (max-width: 768px) {
   .mech-keyboard {
-    --mk-u: clamp(18px, 2.3vw, 22px);
+    --mk-u: clamp(14px, 2.6vw, 20px);
     --kb-rot-x: 6deg;
+    width: 100%;
+    min-width: 0;
   }
 
   .hero__visual {
-    overflow-x: auto;
+    overflow: visible;
     overflow-y: visible;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
     padding-bottom: 4px;
   }
 
-  .hero__visual::-webkit-scrollbar {
-    display: none;
-  }
-
   .mech-keyboard__case {
-    width: fit-content;
-    max-width: none;
+    width: max-content;
+    max-width: 100%;
   }
 }
 
 @media (max-width: #{$bp-mobile}) {
+  .hero {
+    padding: $spacing-xl 0;
+  }
+
+  .hero__container {
+    gap: $spacing-xl;
+  }
+
+  .hero__title {
+    font-size: clamp(2.35rem, 13vw, 3.25rem);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
   .mech-keyboard {
-    --mk-u: 18px;
+    --mk-u: clamp(13px, 4vw, 16px);
   }
 
   .mech-keyboard__case {
-    width: fit-content;
-    max-width: none;
+    width: max-content;
+    max-width: 100%;
   }
 
   .hero__visual {
     min-width: 100%;
+    width: 100%;
   }
 }
 
@@ -1183,7 +1229,43 @@
 
 @media (max-width: #{$bp-tablet}) {
   .hero {
-    padding: $spacing-lg 0 $spacing-xl;
+    min-height: auto;
+    padding: $spacing-2xl 0;
+  }
+
+  .hero__container {
+    grid-template-columns: 1fr;
+    gap: $spacing-2xl;
+    text-align: center;
+  }
+
+  .hero__content {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero__subtitle {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero__actions,
+  .hero__social {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mech-keyboard {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .mech-keyboard__case {
+    margin: 0 auto;
   }
 
   .projects__grid {
@@ -1456,6 +1538,26 @@
   }
 }
 
+@media (max-width: #{$bp-mobile}) {
+  .certificates__title {
+    gap: $spacing-xs;
+
+    &::before,
+    &::after {
+      flex-basis: 28px;
+    }
+  }
+
+  .cert-modal {
+    padding: $spacing-sm;
+  }
+
+  .cert-modal__box {
+    padding: $spacing-md;
+    border-radius: $radius-md;
+  }
+}
+
 // Certificate detail modal
 .cert-modal {
   position: fixed;
@@ -1596,6 +1698,22 @@
   .contact__grid {
     grid-template-columns: 1fr;
     gap: $spacing-xl;
+  }
+}
+
+@media (max-width: #{$bp-mobile}) {
+  .contact__info {
+    padding: $spacing-sm 0;
+  }
+
+  .contact__form {
+    padding: $spacing-md;
+    border-radius: $radius-md;
+  }
+
+  .contact__method {
+    align-items: flex-start;
+    padding: $spacing-sm;
   }
 }
 
@@ -1771,6 +1889,23 @@
 .footer__social-icon {
   width: 20px;
   height: 20px;
+}
+
+@media (max-width: #{$bp-mobile}) {
+  .footer {
+    padding: $spacing-lg 0;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-sm;
+  }
 }
 
 // Page header (for sub-pages)
