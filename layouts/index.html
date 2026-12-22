@@ -145,7 +145,7 @@
                 {{/* Shift row: 14u main (2.25u LShift, 1.75u RShift) + Up Arrow + 1u nav = 16u */}}
                 <div class="mk-row mk-row--shift">
                   <div class="mk-cluster mk-cluster--main">
-                    <button class="mk-key u-2-25" type="button" data-key="Shift" data-char="" aria-label="Left Shift">SHIFT</button>
+                    <button class="mk-key u-2-25" type="button" data-key="ShiftLeft" data-char="" aria-label="Left Shift">SHIFT</button>
                     <button class="mk-key u-1" type="button" data-key="z" data-char="z" aria-label="z">Z</button>
                     <button class="mk-key u-1" type="button" data-key="x" data-char="x" aria-label="x">X</button>
                     <button class="mk-key u-1" type="button" data-key="c" data-char="c" aria-label="c">C</button>
@@ -156,7 +156,7 @@
                     <button class="mk-key u-1" type="button" data-key="," data-char="," aria-label="comma">,</button>
                     <button class="mk-key u-1" type="button" data-key="." data-char="." aria-label="period">.</button>
                     <button class="mk-key u-1" type="button" data-key="/" data-char="/" aria-label="slash">/</button>
-                    <button class="mk-key u-1-75" type="button" data-key="Shift" data-char="" aria-label="Right Shift">SHIFT</button>
+                    <button class="mk-key u-1-75" type="button" data-key="ShiftRight" data-char="" aria-label="Right Shift">SHIFT</button>
                     <button class="mk-key mk-key--accent u-1" type="button" data-key="ArrowUp" data-char="" aria-label="Up Arrow">↑</button>
                   </div>
                   <div class="mk-cluster mk-cluster--nav">
@@ -166,13 +166,13 @@
                 {{/* Bottom row: 13u modifiers + Spacebar (6.25u) + 3u inverted-T arrows = 16u */}}
                 <div class="mk-row mk-row--bottom">
                   <div class="mk-cluster mk-cluster--main">
-                    <button class="mk-key u-1-25" type="button" data-key="Control" data-char="" aria-label="Left Control">CTRL</button>
+                    <button class="mk-key u-1-25" type="button" data-key="ControlLeft" data-char="" aria-label="Left Control">CTRL</button>
                     <button class="mk-key u-1-25" type="button" data-key="Meta" data-char="" aria-label="Windows / Command">WIN</button>
-                    <button class="mk-key u-1-25" type="button" data-key="Alt" data-char="" aria-label="Left Alt">ALT</button>
+                    <button class="mk-key u-1-25" type="button" data-key="AltLeft" data-char="" aria-label="Left Alt">ALT</button>
                     <button class="mk-key mk-key--spacebar u-6-25" type="button" data-key=" " data-char=" " aria-label="Space"></button>
-                    <button class="mk-key u-1" type="button" data-key="Alt" data-char="" aria-label="Right Alt">ALT</button>
+                    <button class="mk-key u-1" type="button" data-key="AltRight" data-char="" aria-label="Right Alt">ALT</button>
                     <button class="mk-key u-1" type="button" data-key="Fn" data-char="" aria-label="Function">FN</button>
-                    <button class="mk-key u-1" type="button" data-key="Control" data-char="" aria-label="Right Control">CTRL</button>
+                    <button class="mk-key u-1" type="button" data-key="ControlRight" data-char="" aria-label="Right Control">CTRL</button>
                   </div>
                   <div class="mk-cluster mk-cluster--arrows">
                     <button class="mk-key mk-key--accent u-1" type="button" data-key="ArrowLeft" data-char="" aria-label="Left Arrow">←</button>
@@ -529,6 +529,16 @@
     root.querySelectorAll('.mk-key.is-neighbor').forEach(function (k) { k.classList.remove('is-neighbor'); });
   }
 
+  // Alt+Tab can move focus away before the browser delivers keyup. Always
+  // release the virtual keys when the page loses focus so they cannot stick.
+  function resetKeyboardInput() {
+    root.querySelectorAll('.mk-key.is-pressed').forEach(function (keyEl) {
+      keyEl.classList.remove('is-pressed');
+    });
+    pressed.clear();
+    resetImpactState();
+  }
+
   function handlePhysicalDown(e) {
     // Ignore when typing in real inputs/textareas.
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -585,6 +595,11 @@
   // Physical keyboard events.
   document.addEventListener('keydown', handlePhysicalDown);
   document.addEventListener('keyup', handlePhysicalUp);
+  window.addEventListener('blur', resetKeyboardInput);
+  window.addEventListener('pagehide', resetKeyboardInput);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) resetKeyboardInput();
+  });
 
   // Virtual keyboard / pointer events (mouse + touch).
   root.addEventListener('pointerdown', handleVirtualDown);

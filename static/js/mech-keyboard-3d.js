@@ -413,7 +413,7 @@
     { row: 3, col: 15, w: 1, label: 'PGDN', ...mod, dataKey: 'PageDown' },
 
     // Row 4: Shift row (14 keys, 16u)
-    { row: 4, col: 0, w: 2.25, label: 'SHIFT', ...mod, dataKey: 'Shift' },
+    { row: 4, col: 0, w: 2.25, label: 'SHIFT', ...mod, dataKey: 'ShiftLeft' },
     { row: 4, col: 2.25, w: 1, label: 'Z', dataKey: 'z' },
     { row: 4, col: 3.25, w: 1, label: 'X', dataKey: 'x' },
     { row: 4, col: 4.25, w: 1, label: 'C', dataKey: 'c' },
@@ -424,18 +424,18 @@
     { row: 4, col: 9.25, w: 1, label: ',', dataKey: ',' },
     { row: 4, col: 10.25, w: 1, label: '.', dataKey: '.' },
     { row: 4, col: 11.25, w: 1, label: '/', dataKey: '/' },
-    { row: 4, col: 12.25, w: 1.75, label: 'SHIFT', ...mod, dataKey: 'Shift' },
+    { row: 4, col: 12.25, w: 1.75, label: 'SHIFT', ...mod, dataKey: 'ShiftRight' },
     { row: 4, col: 14, w: 1, label: '↑', ...acc, dataKey: 'ArrowUp' },
     { row: 4, col: 15, w: 1, label: 'END', ...mod, dataKey: 'End' },
 
     // Row 5: Bottom row (10 keys, 16u)
-    { row: 5, col: 0, w: 1.25, label: 'CTRL', ...mod, dataKey: 'Control' },
+    { row: 5, col: 0, w: 1.25, label: 'CTRL', ...mod, dataKey: 'ControlLeft' },
     { row: 5, col: 1.25, w: 1.25, label: 'WIN', ...mod, dataKey: 'Meta' },
-    { row: 5, col: 2.5, w: 1.25, label: 'ALT', ...mod, dataKey: 'Alt' },
+    { row: 5, col: 2.5, w: 1.25, label: 'ALT', ...mod, dataKey: 'AltLeft' },
     { row: 5, col: 3.75, w: 6.25, label: 'AIDIL.SEC', ...cyn, dataKey: ' ' },
-    { row: 5, col: 10, w: 1, label: 'ALT', ...mod, dataKey: 'Alt' },
+    { row: 5, col: 10, w: 1, label: 'ALT', ...mod, dataKey: 'AltRight' },
     { row: 5, col: 11, w: 1, label: 'FN', ...mod, dataKey: 'Fn' },
-    { row: 5, col: 12, w: 1, label: 'CTRL', ...mod, dataKey: 'Control' },
+    { row: 5, col: 12, w: 1, label: 'CTRL', ...mod, dataKey: 'ControlRight' },
     { row: 5, col: 13, w: 1, label: '←', ...acc, dataKey: 'ArrowLeft' },
     { row: 5, col: 14, w: 1, label: '↓', ...acc, dataKey: 'ArrowDown' },
     { row: 5, col: 15, w: 1, label: '→', ...acc, dataKey: 'ArrowRight' },
@@ -919,6 +919,30 @@
     }
   }
 
+  // Alt+Tab may prevent keyup from reaching the page. Clear every held and
+  // transient effect when focus/visibility is lost so lightning cannot stick.
+  function resetKeyboardInput() {
+    releaseHeld(null);
+    for (const mesh of keyMeshes) mesh.userData.pressed = false;
+    for (const line of arcPool) {
+      line.userData.active = false;
+      line.visible = false;
+    }
+    for (let i = 0; i < sparkLife.length; i++) sparkLife[i] = 0;
+    for (const ripple of ripplePool) {
+      ripple.userData.active = false;
+      ripple.visible = false;
+    }
+    screenBolts.length = 0;
+    screenFlash = 0;
+  }
+
+  window.addEventListener('blur', resetKeyboardInput);
+  window.addEventListener('pagehide', resetKeyboardInput);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetKeyboardInput();
+  });
+
   renderer.domElement.addEventListener('pointerleave', () => {
     targetRotY = 0;
     targetRotX = 0.08;
@@ -949,7 +973,8 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    const m = keyMap.get(e.key.toLowerCase());
+    // Prefer KeyboardEvent.code so left/right modifiers stay distinct.
+    const m = keyMap.get(e.code.toLowerCase()) || keyMap.get(e.key.toLowerCase());
     if (m) {
       if (!e.repeat) {
         heldMesh = m;
@@ -961,7 +986,7 @@
   });
 
   window.addEventListener('keyup', (e) => {
-    const m = keyMap.get(e.key.toLowerCase());
+    const m = keyMap.get(e.code.toLowerCase()) || keyMap.get(e.key.toLowerCase());
     if (m) releaseHeld(m);
   });
 

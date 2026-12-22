@@ -1,6 +1,6 @@
 +++
-title = "Learning Notes & Writeups"
-description = "Documenting the learning journey — lab writeups, tool guides, and security concepts."
+title = "Learning Notes"
+description = "Learning notes will be added here in the future."
 type = "page"
 layout = "list"
 +++

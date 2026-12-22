@@ -1,6 +1,6 @@
 +++
-title = "Catatan & Writeup Belajar"
-description = "Dokumentasi perjalanan belajar — catatan lab, panduan perangkat, dan konsep keamanan."
+title = "Catatan Belajar"
+description = "Catatan belajar akan ditambahkan di sini."
 type = "page"
 layout = "list"
 +++
