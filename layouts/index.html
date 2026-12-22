@@ -265,7 +265,12 @@
         {{ $project := . }}
         <article class="project-card" role="listitem">
           {{ with .Params.image }}
-            <img src="{{ . | absURL }}" alt="{{ i18n "homeProjectCardAlt" }}: {{ $project.Title }}" class="project-card__image" loading="lazy" decoding="async">
+            {{ $image := resources.Get . }}
+            {{ if $image }}
+              <img src="{{ $image.RelPermalink }}" alt="{{ i18n "homeProjectCardAlt" }}: {{ $project.Title }}" class="project-card__image" loading="lazy" decoding="async">
+            {{ else }}
+              <img src="{{ . | absURL }}" alt="{{ i18n "homeProjectCardAlt" }}: {{ $project.Title }}" class="project-card__image" loading="lazy" decoding="async">
+            {{ end }}
           {{ else }}
             <div class="project-card__image project-card__image--placeholder" role="img" aria-label="{{ i18n "homeProjectImageAlt" }}">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true">

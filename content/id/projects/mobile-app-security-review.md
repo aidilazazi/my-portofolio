@@ -1,11 +1,12 @@
 +++
 date = '2026-08-20T10:00:00+07:00'
+weight = 2
 draft = false
 title = 'YouTube Clipper — Aplikasi Desktop Berbantuan AI untuk Analisis Video'
 description = 'Aplikasi desktop Linux untuk menganalisis video panjang dan membuat klip pendek. Dibuat dengan Python, FastAPI, FFmpeg, Faster-Whisper, dan integrasi LLM. Saya menyusun kebutuhan, menggunakan tools AI untuk pemrograman, dan menguji hasilnya.'
 type = 'project'
 layout = 'single'
-image = '/images/project-mobile-review.webp'
+image = 'proyek/clipper.png'
 tags = ['Python', 'FastAPI', 'FFmpeg', 'Faster-Whisper', 'LLM', 'Berbantuan AI', 'Aplikasi Desktop']
 categories = ['Pemrograman', 'Pengembangan Berbantuan AI']
 +++

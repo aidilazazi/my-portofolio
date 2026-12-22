@@ -1,11 +1,12 @@
 +++
 date = '2026-11-15T10:00:00+07:00'
+weight = 1
 draft = false
 title = 'DILZTOOLS — Utilitas SQL Injection dengan Python'
 description = 'Utilitas Python untuk latihan SQL injection di lab edukasi yang diotorisasi. Proyek ini mendokumentasikan pengembangan dan pengujian di PortSwigger Web Security Academy.'
 type = 'project'
 layout = 'single'
-image = '/images/project-cve-cms.webp'
+image = 'proyek/dilztools.png'
 tags = ['Python', 'SQL Injection', 'Perangkat Keamanan', 'PortSwigger', 'Pembelajaran']
 categories = ['Perangkat Keamanan', 'Pemrograman']
 +++

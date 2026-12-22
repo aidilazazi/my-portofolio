@@ -15,17 +15,17 @@
   --color-accent-hover: #{$color-accent-hover};
   --color-accent-gold: #{$color-accent-gold};
   --color-accent-electric: #{$color-accent}; // Electric Blue highlight
-  --color-accent-glow: rgba(56, 189, 248, 0.18); // subtle Sky Cyan glow
+  --color-accent-glow: rgba(125, 211, 252, 0.18); // subtle sky-blue glow
   --color-text: #{$color-text-light};
   --color-text-muted: #{$color-text-muted};
   --color-text-dark: #{$color-text-dark};
   --color-border: #{$color-border};
   --color-form-bg: #{$color-bg-secondary};
   --color-form-border: #{$color-border};
-  --color-navbar-bg: rgba(6, 10, 18, 0.95);
+  --color-navbar-bg: rgba(11, 16, 32, 0.92);
   --color-navbar-border: #{$color-border};
-  --color-hero-gradient-1: rgba(59, 130, 246, 0.15);
-  --color-hero-gradient-2: rgba(56, 189, 248, 0.12);
+  --color-hero-gradient-1: rgba(125, 211, 252, 0.14);
+  --color-hero-gradient-2: rgba(251, 191, 36, 0.08);
   --color-card-hover-border: #{$color-accent};
   --color-card-hover-shadow: rgba(0, 0, 0, 0.2);
   --color-highlight-bg: rgba(255, 255, 255, 0.03);
@@ -46,28 +46,28 @@
   --color-btn-primary-text: #{$color-text-dark};
   --color-btn-outline-border: #{$color-accent};
   --color-btn-outline-text: #{$color-accent};
-  --color-btn-outline-hover-bg: rgba(59, 130, 246, 0.1);
+  --color-btn-outline-hover-bg: rgba(125, 211, 252, 0.12);
   --color-btn-ghost-text: #{$color-text-light};
   --color-btn-ghost-hover-bg: rgba(255, 255, 255, 0.05);
   --color-btn-ghost-hover-text: #{$color-accent-gold};
   --color-link: #{$color-accent};
   --color-link-hover: #{$color-accent-gold};
   --color-link-focus: #{$color-accent};
-  --color-tag-bg: rgba(59, 130, 246, 0.15);
+  --color-tag-bg: rgba(125, 211, 252, 0.15);
   --color-tag-text: #{$color-accent};
-  --color-tag-hover-bg: rgba(59, 130, 246, 0.25);
-  --color-badge-bg: rgba(59, 130, 246, 0.15);
-  --color-badge-border: rgba(59, 130, 246, 0.3);
+  --color-tag-hover-bg: rgba(125, 211, 252, 0.25);
+  --color-badge-bg: rgba(125, 211, 252, 0.15);
+  --color-badge-border: rgba(125, 211, 252, 0.3);
   --color-badge-text: #{$color-accent};
   --color-method-bg: #{$color-bg-dark};
   --color-method-border: #{$color-border};
-  --color-method-hover-bg: rgba(59, 130, 246, 0.05);
+  --color-method-hover-bg: rgba(125, 211, 252, 0.08);
   --color-method-hover-border: #{$color-accent};
   --color-method-hover-text: #{$color-accent};
   --color-social-bg: #{$color-bg-secondary};
   --color-social-border: #{$color-border};
   --color-social-text: #{$color-text-muted};
-  --color-social-hover-bg: rgba(59, 130, 246, 0.15);
+  --color-social-hover-bg: rgba(125, 211, 252, 0.15);
   --color-social-hover-border: #{$color-accent};
   --color-social-hover-text: #{$color-accent};
   --color-toggle-bg: transparent;
@@ -78,12 +78,12 @@
   --color-navbar-mobile-bg: #{$color-bg-dark};
   --color-navbar-mobile-border: #{$color-border};
   --color-navbar-mobile-shadow: rgba(0, 0, 0, 0.3);
-  --color-navbar-mobile-active-bg: rgba(59, 130, 246, 0.15);
+  --color-navbar-mobile-active-bg: rgba(125, 211, 252, 0.15);
   --color-navbar-mobile-active-text: #{$color-accent};
-  --color-navbar-scrolled-bg: rgba(6, 10, 18, 0.98);
+  --color-navbar-scrolled-bg: rgba(11, 16, 32, 0.98);
   --color-navbar-scrolled-shadow: rgba(0, 0, 0, 0.2);
   --color-form-focus-border: #{$color-accent};
-  --color-form-focus-shadow: rgba(59, 130, 246, 0.2);
+  --color-form-focus-shadow: rgba(125, 211, 252, 0.2);
   --color-form-placeholder: #{$color-text-muted};
 }
 
@@ -292,9 +292,14 @@
 // Hero section
 .hero {
   position: relative;
-  padding: $spacing-xl 0 $spacing-2xl;
+  width: 100%;
+  min-height: calc(100svh - 74px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: clamp(3rem, 6vh, 5rem) 0;
   overflow: hidden;
-  background-color: #0B1220;
+  background-color: var(--color-bg);
 }
 
 .hero::before {
@@ -302,14 +307,15 @@
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse 70% 40% at 85% 50%, rgba(59, 130, 246, 0.10), transparent),
-    radial-gradient(ellipse 60% 30% at 10% 20%, rgba(56, 189, 248, 0.06), transparent);
+    radial-gradient(ellipse 70% 40% at 85% 50%, var(--color-hero-gradient-1), transparent),
+    radial-gradient(ellipse 60% 30% at 10% 20%, var(--color-hero-gradient-2), transparent);
   pointer-events: none;
 }
 
 .hero__container {
   position: relative;
   z-index: 1;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: $spacing-2xl;
@@ -384,8 +390,8 @@
   width: 40px;
   height: 40px;
   color: var(--color-text-muted);
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(38, 54, 77, 0.7);
+  background-color: var(--color-highlight-bg);
+  border: 1px solid var(--color-border);
   border-radius: $radius-md;
   transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast;
 
@@ -397,7 +403,7 @@
   &:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
-    background-color: rgba(56, 189, 248, 0.1);
+    background-color: var(--color-method-hover-bg);
   }
 
   &:focus-visible {
@@ -977,8 +983,8 @@
   margin-top: 0;
   position: relative;
   z-index: 2;
-  background: rgba(17, 28, 46, 0.8);
-  border: 1px solid #26364D;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: $radius-md;
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
@@ -992,7 +998,7 @@
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--color-text);
-  background: #0B1220;
+  background: var(--color-bg);
   overflow-y: auto;
   word-break: break-word;
   white-space: pre-wrap;
@@ -1010,7 +1016,7 @@
   justify-content: space-between;
   gap: $spacing-sm;
   padding: 8px $spacing-md;
-  border-top: 1px solid #26364D;
+  border-top: 1px solid var(--color-border);
 }
 
 .mk-display__hint {
@@ -1027,7 +1033,7 @@
   font-weight: $font-weight-medium;
   color: var(--color-text-muted);
   background: transparent;
-  border: 1px solid #26364D;
+  border: 1px solid var(--color-border);
   border-radius: $radius-sm;
   cursor: pointer;
   transition: color $transition-fast, border-color $transition-fast, background $transition-fast;
@@ -1035,7 +1041,7 @@
   &:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
-    background: rgba(59, 130, 246, 0.1);
+    background: var(--color-method-hover-bg);
   }
 }
 
@@ -1160,7 +1166,7 @@
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $spacing-lg;
 }
 
@@ -1187,7 +1193,11 @@
 
 .projects__cta {
   text-align: center;
-  margin-top: $spacing-xl;
+  clear: both;
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: $spacing-sm;
 }
 
 // Horizontal auto-scroll certificate marquee
@@ -1294,8 +1304,8 @@
   max-width: 85vw;
   cursor: pointer;
   box-sizing: border-box;
-  background-color: #111C2E;
-  border: 1px solid #26364D;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: $radius-md;
   overflow: hidden;
   opacity: 0.75;
@@ -1336,7 +1346,7 @@
   object-position: center top;
   border-radius: 0;
   filter: grayscale(100%) brightness(0.85);
-  background-color: #060A12;
+  background-color: var(--color-bg);
   transition: filter $transition-base, transform $transition-base;
 }
 
@@ -1349,8 +1359,8 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: $spacing-sm;
-  background-color: #111C2E;
-  border-top: 1px solid #26364D;
+  background-color: var(--color-bg-card);
+  border-top: 1px solid var(--color-border);
   box-sizing: border-box;
 }
 
@@ -1479,8 +1489,8 @@
   overflow-y: auto;
   padding: $spacing-lg;
   box-sizing: border-box;
-  background-color: #111C2E;
-  border: 1px solid #26364D;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: $radius-lg;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
 }
@@ -1498,7 +1508,7 @@
   line-height: 1;
   color: $color-text-muted;
   background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid #26364D;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   cursor: pointer;
   transition: color $transition-fast, border-color $transition-fast;
@@ -1512,8 +1522,8 @@
 .cert-modal__media {
   display: flex;
   justify-content: center;
-  background-color: #060A12;
-  border: 1px solid #26364D;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: $radius-md;
   overflow: hidden;
 }

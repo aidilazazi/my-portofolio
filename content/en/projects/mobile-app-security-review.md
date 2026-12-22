@@ -1,11 +1,12 @@
 +++
 date = '2026-08-20T10:00:00+07:00'
+weight = 2
 draft = false
 title = 'YouTube Clipper — AI-Assisted Desktop App for Video Analysis'
 description = 'Linux desktop application for analyzing long videos and generating short clips. Built with Python, FastAPI, FFmpeg, Faster-Whisper, and LLM integration. Defined requirements, prompted AI coding tools, tested results.'
 type = 'project'
 layout = 'single'
-image = '/images/project-mobile-review.webp'
+image = 'proyek/clipper.png'
 tags = ['Python', 'FastAPI', 'FFmpeg', 'Faster-Whisper', 'LLM', 'AI-Assisted', 'Desktop App']
 categories = ['Programming', 'AI-Assisted Development']
 +++
@@ -169,4 +170,4 @@ async def process_video(url: str = Form(...), file: UploadFile = File(None)):
 
 ---
 
-*Related: [DILZTOOLS — Python SQL Injection Utility](../sample-project/)*
+*Related: [DILZTOOLS — Python SQL Injection Utility](../dilztools/)*

@@ -23,7 +23,12 @@
         {{ range $pages }}
           <article class="project-card" role="listitem">
             {{ with .Params.image }}
-              <img src="{{ . | absURL }}" alt="" class="project-card__image" loading="lazy">
+              {{ $image := resources.Get . }}
+              {{ if $image }}
+                <img src="{{ $image.RelPermalink }}" alt="" class="project-card__image" loading="lazy">
+              {{ else }}
+                <img src="{{ . | absURL }}" alt="" class="project-card__image" loading="lazy">
+              {{ end }}
             {{ else }}
               <div class="project-card__image" style="background: linear-gradient(135deg, #1E293B 0%, #0A0F24 100%); display: flex; align-items: center; justify-content: center;">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true">
